@@ -3,440 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sexy Shop Jaguar</title>
+<title>Sex Shop Jaguar</title>
 <link rel="icon" type="image/png" href="logomarca64x64.png">
-
 <style>
-:root{
-  --roxo:#8a2be2;
-  --roxo-scroll:#b84cff;
-  --rosa:#ff4d8d;
-  --amarelo:#FFD700;
-  --verde:#25D366;
-  --carrinho:#DC143C;
-}
-
-body{
-  margin:0;
-  font-family:Arial, Helvetica, sans-serif;
-  background:radial-gradient(circle at top,#2a0033,#0b0b0b);
-  color:#fff;
-}
-
-/* HEADER */
-header{
-  background:linear-gradient(135deg,var(--roxo),var(--rosa));
-  padding:10px;
-  text-align:center;
-}
-header img{max-width:140px;}
-
-.redes{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.redes a{
-  padding:6px 14px;
-  border-radius:20px;
-  font-size:13px;
-  font-weight:bold;
-  color:#fff;
-  text-decoration:none;
-}
-.whatsapp{background:#25D366;}
-.instagram{background:#FF1493;}
-.facebook{background:#1E90FF;}
-
-.info{
-  margin-top:15px;
-  background:rgba(0,0,0,.35);
-  padding:12px;
-  border-radius:14px;
-  font-size:13px;
-  max-width:420px;
-  margin:auto;
-  animation:balancoPop 3s infinite;
-}
-@keyframes balancoPop{
-  0%{transform:scale(1);}
-  15%{transform:scale(1.05) rotate(-2deg);}
-  30%{transform:scale(1.05) rotate(2deg);}
-  45%{transform:scale(1.05) rotate(-2deg);}
-  60%{transform:scale(1);}
-  100%{transform:scale(1);}
-}
-
-/* SECTION */
-section{
-  max-width:1200px;
-  margin:auto;
-  padding:40px 20px;
-}
-
-.categoria{
-  background:rgba(255,255,255,.05);
-  border-radius:22px;
-  padding:30px 20px;
-  margin-bottom:60px;
-}
-
-.categoria h2{
-  text-align:center;
-  color:var(--rosa);
-  font-size:30px;
-}
-
-.linha{
-  width:90px;
-  height:4px;
-  background:linear-gradient(90deg,var(--roxo),var(--rosa));
-  margin:15px auto 25px;
-  border-radius:10px;
-}
-
-.carrossel{
-  display:flex;
-  gap:16px;
-  overflow-x:auto;
-}
-.carrossel::-webkit-scrollbar{height:8px;}
-.carrossel::-webkit-scrollbar-thumb{
-  background:var(--roxo-scroll);
-  border-radius:10px;
-}
-
-/* PRODUTO */
-.produto{
-  min-width:220px;
-  background:#1a1a1a;
-  border-radius:18px;
-  overflow:hidden;
-}
-
-.imagem-produto{
-  aspect-ratio:1/1;
-  background:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-}
-.imagem-produto img{
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
-}
-
-.produto-info{padding:12px;}
-
-.btn-produto{
-  background:var(--verde);
-  padding:12px;
-  border-radius:12px;
-  width:100%;
-  border:none;
-  color:#fff;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-/* CARRINHO */
-#carrinho-flutuante{
-  position:fixed;
-  bottom:20px;
-  right:20px;
-  background:var(--carrinho);
-  color:#fff;
-  font-weight:bold;
-  padding:14px 18px;
-  border-radius:50px;
-  cursor:pointer;
-  display:none;
-  z-index:1000;
-  align-items:center;
-  gap:8px;
-}
-#carrinho-flutuante span{
-  background:#fff;
-  color:var(--carrinho);
-  border-radius:50%;
-  padding:2px 6px;
-}
-
-.pop{animation:pop 0.3s ease;}
-@keyframes pop{
-  0%{transform:scale(1);}
-  50%{transform:scale(1.25);}
-  100%{transform:scale(1);}
-}
-
-/* POPUP */
-#popup-carrinho{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.7);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:2000;
-}
-
-.popup-box{
-  background:#1a1a1a;
-  border-radius:18px;
-  padding:25px;
-  width:90%;
-  max-width:420px;
-  position:relative;
-}
-
-.popup-box h3{
-  text-align:center;
-  color:var(--rosa);
-  font-size:26px;
-}
-
-.fechar-popup{
-  position:absolute;
-  top:10px;
-  right:10px;
-  background:#DC143C;
-  color:#fff;
-  border:none;
-  border-radius:50%;
-  width:32px;
-  height:32px;
-  font-size:18px;
-  cursor:pointer;
-}
-
-/* LISTA */
-#listaCarrinho{
-  list-style:none;
-  padding:0;
-}
-#listaCarrinho li{
-  display:flex;
-  align-items:center;
-  margin-bottom:18px;
-}
-.remover-item{
-  cursor:pointer;
-  font-size:18px;
-  font-weight:bold;
-}
-#listaCarrinho li span:last-child{
-  font-size:18px;
-  margin-left:18px;
-}
-#listaCarrinho.scroll-ativo{
-  max-height:260px;
-  overflow-y:auto;
-}
-#listaCarrinho.scroll-ativo::-webkit-scrollbar{width:8px;}
-#listaCarrinho.scroll-ativo::-webkit-scrollbar-thumb{
-  background:var(--roxo-scroll);
-  border-radius:10px;
-}
-
-.finalizar{
-  margin-top:15px;
-  width:100%;
-  padding:14px;
-  border:none;
-  border-radius:14px;
-  background:#25D366;
-  color:#fff;
-  font-weight:bold;
-}
-
-/* ZOOM */
-#zoom{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.8);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:3000;
-}
-#zoom img{max-width:90%;max-height:90%;}
-.fechar-zoom{
-  position:absolute;
-  top:20px;
-  right:25px;
-  font-size:36px;
-  cursor:pointer;
-}
-
-/* FOOTER */
-footer{
-  background:#0b0b0b;
-  padding:40px 20px;
-}
-.footer-container{
-  max-width:1200px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:30px;
-}
-.footer-box h3{color:var(--rosa);margin-bottom:6px;}
-.footer-box a{color:#fff;text-decoration:none;}
-.footer-copy{text-align:center;margin-top:30px;opacity:.85;}
-
-@media(max-width:600px){
-  .footer-box{text-align:center;}
-}
+:root{--bg:#070307;--pink:#f00078;--pink2:#ff3b9e;--white:#fff;--muted:#d9cbd5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}button,input{font:inherit}button{cursor:pointer}
+.header{background:#050205;border-bottom:1px solid #4b1236}.header-main{height:82px;display:grid;grid-template-columns:250px minmax(180px,1fr) 70px;align-items:center;gap:25px;padding:8px 3.5%}.logo{display:flex;align-items:center;gap:10px;color:var(--pink2);font-size:30px;font-weight:900;line-height:.85;letter-spacing:-1.3px}.logo-mark{font-size:55px;line-height:1;text-shadow:0 0 14px #f00078}.search{display:flex;max-width:650px;width:100%;height:44px;border:1px solid var(--pink);border-radius:28px;overflow:hidden;justify-self:center}.search input{flex:1;min-width:0;padding:0 22px;color:white;background:transparent;border:0;outline:0}.search button{width:58px;border:0;background:var(--pink);color:white;font-size:24px}.cart-button{position:relative;justify-self:end;border:0;background:none;color:white;font-size:31px}.cart-count{position:absolute;right:-8px;top:-7px;min-width:25px;height:25px;padding:3px 6px;border-radius:50px;background:#f00028;color:#fff;font-size:14px;font-weight:bold}.nav{height:46px;display:flex;align-items:center;gap:12px;padding:0 3%;border-top:1px solid #220b1c}.nav a{padding:13px 25px;color:#fff;text-decoration:none;font-size:14px;white-space:nowrap}.nav a.active{background:var(--pink);border-radius:13px;font-weight:bold}
+.hero{height:318px;position:relative;overflow:hidden;display:flex;align-items:center;padding:28px 6.5%;border-bottom:1px solid #541039;background:radial-gradient(ellipse at 75% 50%,#7d0c50 0,transparent 37%),radial-gradient(ellipse at 88% 20%,#ef168a 0,transparent 30%),linear-gradient(105deg,#1a0617,#080308 58%,#30051e)}.hero:before,.hero:after{content:"";position:absolute;border:3px solid #f00078;border-radius:50%;filter:drop-shadow(0 0 12px #f00078);opacity:.8;transform:rotate(-25deg)}.hero:before{width:570px;height:260px;right:1%;top:20px}.hero:after{width:420px;height:180px;right:13%;top:90px}.hero-copy{position:relative;z-index:1;max-width:560px}.hero-kicker{font-size:21px;font-style:italic;margin:0 0 5px}.hero h1{font-size:clamp(48px,7vw,78px);line-height:.88;letter-spacing:-3px;margin:0;font-weight:900}.hero h1 span{display:block;color:var(--pink2)}.hero-description{font-size:17px;margin:14px 0}.hero-cta{padding:14px 30px;border:0;border-radius:30px;background:var(--pink);color:#fff;font-size:17px;font-weight:bold}.hero-dots{margin-top:14px;color:#aaa;letter-spacing:7px;text-align:center;width:260px}
+main{padding:0 3% 24px}.category{margin:15px 0 18px}.category-title{display:flex;align-items:center;gap:11px;margin:0 0 9px;font-size:26px;text-transform:uppercase}.category-title .icon{font-size:31px;color:var(--pink)}.carousel-wrap{position:relative}.carousel{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 66px)/4);gap:22px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:0 0 3px}.carousel::-webkit-scrollbar{display:none}.product{text-align:center;min-width:0}.product img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid #a82b7b;border-radius:10px;background:linear-gradient(135deg,#4a1741,#17101e);cursor:zoom-in}.buy-area{width:min(190px,92%);margin:8px auto 0}.buy{display:block;width:100%;padding:10px 12px;border:0;border-radius:25px;background:var(--pink);color:#fff;font-weight:800;font-size:14px;transition:background .2s,transform .2s}.buy.in-cart{background:#ffd400;color:#211900;box-shadow:0 0 0 1px #ffe766 inset}.buy:active,.qty-control button:active{transform:scale(.96)}.qty-control{display:flex;align-items:center;justify-content:center;gap:13px;width:100%;padding:5px 8px;border-radius:25px;background:#ffd400;color:#211900;font-weight:900}.qty-control button{width:30px;height:30px;border:0;border-radius:50%;background:#211900;color:#ffd400;font-size:22px;line-height:1}.qty-control strong{min-width:20px;text-align:center;font-size:16px}.cart-qty{display:flex;align-items:center;gap:9px}.cart-qty button{width:28px;height:28px;border:0;border-radius:50%;background:#ffd400;color:#211900;font-size:20px;font-weight:bold;line-height:1}.cart-qty strong{min-width:18px;text-align:center}.image-zoom{display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;padding:28px;background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}.image-zoom.open{display:flex}.image-zoom img{max-width:min(92vw,1000px);max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 15px 55px #000}.zoom-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:0;border-radius:50%;background:#ffd400;color:#211900;font-size:30px;font-weight:bold}.arrow{position:absolute;z-index:2;top:36%;width:39px;height:39px;border:0;border-radius:50%;background:rgba(170,170,170,.28);color:#fff;font-size:28px;line-height:1}.arrow:hover{background:rgba(240,0,120,.85)}.arrow.prev{left:-17px}.arrow.next{right:-17px}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 3.5%;border-top:1px solid #5a103c;border-bottom:1px solid #5a103c;background:#0c070d}.benefit{display:flex;align-items:center;gap:13px;font-size:13px;line-height:1.35}.benefit-icon{font-size:30px;color:var(--pink)}.benefit strong{display:block;margin-bottom:3px}.footer{display:flex;justify-content:space-between;gap:15px;padding:22px 3.5%;font-size:12px;color:#d9cbd5}.cart-fab{position:fixed;right:17px;bottom:20px;z-index:5;width:66px;height:66px;border:4px solid var(--pink);border-radius:50%;background:#100811;color:white;font-size:26px;box-shadow:0 0 15px #f0007840}.cart-fab .cart-count{right:-4px;top:-5px}.overlay{display:none;position:fixed;inset:0;z-index:10;align-items:center;justify-content:center;padding:18px;background:#000b}.overlay.open{display:flex}.cart-modal{position:relative;width:min(520px,100%);max-height:82vh;overflow:auto;padding:34px 26px 26px;border-radius:18px;background:#1b1b1b;box-shadow:0 18px 55px #000}.cart-modal h2{text-align:center;color:var(--pink2);font-size:27px;margin:8px 0 22px}.close{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:var(--pink);color:#fff;font-size:22px}.cart-list{list-style:none;padding:0;margin:0 0 22px}.cart-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #383838}.cart-item-info{display:flex;flex-direction:column;gap:4px}.cart-item-qty{font-size:12px;color:#ff8bc5}.remove{border:0;background:none;color:white;font-size:21px;font-weight:bold}.checkout{width:100%;padding:14px;border:0;border-radius:13px;background:#19c96b;color:#fff;font-weight:bold}
+@media(max-width:800px){.header-main{height:auto;min-height:75px;grid-template-columns:1fr 55px;gap:10px;padding:12px 4%}.logo{font-size:25px}.logo-mark{font-size:45px}.search{grid-column:1/-1;grid-row:2;max-width:none}.cart-button{grid-column:2;grid-row:1}.nav{overflow-x:auto}.nav a{padding:13px 17px}.hero{height:270px;padding:25px 6%}.hero:before{right:-260px;opacity:.45}.hero:after{right:-170px}.carousel{grid-auto-columns:calc((100% - 16px)/2);gap:16px}.benefits{grid-template-columns:repeat(2,1fr)}.footer{flex-direction:column}}
+@media(max-width:440px){.hero h1{font-size:48px}.hero-description{font-size:14px}.carousel{grid-auto-columns:78%}.category-title{font-size:22px}.benefits{gap:14px 8px}.benefit{font-size:11px}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <img src="imagens/logopng.png" width="100">
-  <div class="redes">
-    <a class="whatsapp" href="https://wa.me/5573998443608">WHATSAPP</a>
-    <a class="instagram" href="https://www.instagram.com/sexyshopjaguar">INSTAGRAM</a>
-    <a class="facebook" href="https://www.facebook.com/thais.santos.459169">FACEBOOK</a>
-  </div>
-  <br/>
-  <div class="info">➡️Arraste para o lado para ver os produtos<br>🔍Toque na imagem para da zoom</div>
-</header>
-
-<section id="categorias"></section>
-
-<div id="carrinho-flutuante">🛒 <span id="contador">0</span></div>
-
-<div id="popup-carrinho" onclick="fecharPopup()">
-  <div class="popup-box" onclick="event.stopPropagation()">
-    <button class="fechar-popup" onclick="fecharPopup()">×</button>
-    <h3>CARRINHO</h3>
-    <ul id="listaCarrinho"></ul>
-    <button class="finalizar" onclick="finalizarCompra()">FINALIZAR COMPRA</button>
-  </div>
-</div>
-
-<div id="zoom" onclick="fecharZoom()">
-  <span class="fechar-zoom" onclick="fecharZoom()">×</span>
-  <img id="zoomImg">
-</div>
-
-<footer>
-  <div class="footer-container">
-    <div class="footer-box"><h3>REGIÕES ATENDIDAS:</h3>Jaguaquara • Baixão De Ipiúna • Itiúba • Entrocamento • Itiruçu • Itaquara • Santa Inês • Lagedo do Tabocal</div>
-    <div class="footer-box"><h3>HORÁRIO DE ATENDIMENTO:</h3>Segunda a Domingo das 8h às 22hs.</div>
-    <div class="footer-box"><h3>FORMAS DE PAGAMENTO:</h3>Dinheiro, Pix, Cartão Crédito/Débito.</div>
-    <div class="footer-box"><h3>REDES SOCIAIS:</h3>
-      <a href="https://www.instagram.com/sexyshopjaguar">Instagram: @sexyshopjaguar</a><br>
-      <a href="https://www.facebook.com/thais.santos.459169">Facebook: Sex Shop Jaguar</a><br>
-      <a href="https://wa.me/5573998443608">Whatsapp: (73) 99844-3608</a>
-    </div>
-  </div>
-  <div class="footer-copy">© 2026 Sexy Shop Jaguar — Todos os direitos reservados.</div>
-</footer>
-
+<header class="header"><div class="header-main"><div class="logo"><span class="logo-mark">♡</span><span>SEX SHOP<br>JAGUAR</span></div><form class="search" onsubmit="event.preventDefault();searchProducts()"><input id="searchInput" type="search" placeholder="O que você procura?"><button aria-label="Pesquisar">⌕</button></form><button class="cart-button" onclick="openCart()" aria-label="Abrir carrinho">🛒<span class="cart-count" id="headerCount">0</span></button></div><nav class="nav"><a class="active" href="#">⌂ &nbsp;Início</a><a href="#cosmeticos">Kits</a><a href="#acessorios">Mais Vendidos</a><a href="#moda">Novidades</a><a href="#footer">Fale Conosco</a></nav></header>
+<section class="hero"><div class="hero-copy"><p class="hero-kicker" id="slideKicker">Descubra um mundo de</p><h1 id="slideTitle">Estilo e <span>Bem-Estar</span></h1><p class="hero-description" id="slideText">Produtos e novidades para o seu dia a dia!</p><button class="hero-cta" onclick="document.querySelector('main').scrollIntoView({behavior:'smooth'})">Confira as Ofertas&nbsp; →</button><div class="hero-dots" id="slideDots">● ○ ○</div></div></section>
+<main id="categoryRoot"></main>
+<section class="benefits"><div class="benefit"><span class="benefit-icon">♧</span><span><strong>Entrega Rápida</strong>para todo o Brasil</span></div><div class="benefit"><span class="benefit-icon">♢</span><span><strong>Compra Segura</strong>Seus dados protegidos</span></div><div class="benefit"><span class="benefit-icon">☏</span><span><strong>Atendimento Especializado</strong>Tire suas dúvidas</span></div><div class="benefit"><span class="benefit-icon">▤</span><span><strong>Diversas Formas de Pagamento</strong>Pix, Cartão e Boleto</span></div></section>
+<footer class="footer" id="footer"><span>© 2025 Sex Shop Jaguar. Todos os direitos reservados.</span><span>Política de Privacidade&nbsp; | &nbsp;Termos de Uso&nbsp; | &nbsp;Fale Conosco</span></footer>
+<button class="cart-fab" onclick="openCart()" aria-label="Abrir carrinho">🛒<span class="cart-count" id="floatingCount">0</span></button>
+<div class="image-zoom" id="imageZoom" onclick="closeImageZoom(event)" aria-label="Imagem ampliada"><button class="zoom-close" onclick="closeImageZoom(event)" aria-label="Fechar imagem">×</button><img id="zoomedImage" alt="Imagem ampliada do produto"></div>
+<div class="overlay" id="cartOverlay" onclick="closeOnBackdrop(event)"><section class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartHeading"><button class="close" onclick="closeCart()" aria-label="Fechar">×</button><h2 id="cartHeading">CARRINHO</h2><ul class="cart-list" id="cartList"></ul><button class="checkout" onclick="checkout()">FINALIZAR COMPRA</button></section></div>
 <script>
-/* ===== CATEGORIAS (ORIGINAIS) ===== */
-const dados=[
-  {titulo:"💋 COSMÉTICOS",pasta:"cosmeticos",itens:["Apertadinha","Batom Pênis","Bolinhas Explosivas","Creme Japonês","Dessensibilizante Anal","Energético Estimulante","Excitante Masculino","Garganta Profunda","Gel Anestésico","Gel Corporal","Gel Eletrizante","Gel Retardante","Gel Térmico","Gel Treme Treme","Gel Volumão","Gotas da Paixão","Hidratante Blow Girl","Pomada Excitante","Lambe Lambe","Laminas","Lubrificante Comestível","Lubrificante Love Lub","Lubrificante Rilex","Melzinho do Amor","Óleo de Massagem","Óleo de Massagem Índia e Maldivas","Perfume Afrodisíaco","Perfume de Calcinha","Perfume de Cueca","Pirula do Dia Seguinte","Pó da Bruxa","Preservativos Especiais","Preservativo Rilex","Sabonete Feminino","Sabonete Masculino","Tadalafila","Vela Aromatizada","Vela de Massagem","Viagra"]},
-  {titulo:"🔥 ACESSÓRIOS",pasta:"acessorios",itens:["Algemas","Anel Peniano","Bolinha de Pompoar","Bolinha Tailandesa","Bomba Peniana","Capa Peniana","Cassetete","Chibata e Máscara","Chicote","Cinta Peniana","Coleira","Corda","Ducha Íntima","Fantasias","Grampos de Mamilos","Massageador","Massageador De Pés","Mastubador Anus","Mastubador Egg","Mastubador Masculino","Mordaça","Pênis Duplo","Pênis Grande","Pênis Médio","Pênis Com Vibrador","Pilhas","Plug Anal","Plug Escalonado","Sugador Clitoriano","Teste de Gravidez","Varinha Mágica","Venda","Vibrador Batom","Vibrador Bullet","Vibrador Golfinho","Vibrador Multivelocidades","Vibrador Rosa","Vibrador Rotativo"]},
-  {titulo:"🎲 JOGOS",pasta:"jogos",itens:["Baralho Erótico","Dado Erótico","Raspadinhas","Roletas"]},
-  {titulo:"👙 MODA ÍNTIMA",pasta:"modaintima",itens:["Calcinha Ousada","Calcinhas Ousadas","Conjuntos","Lingerie","Perneira"]}
-];
-
-const area=document.getElementById("categorias");
-const carrinhoBtn=document.getElementById("carrinho-flutuante");
-const contador=document.getElementById("contador");
-const lista=document.getElementById("listaCarrinho");
-const popup=document.getElementById("popup-carrinho");
-const zoom=document.getElementById("zoom");
-const zoomImg=document.getElementById("zoomImg");
-
-let carrinho=[];
-let botoes={};
-
-dados.forEach(cat=>{
-  const div=document.createElement("div");
-  div.className="categoria";
-  div.innerHTML=`<h2>${cat.titulo}</h2><div class="linha"></div><div class="carrossel"></div>`;
-  const car=div.querySelector(".carrossel");
-  area.appendChild(div);
-
-  cat.itens.forEach(n=>{
-    const p=document.createElement("div");
-    p.className="produto";
-    p.innerHTML=`
-      <div class="imagem-produto" onclick="abrirZoom('${cat.pasta}/${n}.jpg')">
-        <img src="${cat.pasta}/${n}.jpg">
-      </div>
-      <div class="produto-info">
-        <button class="btn-produto">COMPRAR</button>
-      </div>`;
-    car.appendChild(p);
-
-    const btn=p.querySelector("button");
-    botoes[n]=btn;
-
-    btn.onclick=()=>{
-      const i=carrinho.indexOf(n);
-      if(i===-1){
-        carrinho.push(n);
-        btn.textContent="NO CARRINHO";
-        btn.style.background="var(--amarelo)";
-      }else{
-        carrinho.splice(i,1);
-        btn.textContent="COMPRAR";
-        btn.style.background="var(--verde)";
-      }
-      contador.textContent=carrinho.length;
-      carrinhoBtn.style.display=carrinho.length?"flex":"none";
-      carrinhoBtn.classList.add("pop");
-      setTimeout(()=>carrinhoBtn.classList.remove("pop"),300);
-    };
-  });
-});
-
-function atualizarCarrinho(){
-  lista.innerHTML="";
-  carrinho.forEach((item,index)=>{
-    const li=document.createElement("li");
-    li.innerHTML=`<span class="remover-item" onclick="removerItem(${index})">×</span><span>${item}</span>`;
-    lista.appendChild(li);
-  });
-  carrinho.length>=8?lista.classList.add("scroll-ativo"):lista.classList.remove("scroll-ativo");
-}
-
-function removerItem(i){
-  const item=carrinho[i];
-  carrinho.splice(i,1);
-  if(botoes[item]){
-    botoes[item].textContent="COMPRAR";
-    botoes[item].style.background="var(--verde)";
-  }
-  contador.textContent=carrinho.length;
-  carrinhoBtn.style.display=carrinho.length?"flex":"none";
-  atualizarCarrinho();
-  if(carrinho.length===0) fecharPopup();
-}
-
-carrinhoBtn.onclick=()=>{
-  atualizarCarrinho();
-  popup.style.display="flex";
+const STORE = {
+ slides: [
+  {kicker:"Descubra um mundo de", title:"Estilo e <span>Bem-Estar</span>", text:"Produtos e novidades para o seu dia a dia!", image:""},
+  {kicker:"Inspire-se com", title:"Novas <span>Possibilidades</span>", text:"Conheça nossas novidades e destaques.", image:""},
+  {kicker:"Encontre seu", title:"Novo <span>Favorito</span>", text:"Uma seleção especial esperando por você.", image:""}
+ ],
+ categories: [
+  {id:"cosmeticos", title:"Cosméticos", icon:"▮", products:[
+    {name:"batompenis",imageBase:"cosmeticos/batompenis"},
+	{name:"blowgirl",imageBase:"cosmeticos/blowgirl"},
+	{name:"bolinhaexplosiva",imageBase:"cosmeticos/bolinhaexplosiva"},
+	{name:"canetacomestivel",imageBase:"cosmeticos/canetacomestivel"},
+	{name:"dessensibilizanteanal",imageBase:"cosmeticos/dessensibilizanteanal"},
+	{name:"excitantefeminino",imageBase:"cosmeticos/excitantefeminino"},
+	{name:"gargantaprofunda",imageBase:"cosmeticos/gargantaprofunda"},
+	{name:"gelanestesico",imageBase:"cosmeticos/gelanestesico"},
+	{name:"gelcorporal",imageBase:"cosmeticos/gelcorporal"},
+	{name:"geleletrizante",imageBase:"cosmeticos/geleletrizante"},
+	{name:"gelmasculino",imageBase:"cosmeticos/gelmasculino"},
+	{name:"geltremetreme",imageBase:"cosmeticos/geltremetreme"},
+	{name:"gelvolumao",imageBase:"cosmeticos/gelvolumao"},
+	{name:"gotasdapaixão",imageBase:"cosmeticos/gotasdapaixão"},
+	{name:"laminas",imageBase:"cosmeticos/laminas"},
+	{name:"lubrificantecomestivel",imageBase:"cosmeticos/lubrificantecomestivel"},
+	{name:"lubrificantelovelub",imageBase:"cosmeticos/lubrificantelovelub"},
+	{name:"lubrificanterilex",imageBase:"cosmeticos/lubrificanterilex"},
+	{name:"melzinhodoamor",imageBase:"cosmeticos/melzinhodoamor"},
+	{name:"oleocomperfume",imageBase:"cosmeticos/oleocomperfume"},
+	{name:"oleodemassagem",imageBase:"cosmeticos/oleodemassagem"},
+	{name:"oleotermico",imageBase:"cosmeticos/oleotermico"},
+	{name:"perfumeafrodisiaco",imageBase:"cosmeticos/perfumeafrodisiaco"},
+	{name:"perfumedecalcinha",imageBase:"cosmeticos/perfumedecalcinha"},
+	{name:"perfumedecueca",imageBase:"cosmeticos/perfumedecueca"},
+	{name:"piruladiaseguinte",imageBase:"cosmeticos/piruladiaseguinte"},
+	{name:"podabruxa",imageBase:"cosmeticos/podabruxa"},
+	{name:"pomadaexcitante",imageBase:"cosmeticos/pomadaexcitante"},
+	{name:"preservativoespeciais",imageBase:"cosmeticos/preservativoespeciais"},
+	{name:"preservativorilex",imageBase:"cosmeticos/preservativorilex"},
+	{name:"sabonetefeminino",imageBase:"cosmeticos/sabonetefeminino"},
+	{name:"sabonetemasculino",imageBase:"cosmeticos/sabonetemasculino"},
+	{name:"semprevirgem",imageBase:"cosmeticos/semprevirgem"},
+	{name:"tadalafila",imageBase:"cosmeticos/tadalafila"},
+	{name:"velaaromatizada",imageBase:"cosmeticos/velaaromatizada"},
+	{name:"velademassagem",imageBase:"cosmeticos/velademassagem"},
+    {name:"viagra",imageBase:"cosmeticos/viagra"}
+  ]},
+  {id:"acessorios", title:"Acessórios", icon:"◇", products:[
+   {name:"algemas",imageBase:"acessorios/algemas"},
+   {name:"anelpeniano",imageBase:"acessorios/anelpeniano"},
+   {name:"bolinhasdepompoar",imageBase:"acessorios/bolinhasdepompoar"},
+   {name:"bolinhastailandesa",imageBase:"acessorios/bolinhastailandesa"},
+   {name:"bombapeniana",imageBase:"acessorios/bombapeniana"},
+   {name:"capapeniana",imageBase:"acessorios/capapeniana"},
+   {name:"cassetete",imageBase:"acessorios/cassetete"},
+   {name:"chibatacommascara",imageBase:"acessorios/chibatacommascara"},
+   {name:"chicote",imageBase:"acessorios/chicote"},
+   {name:"cintapeniana",imageBase:"acessorios/cintapeniana"},
+   {name:"coleira",imageBase:"acessorios/coleira"},
+   {name:"cordasado",imageBase:"acessorios/cordasado"},
+   {name:"duchaintima",imageBase:"acessorios/duchaintima"},
+   {name:"gramposdemamilos",imageBase:"acessorios/gramposdemamilos"},
+   {name:"mastubadoregg",imageBase:"acessorios/mastubadoregg"},
+   {name:"mastubadormasculino",imageBase:"acessorios/mastubadormasculino"},
+   {name:"mordaça",imageBase:"acessorios/mordaça"},
+   {name:"peniscomvibrador",imageBase:"acessorios/peniscomvibrador"},
+   {name:"penisduplo",imageBase:"acessorios/penisduplo"},
+   {name:"penisgrande",imageBase:"acessorios/penisgrande"},
+   {name:"penismedio",imageBase:"acessorios/penismedio"},
+   {name:"pilhas",imageBase:"acessorios/pilhas"},
+   {name:"pluganal",imageBase:"acessorios/pluganal"},
+   {name:"sugadorclitoriano",imageBase:"acessorios/sugadorclitoriano"},
+   {name:"testedegravidez",imageBase:"acessorios/testedegravidez"},
+   {name:"varinhamagica",imageBase:"acessorios/varinhamagica"},
+   {name:"venda",imageBase:"acessorios/venda"},
+   {name:"vibradores",imageBase:"acessorios/vibradores"}
+  ]},
+  {id:"modaintima", title:"Moda Íntima", icon:"♧", products:[
+   {name:"calcinhaousada",imageBase:"modaintima/calcinhaousada"},
+   {name:"calcinhapersonalizada",imageBase:"modaintima/calcinhapersonalizada"},
+   {name:"calcinhas",imageBase:"modaintima/calcinhas"},
+   {name:"espartilhos",imageBase:"modaintima/espartilhos"},
+   {name:"",imageBase:"modaintima/fantasias"},
+   {name:"",imageBase:"modaintima/lingerie"},
+   {name:"",imageBase:"modaintima/meiaemrenda"},
+   {name:"",imageBase:"modaintima/perneirasex"}
+  ]},
+  {id:"jogos", title:"Jogos", icon:"♟", products:[
+   {name:"baralhoerotico",imageBase:"jogos/baralhoerotico"},
+   {name:"baralhoerotico",imageBase:"jogos/dadoerotico"},
+   {name:"baralhoerotico",imageBase:"jogos/raspadinha"},
+   {name:"dadoerotico",imageBase:"jogos/roletadrink"}
+  ]}
+ ]
 };
-
-function fecharPopup(){popup.style.display="none";}
-function finalizarCompra(){
-  let texto="Gostaria de adquirir esses produtos:\n";
-  carrinho.forEach(p=>texto+="• "+p+"\n");
-  window.open("https://wa.me/5573998443608?text="+encodeURIComponent(texto),"_blank");
-}
-function abrirZoom(src){zoomImg.src=src;zoom.style.display="flex";}
-function fecharZoom(){zoom.style.display="none";}
+let cart=[];let slideIndex=0;
+function safeText(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeAttr(value){return safeText(value)}
+function productKey(categoryId,index){return categoryId+"::"+index}
+function getQuantity(categoryId,index){const key=productKey(categoryId,index);const item=cart.find(p=>p.key===key);return item?item.quantity:0}
+function renderSlide(){if(!STORE.slides.length)return;const s=STORE.slides[slideIndex];document.getElementById("slideKicker").textContent=s.kicker||"";document.getElementById("slideTitle").innerHTML=s.title||"";document.getElementById("slideText").textContent=s.text||"";document.getElementById("slideDots").textContent=STORE.slides.map((_,i)=>i===slideIndex?"●":"○").join(" ");const hero=document.querySelector(".hero");if(s.image){hero.style.backgroundImage=`linear-gradient(90deg,rgba(12,0,10,.82),rgba(12,0,10,.18)),url("${s.image}")`;hero.style.backgroundSize="cover";hero.style.backgroundPosition="center"}else{hero.style.backgroundImage=""}}
+function renderCategories(){const root=document.getElementById("categoryRoot");root.innerHTML=STORE.categories.map(cat=>`<section class="category" id="${safeAttr(cat.id)}"><h2 class="category-title"><span class="icon">${safeText(cat.icon||"◆")}</span>${safeText(cat.title)}</h2><div class="carousel-wrap"><button class="arrow prev" onclick="scrollCategory('${safeAttr(cat.id)}',-1)" aria-label="Fotos anteriores">‹</button><div class="carousel" id="carousel-${safeAttr(cat.id)}">${cat.products.map((p,i)=>`<article class="product" data-search="${safeAttr((cat.title+" "+p.name).toLowerCase())}"><img data-image-base="${safeAttr(p.imageBase||p.image||"")}" alt="${safeAttr(p.name)}" loading="lazy"><div class="buy-area" id="buy-${safeAttr(cat.id)}-${i}"><button class="buy" onclick="addToCart('${safeAttr(cat.id)}',${i})">COMPRAR</button></div></article>`).join("")}</div><button class="arrow next" onclick="scrollCategory('${safeAttr(cat.id)}',1)" aria-label="Próximas fotos">›</button></div></section>`).join("");}
+function resolveAccessoryImages(){const extensions=[".jpg",".jpeg",".png",".webp"];document.querySelectorAll("img[data-image-base]").forEach(img=>{const base=img.dataset.imageBase;if(!base)return;let attempt=0;const tryNext=()=>{if(attempt>=extensions.length){img.onerror=null;img.alt=img.alt+" (imagem não encontrada)";return}img.src=encodeURI(base+extensions[attempt++])};img.onerror=tryNext;tryNext()})}
+function scrollCategory(id,direction){const el=document.getElementById("carousel-"+id);if(!el)return;const maxScroll=el.scrollWidth-el.clientWidth;if(direction>0&&maxScroll>2&&el.scrollLeft>=maxScroll-8){el.scrollTo({left:0,behavior:"smooth"});return}if(direction<0&&el.scrollLeft<=8){el.scrollTo({left:maxScroll,behavior:"smooth"});return}el.scrollBy({left:direction*el.clientWidth*.82,behavior:"smooth"})}
+function addToCart(categoryId,index){const cat=STORE.categories.find(c=>c.id===categoryId);const product=cat&&cat.products[index];if(!product)return;const key=productKey(categoryId,index);let item=cart.find(p=>p.key===key);if(item)item.quantity++;else cart.push({key,name:product.name,category:cat.title,quantity:1});updateCart();playAddSound()}
+function updateCart(){const total=cart.reduce((sum,p)=>sum+p.quantity,0);document.getElementById("headerCount").textContent=total;document.getElementById("floatingCount").textContent=total;document.getElementById("cartList").innerHTML=cart.length?cart.map(p=>`<li><span class="cart-item-info"><strong>${safeText(p.name)}</strong><small class="cart-item-qty">${safeText(p.category)}</small></span><span class="cart-qty"><button onclick="removeItem('${safeAttr(p.key)}')" aria-label="Diminuir quantidade">−</button><strong>${p.quantity}</strong><button onclick="increaseItem('${safeAttr(p.key)}')" aria-label="Aumentar quantidade">+</button></span></li>`).join(""):'<li>Seu carrinho está vazio.</li>';STORE.categories.forEach(cat=>cat.products.forEach((p,i)=>{const area=document.getElementById(`buy-${cat.id}-${i}`);if(!area)return;const quantity=getQuantity(cat.id,i);area.innerHTML=quantity>0?`<div class="qty-control"><button onclick="removeProduct('${safeAttr(cat.id)}',${i})" aria-label="Diminuir quantidade">−</button><strong>${quantity}</strong><button onclick="addToCart('${safeAttr(cat.id)}',${i})" aria-label="Aumentar quantidade">+</button></div>`:`<button class="buy" onclick="addToCart('${safeAttr(cat.id)}',${i})">COMPRAR</button>`}))}
+function removeItem(key){const item=cart.find(p=>p.key===key);if(!item)return;item.quantity--;if(item.quantity<=0)cart=cart.filter(p=>p.key!==key);updateCart()}
+function increaseItem(key){const item=cart.find(p=>p.key===key);if(!item)return;item.quantity++;updateCart();playAddSound()}
+function removeProduct(categoryId,index){removeItem(productKey(categoryId,index))}
+function openImageZoom(img){if(!img||!img.src)return;document.getElementById("zoomedImage").src=img.src;document.getElementById("imageZoom").classList.add("open");document.body.style.overflow="hidden"}
+function closeImageZoom(event){if(event&&event.target.id!=="imageZoom"&&event.target.id!=="zoomedImage"&&event.target.className!=="zoom-close")return;document.getElementById("imageZoom").classList.remove("open");document.getElementById("zoomedImage").src="";document.body.style.overflow=""}
+function openCart(){updateCart();document.getElementById("cartOverlay").classList.add("open")}function closeCart(){document.getElementById("cartOverlay").classList.remove("open")}function closeOnBackdrop(event){if(event.target.id==="cartOverlay")closeCart()}
+function checkout(){if(!cart.length){alert("Seu carrinho está vazio.");return}alert("O carrinho está pronto. Conecte aqui seu sistema de pedidos ou checkout.")}
+function playAddSound(){const extensions=["mp3","wav","ogg","m4a"];let index=0;const audio=new Audio();audio.preload="auto";const trySource=()=>{if(index>=extensions.length)return;audio.src="som-carrinho."+extensions[index++];audio.onerror=trySource;const promise=audio.play();if(promise&&promise.catch)promise.catch(()=>{if(index<extensions.length)trySource()})};trySource()}
+function searchProducts(){const q=document.getElementById("searchInput").value.trim().toLowerCase();document.querySelectorAll(".product").forEach(p=>p.style.display=!q||p.dataset.search.includes(q)?"":"none")}
+renderSlide();renderCategories();resolveAccessoryImages();updateCart();document.getElementById("categoryRoot").addEventListener("click",event=>{const img=event.target.closest(".product img");if(img)openImageZoom(img)});document.addEventListener("keydown",event=>{if(event.key==="Escape")closeImageZoom({target:document.getElementById("imageZoom")})});setInterval(()=>{if(STORE.slides.length>1){slideIndex=(slideIndex+1)%STORE.slides.length;renderSlide()}},5000);
 </script>
-
 </body>
 </html>
-
