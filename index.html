@@ -15,7 +15,6 @@
  --white:#fff;
  --muted:#d9cbd5;
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -125,26 +124,27 @@ button{cursor:pointer}
  color:#fff;
 }
 
-/* BANNER */
+/* BANNER RESPONSIVO - IMAGEM INTEIRA */
 .hero{
- height:clamp(180px,30vw,420px);
- min-height:180px;
  position:relative;
+ width:100%;
+ height:auto;
+ aspect-ratio:16 / 9;
+ min-height:0;
  overflow:hidden;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:0;
+ display:block;
  background:#000;
  border-bottom:1px solid #541039;
 }
 
-/* IMAGENS PREENCHENDO TODO O BANNER */
+/* IMAGENS SEM CORTES E SEM DISTORÇÃO */
 .hero-photo{
  position:absolute;
  inset:0;
  z-index:0;
- background-size:cover;
+ width:100%;
+ height:100%;
+ background-size:contain;
  background-repeat:no-repeat;
  background-position:center center;
  transition:transform .9s cubic-bezier(.72,0,.22,1);
@@ -159,7 +159,7 @@ button{cursor:pointer}
  transform:translateX(100%)!important;
 }
 
-/* SETAS */
+/* SETAS DO BANNER */
 .hero-arrow{
  position:absolute;
  z-index:3;
@@ -178,13 +178,11 @@ button{cursor:pointer}
  align-items:center;
  justify-content:center;
  text-align:center;
- transition:background .3s ease,color .3s ease;
 }
-.hero-arrow:hover{background:rgba(20,5,16,.55)}
 .hero-arrow.prev{left:18px}
 .hero-arrow.next{right:18px}
 
-/* INDICADORES DO BANNER */
+/* TRÊS BOLINHAS */
 .hero-dots{
  position:absolute;
  z-index:4;
@@ -197,7 +195,7 @@ button{cursor:pointer}
  gap:11px;
  padding:7px 13px;
  border-radius:30px;
- background:rgba(0,0,0,.35);
+ background:rgba(0,0,0,.4);
 }
 .hero-dot{
  width:11px;
@@ -417,9 +415,7 @@ main{padding:0 3% 24px}
  align-items:center;
  justify-content:center;
  text-align:center;
- transition:background .3s ease,color .3s ease;
 }
-.arrow:hover{background:rgba(20,5,16,.55)}
 .arrow.prev{left:-17px}
 .arrow.next{right:-17px}
 .arrow.pressed,.hero-arrow.pressed{
@@ -817,14 +813,22 @@ main{padding:0 3% 24px}
   padding:13px 17px;
  }
 
+ /* BANNER SE ADAPTA À LARGURA DO CELULAR */
  .hero{
-  height:clamp(170px,42vw,300px);
-  min-height:170px;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  min-height:0;
  }
- .hero-photo{background-position:center center}
- .hero-dots{bottom:11px;gap:9px}
- .hero-dot{width:10px;height:10px}
- .hero-dot.active{width:12px;height:12px}
+ .hero-photo{
+  background-size:contain;
+  background-position:center;
+  background-repeat:no-repeat;
+ }
+ .hero-dots{
+  bottom:10px;
+  gap:9px;
+ }
 
  .carousel{
   grid-auto-columns:calc((100% - 16px)/2);
@@ -871,11 +875,14 @@ main{padding:0 3% 24px}
  .cart-grand-total span{font-size:13px}
  .cart-grand-total strong{font-size:19px}
 
+ /* BANNER COMPLETO EM CELULARES PEQUENOS */
  .hero{
-  height:clamp(150px,48vw,220px);
-  min-height:150px;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  min-height:0;
  }
- .hero-photo{background-position:center center}
+ .hero-photo{background-size:contain}
  .hero-arrow{
   width:35px;
   height:35px;
@@ -883,7 +890,11 @@ main{padding:0 3% 24px}
  }
  .hero-arrow.prev{left:9px}
  .hero-arrow.next{right:9px}
- .hero-dots{bottom:8px;gap:8px;padding:6px 10px}
+ .hero-dots{
+  bottom:7px;
+  gap:8px;
+  padding:6px 10px;
+ }
  .hero-dot{width:9px;height:9px}
  .hero-dot.active{width:11px;height:11px}
 
@@ -968,7 +979,6 @@ main{padding:0 3% 24px}
  <button class="hero-arrow prev" onclick="flashArrow(this);previousSlide()" aria-label="Banner anterior">‹</button>
  <button class="hero-arrow next" onclick="flashArrow(this);nextSlide()" aria-label="Próximo banner">›</button>
 
- <!-- TRÊS INDICADORES -->
  <div class="hero-dots" id="heroDots" aria-label="Selecionar banner">
   <button class="hero-dot active" onclick="goToSlide(0)" aria-label="Banner 1"></button>
   <button class="hero-dot" onclick="goToSlide(1)" aria-label="Banner 2"></button>
@@ -1055,7 +1065,7 @@ const STORE={
    {name:"Baralho Erótico",imageBase:"jogos/baralhoerotico",price:18.00}
   ]},
   {id:"KITS",title:"KITS",icon:"◇",products:[
-   {name:"Kit Exemplo",imageBase:"kits/kitexemplo",price:0.00}
+   {name:"Baralho Erótico",imageBase:"jogos/baralhoerotico",price:18.00}
   ]}
  ]
 };
@@ -1097,12 +1107,11 @@ function getQuantity(categoryId,index){
  return item?item.quantity:0;
 }
 
-/* BANNERS SEM PELÍCULA ESCURA */
+/* IMAGENS DOS BANNERS */
 function slideBackground(image){
  return image?`url("${image}")`:"none";
 }
 
-/* CARREGAR IMAGENS DOS BANNERS */
 function resolveHeroImages(){
  const extensions=["",".jpg",".jpeg",".png",".webp"];
 
@@ -1124,10 +1133,12 @@ function resolveHeroImages(){
    }
 
    const candidate=slide.image+extensions[attempt++];
+
    test.onload=()=>{
     slide.loadedImage=candidate;
     resolve();
    };
+
    test.onerror=tryNext;
    test.src=encodeURI(candidate);
   };
@@ -1136,7 +1147,6 @@ function resolveHeroImages(){
  })));
 }
 
-/* ATUALIZAR AS BOLINHAS */
 function updateSlideDots(){
  const dots=document.querySelectorAll(".hero-dot");
 
@@ -1146,11 +1156,11 @@ function updateSlideDots(){
  });
 }
 
-/* EXIBIR BANNER ATUAL */
 function renderSlide(){
  if(!STORE.slides.length)return;
 
  const current=document.getElementById("heroPhotoCurrent");
+
  current.style.backgroundImage=slideBackground(
   STORE.slides[slideIndex].loadedImage||STORE.slides[slideIndex].image
  );
@@ -1159,7 +1169,6 @@ function renderSlide(){
  updateSlideDots();
 }
 
-/* EFEITO NOS BOTÕES */
 function flashArrow(button){
  if(!button)return;
 
@@ -1172,35 +1181,11 @@ function flashArrow(button){
  },450);
 }
 
-/* REINICIAR TEMPORIZADOR */
 function restartSlideTimer(){
  clearInterval(slideTimer);
  slideTimer=setInterval(nextSlide,5000);
 }
 
-/* IR PARA O BANNER ESCOLHIDO PELA BOLINHA */
-function goToSlide(index){
- if(index<0||index>=STORE.slides.length||index===slideIndex||isSliding)return;
-
- clearInterval(slideTimer);
-
- const current=document.getElementById("heroPhotoCurrent");
- const next=document.getElementById("heroPhotoNext");
-
- next.style.backgroundImage=slideBackground(
-  STORE.slides[index].loadedImage||STORE.slides[index].image
- );
-
- next.classList.add("active");
- current.classList.add("leaving");
-
- slideIndex=index;
- updateSlideDots();
-
- finishSlideTransition(current,next);
-}
-
-/* FINALIZAR TRANSIÇÃO */
 function finishSlideTransition(current,next){
  isSliding=true;
  let finished=false;
@@ -1238,7 +1223,27 @@ function finishSlideTransition(current,next){
  setTimeout(finish,1100);
 }
 
-/* BANNER ANTERIOR */
+function goToSlide(index){
+ if(index<0||index>=STORE.slides.length||index===slideIndex||isSliding)return;
+
+ clearInterval(slideTimer);
+
+ const current=document.getElementById("heroPhotoCurrent");
+ const next=document.getElementById("heroPhotoNext");
+
+ next.style.backgroundImage=slideBackground(
+  STORE.slides[index].loadedImage||STORE.slides[index].image
+ );
+
+ next.classList.add("active");
+ current.classList.add("leaving");
+
+ slideIndex=index;
+ updateSlideDots();
+
+ finishSlideTransition(current,next);
+}
+
 function previousSlide(){
  if(STORE.slides.length<2||isSliding)return;
 
@@ -1261,7 +1266,6 @@ function previousSlide(){
  finishSlideTransition(current,next);
 }
 
-/* PRÓXIMO BANNER */
 function nextSlide(){
  if(STORE.slides.length<2||isSliding)return;
 
@@ -1410,11 +1414,9 @@ function updateCart(){
    <li>
     <div class="cart-item-grid">
      <span class="cart-item-info">${safeText(p.name)}</span>
-
      <div class="cart-value">
       <strong class="cart-value-number">${safeText(formatPrice(p.price))}</strong>
      </div>
-
      <div class="cart-value">
       <span class="cart-qty">
        <button onclick="removeItem('${safeAttr(p.key)}')" aria-label="Diminuir quantidade">−</button>
@@ -1422,7 +1424,6 @@ function updateCart(){
        <button onclick="increaseItem('${safeAttr(p.key)}')" aria-label="Aumentar quantidade">+</button>
       </span>
      </div>
-
      <div class="cart-value">
       <strong class="cart-value-number cart-total">${safeText(lineTotal)}</strong>
      </div>
