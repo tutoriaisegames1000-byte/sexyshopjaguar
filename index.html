@@ -124,7 +124,7 @@ button{cursor:pointer}
  color:#fff;
 }
 
-/* BANNER RESPONSIVO - IMAGEM INTEIRA */
+/* BANNER: ALTURA AJUSTADA À PROPORÇÃO REAL DA FOTO */
 .hero{
  position:relative;
  width:100%;
@@ -133,11 +133,11 @@ button{cursor:pointer}
  min-height:0;
  overflow:hidden;
  display:block;
- background:#000;
+ background:transparent;
  border-bottom:1px solid #541039;
 }
 
-/* IMAGENS SEM CORTES E SEM DISTORÇÃO */
+/* IMAGENS SEM CORTES, BORDAS OU DISTORÇÃO */
 .hero-photo{
  position:absolute;
  inset:0;
@@ -813,7 +813,7 @@ main{padding:0 3% 24px}
   padding:13px 17px;
  }
 
- /* BANNER SE ADAPTA À LARGURA DO CELULAR */
+ /* BANNER COM PROPORÇÃO AUTOMÁTICA TAMBÉM NO CELULAR */
  .hero{
   width:100%;
   height:auto;
@@ -875,7 +875,7 @@ main{padding:0 3% 24px}
  .cart-grand-total span{font-size:13px}
  .cart-grand-total strong{font-size:19px}
 
- /* BANNER COMPLETO EM CELULARES PEQUENOS */
+ /* BANNER SEM ESPAÇO SOBRANDO EM CELULARES PEQUENOS */
  .hero{
   width:100%;
   height:auto;
@@ -1136,6 +1136,11 @@ function resolveHeroImages(){
 
    test.onload=()=>{
     slide.loadedImage=candidate;
+
+    /* GUARDA A PROPORÇÃO ORIGINAL DA FOTO */
+    slide.imageWidth=test.naturalWidth;
+    slide.imageHeight=test.naturalHeight;
+
     resolve();
    };
 
@@ -1145,6 +1150,22 @@ function resolveHeroImages(){
 
   tryNext();
  })));
+}
+
+/* AJUSTA A ALTURA DO CARROSSEL À FOTO REAL */
+function adjustHeroSize(){
+ const firstSlide=STORE.slides.find(slide=>
+  slide.loadedImage&&slide.imageWidth&&slide.imageHeight
+ );
+
+ if(!firstSlide)return;
+
+ const hero=document.querySelector(".hero");
+
+ if(!hero)return;
+
+ hero.style.aspectRatio=
+  `${firstSlide.imageWidth} / ${firstSlide.imageHeight}`;
 }
 
 function updateSlideDots(){
@@ -1655,6 +1676,8 @@ document.addEventListener("keydown",event=>{
 });
 
 resolveHeroImages().then(()=>{
+ /* APLICA A PROPORÇÃO REAL ANTES DE EXIBIR O BANNER */
+ adjustHeroSize();
  renderSlide();
  restartSlideTimer();
 });
