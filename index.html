@@ -24,7 +24,6 @@ button{cursor:pointer}
 .search button{width:58px;border:0;background:var(--pink);color:white;font-size:24px}
 .cart-count{position:absolute;right:-8px;top:-7px;min-width:25px;height:25px;padding:3px 6px;border-radius:50px;background:#f00028;color:#fff;font-size:14px;font-weight:bold}
 
-/* BOTÕES DE REDES SOCIAIS */
 .nav{height:46px;display:flex;align-items:center;justify-content:space-evenly;gap:12px;padding:0 3%;border-top:1px solid #220b1c}
 .nav a{display:flex;align-items:center;justify-content:center;min-width:150px;padding:13px 25px;color:#fff;text-decoration:none;font-size:14px;font-weight:bold;letter-spacing:.5px;white-space:nowrap;border-radius:13px;transition:background .2s,color .2s}
 .nav a:hover{background:var(--pink);color:#fff}
@@ -42,7 +41,28 @@ button{cursor:pointer}
 .hero h1 span{display:block;color:var(--pink2)}
 .hero-description{font-size:17px;margin:14px 0}
 .hero-dots{margin-top:14px;color:#aaa;letter-spacing:7px;text-align:center;width:260px}
-.hero-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;border:1px solid #ffffff70;border-radius:50%;background:rgba(20,5,16,.55);color:#fff;font-size:32px;line-height:1;display:flex;align-items:center;justify-content:center;text-align:center;transition:background .3s ease,color .3s ease}
+
+/* SETAS DOS BANNERS */
+.hero-arrow{
+ position:absolute;
+ z-index:3;
+ top:50%;
+ transform:translateY(-50%);
+ width:44px;
+ height:44px;
+ padding:0;
+ border:1px solid #ffffff70;
+ border-radius:50%;
+ background:rgba(20,5,16,.55);
+ color:#fff;
+ font-size:32px;
+ line-height:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ transition:background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
 .hero-arrow:hover{background:rgba(20,5,16,.55)}
 .hero-arrow.prev{left:18px}
 .hero-arrow.next{right:18px}
@@ -68,25 +88,54 @@ main{padding:0 3% 24px}
 .cart-qty{display:flex;align-items:center;gap:9px}
 .cart-qty button{width:28px;height:28px;border:0;border-radius:50%;background:#fff9b0;color:#211900;font-size:20px;font-weight:bold;line-height:1}
 .cart-qty strong{min-width:18px;text-align:center}
+
 .image-zoom{display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;padding:28px;background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
 .image-zoom.open{display:flex}
 .zoom-content{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%;overflow:auto}
 .image-zoom img{max-width:min(92vw,1000px);max-height:calc(82vh - 75px);object-fit:contain;border-radius:12px;box-shadow:0 15px 55px #000}
 .zoom-buy-line{display:flex;align-items:center;justify-content:center;gap:7px;width:min(270px,90vw);margin:0 auto}
 .zoom-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:0;border-radius:50%;background:#fff9b0;color:#211900;font-size:30px;font-weight:bold}
-.arrow{position:absolute;z-index:2;top:36%;width:44px;height:44px;padding:0;border:1px solid #ffffff70;border-radius:50%;background:rgba(20,5,16,.55);color:#fff;font-size:32px;line-height:1;display:flex;align-items:center;justify-content:center;text-align:center;transition:background .3s ease,color .3s ease}
-.arrow.pressed,.hero-arrow.pressed{background:var(--pink);color:#fff}
+
+/* SETAS DOS CARROSSEIS DE PRODUTOS */
+.arrow{
+ position:absolute;
+ z-index:2;
+ top:36%;
+ width:44px;
+ height:44px;
+ padding:0;
+ border:1px solid #ffffff70;
+ border-radius:50%;
+ background:rgba(20,5,16,.55);
+ color:#fff;
+ font-size:32px;
+ line-height:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ transition:background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
 .arrow:hover{background:rgba(20,5,16,.55)}
 .arrow.prev{left:-17px}
 .arrow.next{right:-17px}
 
-/* RODAPÉ PREMIUM COM LINHAS DECORATIVAS */
+/* EFEITO ROSA PARA TODAS AS SETAS */
+.arrow.pressed,
+.hero-arrow.pressed{
+ background:var(--pink)!important;
+ border-color:var(--pink)!important;
+ color:#fff!important;
+ box-shadow:0 0 12px rgba(240,0,120,.65),0 0 22px rgba(240,0,120,.25);
+}
+
+/* RODAPÉ */
 .benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:22px 3.5%;border-top:1px solid #5a103c;border-bottom:1px solid #5a103c;background:#0c070d}
 .benefit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;font-size:13px;line-height:1.4}
 .benefit-icon{font-size:30px;color:var(--pink)}
 .benefit strong{display:block;margin-bottom:3px}
 
-/* LINHA SUPERIOR DE DESTAQUE */
+/* RODAPÉ PREMIUM COM LINHAS DECORATIVAS */
 .footer{
  position:relative;
  display:grid;
@@ -102,8 +151,6 @@ main{padding:0 3% 24px}
  border-top:1px solid #8c175c;
  box-shadow:0 -8px 28px rgba(240,0,120,.09);
 }
-
-/* LINHA ROSA LUMINOSA NO TOPO DO RODAPÉ */
 .footer::before{
  content:"";
  position:absolute;
@@ -114,8 +161,6 @@ main{padding:0 3% 24px}
  background:linear-gradient(90deg,transparent,#f00078 20%,#ff70b7 50%,#f00078 80%,transparent);
  box-shadow:0 0 8px #f00078,0 0 18px rgba(240,0,120,.55);
 }
-
-/* DETALHE DECORATIVO INFERIOR */
 .footer::after{
  content:"";
  position:absolute;
@@ -126,7 +171,6 @@ main{padding:0 3% 24px}
  background:linear-gradient(90deg,transparent,#64103f 15%,#f00078 50%,#64103f 85%,transparent);
  opacity:.8;
 }
-
 .footer-column{min-width:0;line-height:1.2;position:relative}
 .footer-column strong{
  display:block;
@@ -162,7 +206,7 @@ main{padding:0 3% 24px}
 .cart-modal h2 span{color:#ff8bc5;font-size:23px;text-shadow:0 0 12px #f00078}
 .close{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:var(--pink);color:#fff;font-size:22px}
 
-/* BARRA DE ROLAGEM SEMPRE DISPONÍVEL COM MAIS DE 5 PRODUTOS */
+/* BARRA DE ROLAGEM DO CARRINHO */
 .cart-list{list-style:none;padding:0;margin:0 0 22px;max-height:none;overflow-y:visible;overscroll-behavior:contain}
 .cart-list.has-scroll{max-height:288px;overflow-y:scroll;overscroll-behavior:contain;scrollbar-width:auto;scrollbar-color:var(--pink2) #351027;scrollbar-gutter:stable}
 .cart-list.has-scroll::-webkit-scrollbar{width:10px;display:block}
@@ -202,11 +246,18 @@ main{padding:0 3% 24px}
 .hero{height:270px;padding:25px 6%}
 .carousel{grid-auto-columns:calc((100% - 16px)/2);gap:16px}
 .benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
-.footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 18px;padding:45px 4% 16px}
+
+/* RODAPÉ ORGANIZADO EM DUAS COLUNAS NO TABLET */
+.footer{
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ align-items:start;
+ gap:28px 22px;
+ padding:45px 4% 20px;
+}
+.footer-column{width:100%;min-width:0}
 .footer-column strong{font-size:16px}
 .footer-column p,.footer-column a{font-size:14px}
 .footer-copy{font-size:14px}
-.footer::after{bottom:43px}
 }
 
 @media(max-width:440px){
@@ -229,6 +280,49 @@ main{padding:0 3% 24px}
 .carousel{grid-auto-columns:65%}
 .category-title{font-size:22px}
 .benefits{gap:14px 8px}
+
+/* RODAPÉ EM COLUNA ÚNICA NO CELULAR */
+.footer{
+ grid-template-columns:minmax(0,1fr);
+ align-items:stretch;
+ gap:25px;
+ padding:38px 6% 20px;
+ text-align:left;
+}
+.footer-column{
+ display:block;
+ width:100%;
+ min-width:0;
+ margin:0;
+ padding:0;
+}
+.footer-column strong{
+ display:block;
+ width:100%;
+ margin:0 0 10px;
+ padding:0 0 9px;
+ font-size:16px;
+ border-bottom:1px solid rgba(240,0,120,.4);
+}
+.footer-column p,
+.footer-column a{
+ display:block;
+ width:100%;
+ margin:0;
+ font-size:14px;
+ line-height:1.55;
+}
+.footer-copy{
+ grid-column:1;
+ width:100%;
+ margin:0;
+ padding:18px 0 0;
+ font-size:12px;
+ line-height:1.5;
+ text-align:center;
+ border-top:1px solid rgba(240,0,120,.35);
+}
+.footer::after{display:none}
 }
 </style>
 </head>
@@ -245,7 +339,6 @@ main{padding:0 3% 24px}
 <input id="searchInput" type="search" placeholder="O que você procura?">
 <button aria-label="Pesquisar">⌕</button>
 </form>
-
 </div>
 
 <nav class="nav" aria-label="Redes sociais e contato">
@@ -324,16 +417,13 @@ main{padding:0 3% 24px}
 
 <script>
 const STORE={
- // ===== EDITE AS FOTOS DO FUNDO DO CARROSSEL AQUI =====
- // As imagens ficam na pasta imagens, com estes nomes e sem extensão no caminho.
- // Para adicionar outra tela, copie um dos objetos completos dentro de slides.
  slides:[
   {kicker:"Descubra um mundo de",title:"Estilo e <span>Bem-Estar</span>",text:"Produtos e novidades para o seu dia a dia!",image:"imagens/carrosel1"},
   {kicker:"Inspire-se com",title:"Novas <span>Possibilidades</span>",text:"Conheça nossas novidades e destaques.",image:"imagens/carrosel2"},
   {kicker:"Encontre seu",title:"Novo <span>Favorito</span>",text:"Uma seleção especial esperando por você.",image:"imagens/carrosel3"}
  ],
  categories:[
-  {id:"COSMÉTICOS",title:"COSMÉTICOS",icon:"▮",products:[{name:"Batom Pênis",imageBase:"cosmeticos/batompenis",price:8.00}, {name:"Blow Girl",imageBase:"cosmeticos/blowgirl",price:35.00}, {name:"Bolinha Explosivas",imageBase:"cosmeticos/bolinhaexplosiva",price:8.00}]},
+  {id:"COSMÉTICOS",title:"COSMÉTICOS",icon:"▮",products:[{name:"Batom Pênis",imageBase:"cosmeticos/batompenis",price:8.00},{name:"Blow Girl",imageBase:"cosmeticos/blowgirl",price:35.00},{name:"Bolinha Explosivas",imageBase:"cosmeticos/bolinhaexplosiva",price:8.00}]},
   {id:"ACESSÓRIOS",title:"ACESSÓRIOS",icon:"◇",products:[{name:"Algemas",imageBase:"acessorios/algemas",price:15.00}]},
   {id:"MODA ÍNTIMA",title:"MODA ÍNTIMA",icon:"♧",products:[{name:"Calcinha Ousada",imageBase:"modaintima/calcinhaousada",price:28.00}]},
   {id:"JOGOS",title:"JOGOS",icon:"♟",products:[{name:"Baralho Erótico",imageBase:"jogos/baralhoerotico",price:18.00}]},
@@ -344,6 +434,7 @@ const STORE={
 let cart=[];
 let slideIndex=0;
 let zoomProduct=null;
+let isSliding=false;
 
 function safeText(value){
  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -369,8 +460,6 @@ function getQuantity(categoryId,index){
  const item=cart.find(p=>p.key===key);
  return item?item.quantity:0;
 }
-
-let isSliding=false;
 
 function setSlideText(){
  const s=STORE.slides[slideIndex];
@@ -407,13 +496,18 @@ function renderSlide(){
  document.getElementById("heroPhotoNext").style.backgroundImage="none";
  setSlideText();
 }
+
+/* EFEITO DE CLIQUE DAS SETAS */
 function flashArrow(button){
  if(!button)return;
  button.classList.remove("pressed");
  void button.offsetWidth;
  button.classList.add("pressed");
- setTimeout(()=>button.classList.remove("pressed"),450);
+ setTimeout(()=>{
+  button.classList.remove("pressed");
+ },450);
 }
+
 function previousSlide(){
  if(STORE.slides.length<2||isSliding)return;
  slideIndex=(slideIndex-1+STORE.slides.length)%STORE.slides.length;
@@ -682,13 +776,16 @@ function searchProducts(){
 renderCategories();
 resolveAccessoryImages();
 updateCart();
+
 document.getElementById("categoryRoot").addEventListener("click",event=>{
  const img=event.target.closest(".product img");
  if(img)openImageZoom(img);
 });
+
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape")closeImageZoom({target:document.getElementById("imageZoom")});
 });
+
 setSlideText();
 resolveHeroImages().then(()=>{
  renderSlide();
