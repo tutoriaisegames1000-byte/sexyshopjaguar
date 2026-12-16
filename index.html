@@ -890,13 +890,22 @@ main{padding:0 3% 24px}
  }
  .hero-arrow.prev{left:9px}
  .hero-arrow.next{right:9px}
+
+ /* BOLINHAS REDUZIDAS PELA METADE NO CELULAR */
  .hero-dots{
   bottom:7px;
-  gap:8px;
-  padding:6px 10px;
+  gap:4px;
+  padding:3px 5px;
  }
- .hero-dot{width:9px;height:9px}
- .hero-dot.active{width:11px;height:11px}
+ .hero-dot{
+  width:4.5px;
+  height:4.5px;
+  border-width:1px;
+ }
+ .hero-dot.active{
+  width:5.5px;
+  height:5.5px;
+ }
 
  .carousel{grid-auto-columns:65%}
  .category-title{font-size:22px}
