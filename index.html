@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shop Jaguar</title>
+<title>Sex Shop Jaguar</title>
 <link rel="icon" type="image/png" href="logomarca64x64.png">
 <style>
 :root{--bg:#070307;--pink:#f00078;--pink2:#ff3b9e;--white:#fff;--muted:#d9cbd5}
@@ -151,8 +151,8 @@ main{padding:0 3% 24px}
 <header class="header">
 <div class="header-main">
 <div class="logo">
-<span class="logo-mark">♡</span>
-<span>SHOP<br>JAGUAR</span>
+<span class="logo-mark"></span>
+<span>SEX SHOP<br>JAGUAR</span>
 </div>
 
 <form class="search" onsubmit="event.preventDefault();searchProducts()">
@@ -220,10 +220,10 @@ main{padding:0 3% 24px}
 <div class="overlay" id="cartOverlay" onclick="closeOnBackdrop(event)">
 <section class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartHeading">
 <button class="close" onclick="closeCart()" aria-label="Fechar">×</button>
-<h2 id="cartHeading"><span>♡</span> CARRINHO <span>♡</span></h2>
+<h2 id="cartHeading"><span></span> CARRINHO <span></span></h2>
 <ul class="cart-list" id="cartList"></ul>
 <div class="cart-grand-total">
-<span>VALOR TOTAL DO PEDIDO</span>
+<span>VALOR TOTAL:</span>
 <strong id="cartGrandTotal">R$ 0,00</strong>
 </div>
 <button class="checkout" onclick="checkout()">FINALIZAR COMPRA</button>
@@ -241,10 +241,10 @@ const STORE={
   {kicker:"Encontre seu",title:"Novo <span>Favorito</span>",text:"Uma seleção especial esperando por você.",image:"imagens/carrosel3"}
  ],
  categories:[
-  {id:"Acessorios",title:"Pulçeira",icon:"▮",products:[{name:"Pulçeira",imageBase:"Pulçeira",price:39.90}, {name:"ABC",imageBase:"ABC",price:39.90}, {name:"TESTE",imageBase:"TESTE",price:39.90}]},
-  {id:"Cosméticos",title:"Batom",icon:"◇",products:[{name:"Batom",imageBase:"Batom",price:24.90}]},
-  {id:"Roupa",title:"Lingerie",icon:"♧",products:[{name:"Lingerie",imageBase:"Lingerie",price:79.90}]},
-  {id:"Cabelo",title:"shampoo",icon:"♟",products:[{name:"shampoo",imageBase:"Shampoo",price:32.90}]}
+  {id:"COSMÉTICOS",title:"COSMÉTICOS",icon:"▮",products:[{name:"Batom Pênis",imageBase:"cosmeticos/batompenis",price:8.00}, {name:"Blow Girl",imageBase:"cosmeticos/blowgirl",price:35.00}, {name:"Bolinha Explosivas/",imageBase:"cosmeticos/bolinhaexplosiva",price:8.00}]},
+  {id:"ACESSÓRIOS",title:"ACESSÓRIOS",icon:"◇",products:[{name:"Algemas",imageBase:"acessorios/algemas",price:15.00}]},
+  {id:"MODA ÍNTIMA",title:"MODA ÍNTIMA",icon:"♧",products:[{name:"Calcinha Ousada",imageBase:"modaintima/calcinhaousada",price:28.00}]},
+  {id:"JOGOS",title:"JOGOS",icon:"♟",products:[{name:"Baralho Erótico",imageBase:"jogos/baralhoerotico",price:18.00}]}
  ]
 };
 
@@ -524,11 +524,11 @@ function checkout(){
   "",
   "━━━━━━━━━━━━━━━━━━",
   "",
-  "**PRODUTOS:**",
+  "*PRODUTOS:*",
   "",
   ...lines,
   "",
-  `**VALOR TOTAL: ${formatPrice(grandTotal)}**`,
+  `*VALOR TOTAL: ${formatPrice(grandTotal)}*`,
   "",
   "━━━━━━━━━━━━━━━━━━"
  ].join("\n");
