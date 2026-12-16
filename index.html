@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -89,7 +90,11 @@ main{padding:0 3% 24px}
 .cart-modal h2 span{color:#ff8bc5;font-size:23px;text-shadow:0 0 12px #f00078}
 .close{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:var(--pink);color:#fff;font-size:22px}
 .cart-list{list-style:none;padding:0;margin:0 0 22px;max-height:none;overflow-y:visible;overscroll-behavior:contain}
-.cart-list.has-scroll{max-height:315px;overflow-y:auto}
+.cart-list.has-scroll{max-height:288px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--pink2) #351027}
+.cart-list.has-scroll::-webkit-scrollbar{width:8px}
+.cart-list.has-scroll::-webkit-scrollbar-track{background:#351027;border-radius:10px}
+.cart-list.has-scroll::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--pink2),var(--pink));border-radius:10px;border:1px solid #351027}
+.cart-list.has-scroll::-webkit-scrollbar-thumb:hover{background:#ff70b7}
 .cart-list li{display:block;padding:13px 0;border-bottom:1px solid #383838}
 .cart-item-info{display:flex;align-items:center;justify-content:flex-start;min-width:0;text-align:left;font-size:13px;font-weight:800;line-height:1.3;overflow-wrap:anywhere;padding-right:2px}
 .cart-item-grid{display:grid;grid-template-columns:minmax(90px,1.1fr) minmax(65px,.9fr) minmax(78px,1fr) minmax(65px,.85fr);align-items:center;gap:4px;width:100%}
@@ -121,7 +126,7 @@ main{padding:0 3% 24px}
 
 @media(max-width:440px){
 .cart-modal{padding:32px 14px 20px}
-.cart-list.has-scroll{max-height:280px}
+.cart-list.has-scroll{max-height:272px}
 .cart-item-grid{grid-template-columns:minmax(66px,1.05fr) minmax(55px,.88fr) minmax(68px,1fr) minmax(55px,.82fr);gap:3px}
 .cart-item-info{font-size:11.5px}
 .cart-value-label{font-size:9px;letter-spacing:0}
@@ -134,7 +139,7 @@ main{padding:0 3% 24px}
 .cart-grand-total strong{font-size:19px}
 .hero h1{font-size:48px}
 .hero-description{font-size:14px}
-.carousel{grid-auto-columns:78%}
+.carousel{grid-auto-columns:72%}
 .category-title{font-size:22px}
 .benefits{gap:14px 8px}
 .benefit{font-size:11px}
@@ -236,7 +241,7 @@ const STORE={
   {kicker:"Encontre seu",title:"Novo <span>Favorito</span>",text:"Uma seleção especial esperando por você.",image:"imagens/carrosel3"}
  ],
  categories:[
-  {id:"Acessorios",title:"Pulçeira",icon:"▮",products:[{name:"Pulçeira",imageBase:"Pulçeira",price:39.90}]},
+  {id:"Acessorios",title:"Pulçeira",icon:"▮",products:[{name:"Pulçeira",imageBase:"Pulçeira",price:39.90}, {name:"ABC",imageBase:"ABC",price:39.90}, {name:"TESTE",imageBase:"TESTE",price:39.90}]},
   {id:"Cosméticos",title:"Batom",icon:"◇",products:[{name:"Batom",imageBase:"Batom",price:24.90}]},
   {id:"Roupa",title:"Lingerie",icon:"♧",products:[{name:"Lingerie",imageBase:"Lingerie",price:79.90}]},
   {id:"Cabelo",title:"shampoo",icon:"♟",products:[{name:"shampoo",imageBase:"Shampoo",price:32.90}]}
