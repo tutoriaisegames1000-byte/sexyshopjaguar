@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -102,6 +103,9 @@ button{cursor:pointer}
  gap:12px;
  padding:0 3%;
  border-top:1px solid #220b1c;
+
+ /* ESPAÇAMENTO ENTRE REDES SOCIAIS E BANNER */
+ margin-bottom:19px;
 }
 .nav a{
  display:flex;
@@ -125,7 +129,7 @@ button{cursor:pointer}
  color:#fff;
 }
 
-/* BANNER: ALTURA AJUSTADA À PROPORÇÃO REAL DA FOTO */
+/* BANNER */
 .hero{
  position:relative;
  width:100%;
@@ -160,7 +164,7 @@ button{cursor:pointer}
  transform:translateX(100%)!important;
 }
 
-/* SETAS DO BANNER — SEM CÍRCULO */
+/* SETAS DO BANNER */
 .hero-arrow{
  position:absolute;
  z-index:5;
@@ -195,7 +199,7 @@ button{cursor:pointer}
  transform:translateY(-50%) scale(.94);
 }
 
-/* INDICADORES DO BANNER — TAMANHO ORIGINAL NO COMPUTADOR */
+/* INDICADORES DO BANNER */
 .hero-dots{
  position:absolute;
  z-index:4;
@@ -413,7 +417,7 @@ main{padding:0 3% 24px}
  font-weight:bold;
 }
 
-/* SETAS DO CARROSSEL DE CATEGORIAS */
+/* SETAS DO CARROSSEL DE CATEGORIAS - ROSA TRANSPARENTE */
 .arrow{
  position:absolute;
  z-index:2;
@@ -421,9 +425,9 @@ main{padding:0 3% 24px}
  width:60px;
  height:60px;
  padding:0;
- border:1px solid rgba(255,255,255,.13);
+ border:1px solid rgba(240,0,120,.13);
  border-radius:50%;
- background:rgba(233,233,233,.12);
+ background:rgba(240,0,120,.12);
  color:transparent;
  font-size:0;
  line-height:1;
@@ -749,7 +753,6 @@ main{padding:0 3% 24px}
  text-decoration:line-through;
  text-decoration-thickness:2px;
  white-space:nowrap;
- text-shadow:none;
 }
 .cart-grand-total .cart-total-discounted{
  color:#19e783;
@@ -869,6 +872,7 @@ main{padding:0 3% 24px}
  .nav{
   overflow-x:auto;
   justify-content:space-evenly;
+  margin-bottom:19px;
  }
  .nav a{
   min-width:0;
@@ -878,7 +882,6 @@ main{padding:0 3% 24px}
   box-shadow:0 0 8px rgba(240,0,120,.12);
  }
 
- /* BANNER COM PROPORÇÃO AUTOMÁTICA NO CELULAR */
  .hero{
   width:100%;
   height:auto;
@@ -896,8 +899,6 @@ main{padding:0 3% 24px}
   padding:0;
   background:transparent;
  }
-
- /* SETAS MAIORES NO CELULAR */
  .hero-arrow{
   width:40px;
   height:40px;
@@ -905,8 +906,6 @@ main{padding:0 3% 24px}
  }
  .hero-arrow.prev{left:8px}
  .hero-arrow.next{right:8px}
-
- /* BOLINHAS COM METADE DO TAMANHO NO CELULAR */
  .hero-dot{
   width:4.5px;
   height:4.5px;
@@ -916,14 +915,14 @@ main{padding:0 3% 24px}
   height:5.5px;
  }
 
- /* SETAS DO CARROSSEL DE CATEGORIAS MENORES, COM CÍRCULO TRANSPARENTE */
+ /* SETAS DO CARROSSEL ROSA TRANSPARENTE NO CELULAR */
  .arrow{
   width:36px;
   height:36px;
   top:36%;
-  border:1px solid rgba(255,255,255,.13);
+  border:1px solid rgba(240,0,120,.13);
   border-radius:50%;
-  background:rgba(233,233,233,.12);
+  background:rgba(240,0,120,.12);
   box-shadow:0 2px 8px rgba(0,0,0,.08);
   transition:
    background-color .4s ease,
@@ -997,7 +996,6 @@ main{padding:0 3% 24px}
  .cart-grand-total .cart-total-discounted{font-size:18px}
  .cart-discount-note{font-size:11px}
 
- /* BANNER SEM ESPAÇO SOBRANDO EM CELULARES PEQUENOS */
  .hero{
   width:100%;
   height:auto;
@@ -1011,12 +1009,8 @@ main{padding:0 3% 24px}
   padding:0;
   background:transparent;
  }
-
- /* BOLINHAS MENORES TAMBÉM EM CELULARES PEQUENOS */
  .hero-dot{width:4.5px;height:4.5px}
  .hero-dot.active{width:5.5px;height:5.5px}
-
- /* SETAS MAIORES EM CELULARES PEQUENOS */
  .hero-arrow{
   width:38px;
   height:38px;
@@ -1080,7 +1074,7 @@ main{padding:0 3% 24px}
 
 <header class="header">
  <div class="header-main">
-  <a class="logo" href="www.shopjaguar.com" aria-label="Página inicial Shop Jaguar">
+  <a class="logo" href="https://www.shopjaguar.com" aria-label="Página inicial Shop Jaguar">
    <span class="logo-mark"></span>
    <span>SHOP<br>JAGUAR</span>
   </a>
@@ -1167,13 +1161,27 @@ main{padding:0 3% 24px}
     <strong class="cart-total-original" id="cartOriginalTotal">R$ 0,00</strong>
     <strong class="cart-total-discounted" id="cartGrandTotal">R$ 0,00</strong>
    </div>
-   <small class="cart-discount-note">🎉 10% DE DESCONTO NA SUA COMPRA!</small>
+   <small class="cart-discount-note" id="cartDiscountNote"></small>
   </div>
   <button class="checkout" onclick="checkout()">FINALIZAR COMPRA</button>
  </section>
 </div>
 
 <script>
+
+/* ==================================================
+   CONFIGURAÇÃO DO DESCONTO
+   Altere somente este número quando quiser.
+
+   5 = 5% de desconto
+   10 = 10% de desconto
+   0 = sem desconto e sem mensagens de desconto
+   ================================================== */
+
+const DESCONTO = 5;
+
+/* ================================================== */
+
 const STORE={
  slides:[
   {image:"imagens/carrosel1"},
@@ -1232,6 +1240,13 @@ function priceToNumber(value){
  const number=Number(text);
  return Number.isFinite(number)?number:null;
 }
+
+/* CALCULA O TOTAL COM O DESCONTO CONFIGURADO */
+function calculateDiscount(total){
+ const discount=Math.min(100,Math.max(0,Number(DESCONTO)||0));
+ return Math.round(total*(1-discount/100)*100)/100;
+}
+
 function getQuantity(categoryId,index){
  const key=productKey(categoryId,index);
  const item=cart.find(p=>p.key===key);
@@ -1267,11 +1282,8 @@ function resolveHeroImages(){
 
    test.onload=()=>{
     slide.loadedImage=candidate;
-
-    /* GUARDA A PROPORÇÃO ORIGINAL DA FOTO */
     slide.imageWidth=test.naturalWidth;
     slide.imageHeight=test.naturalHeight;
-
     resolve();
    };
 
@@ -1283,7 +1295,6 @@ function resolveHeroImages(){
  })));
 }
 
-/* AJUSTA A ALTURA DO CARROSSEL À FOTO REAL */
 function adjustHeroSize(){
  const firstSlide=STORE.slides.find(slide=>
   slide.loadedImage&&slide.imageWidth&&slide.imageHeight
@@ -1601,12 +1612,32 @@ function updateCart(){
  },0);
 
  const hasUnknownPrice=cart.some(p=>priceToNumber(p.price)===null);
+ const discount=Math.min(100,Math.max(0,Number(DESCONTO)||0));
+ const discountedTotal=calculateDiscount(grandTotal);
 
- const discountedTotal=Math.round(grandTotal*0.90*100)/100;
- document.getElementById("cartOriginalTotal").textContent=
-  hasUnknownPrice?"Consulte":formatPrice(grandTotal);
- document.getElementById("cartGrandTotal").textContent=
-  hasUnknownPrice?"Consulte":formatPrice(discountedTotal);
+ const originalElement=document.getElementById("cartOriginalTotal");
+ const discountedElement=document.getElementById("cartGrandTotal");
+ const discountNote=document.getElementById("cartDiscountNote");
+
+ if(hasUnknownPrice){
+  originalElement.style.display="none";
+  discountedElement.textContent="Consulte";
+  discountNote.style.display="none";
+ }else if(discount>0){
+  originalElement.style.display="";
+  originalElement.textContent=formatPrice(grandTotal);
+
+  discountedElement.textContent=formatPrice(discountedTotal);
+
+  discountNote.style.display="block";
+  discountNote.textContent=
+   `🎉 ${discount}% DE DESCONTO NA SUA COMPRA!`;
+ }else{
+  /* SEM DESCONTO: MOSTRA SOMENTE O VALOR TOTAL */
+  originalElement.style.display="none";
+  discountedElement.textContent=formatPrice(grandTotal);
+  discountNote.style.display="none";
+ }
 
  STORE.categories.forEach(cat=>cat.products.forEach((p,i)=>{
   const area=document.getElementById(`buy-${cat.id}-${i}`);
@@ -1742,7 +1773,8 @@ function checkout(){
   return;
  }
 
- const discountedTotal=Math.round(grandTotal*0.90*100)/100;
+ const discount=Math.min(100,Math.max(0,Number(DESCONTO)||0));
+ const discountedTotal=calculateDiscount(grandTotal);
  const discountAmount=Math.round((grandTotal-discountedTotal)*100)/100;
 
  const lines=cart.map(p=>{
@@ -1751,7 +1783,8 @@ function checkout(){
   return `• ${p.quantity} ${p.name}: ${formatPrice(subtotal)}`;
  });
 
- const message=[
+ /* MENSAGEM DO WHATSAPP CONFORME O DESCONTO */
+ let messageParts=[
   "Gostaria de finalizar meu pedido!",
   "",
   "━━━━━━━━━━━━━━━━━━",
@@ -1759,13 +1792,28 @@ function checkout(){
   "*PRODUTOS:*",
   "",
   ...lines,
-  "",
-  `Valor original: ${formatPrice(grandTotal)}`,
-  `Desconto de 10%: -${formatPrice(discountAmount)}`,
-  `*TOTAL COM DESCONTO: ${formatPrice(discountedTotal)}*`,
+  ""
+ ];
+
+ if(discount>0){
+  messageParts.push(
+   `Valor original: ${formatPrice(grandTotal)}`,
+   `Desconto de ${discount}%: -${formatPrice(discountAmount)}`,
+   `*TOTAL COM DESCONTO: ${formatPrice(discountedTotal)}*`
+  );
+ }else{
+  /* DESCONTO ZERO: SOMENTE O VALOR TOTAL */
+  messageParts.push(
+   `*VALOR TOTAL: ${formatPrice(grandTotal)}*`
+  );
+ }
+
+ messageParts.push(
   "",
   "━━━━━━━━━━━━━━━━━━"
- ].join("\n");
+ );
+
+ const message=messageParts.join("\n");
 
  const whatsappUrl="https://wa.me/5573998443608?text="+encodeURIComponent(message);
  window.open(whatsappUrl,"_blank","noopener,noreferrer");
@@ -1819,11 +1867,11 @@ document.getElementById("categoryRoot").addEventListener("click",event=>{
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"){
   closeImageZoom({target:document.getElementById("imageZoom")});
+  closeCart();
  }
 });
 
 resolveHeroImages().then(()=>{
- /* APLICA A PROPORÇÃO REAL ANTES DE EXIBIR O BANNER */
  adjustHeroSize();
  renderSlide();
  restartSlideTimer();
