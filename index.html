@@ -229,29 +229,29 @@ button{cursor:pointer}
  box-shadow:0 0 7px var(--pink),0 0 12px rgba(240,0,120,.65);
 }
 
-main{padding:0 3% 30px}
+main{padding:0 3% 24px}
 
-/* CATEGORIAS MAIS ORGANIZADAS E SEPARADAS */
+/* CATEGORIAS MAIS ORGANIZADAS */
 .category{
- margin:24px 0 28px;
- padding:20px 18px 22px;
- border:1px solid rgba(240,0,120,.28);
+ margin:26px 0 30px;
+ padding:18px 16px 20px;
+ border:1px solid rgba(240,0,120,.24);
  border-radius:15px;
- background:linear-gradient(145deg,rgba(240,0,120,.055),rgba(255,255,255,.012));
- box-shadow:0 5px 20px rgba(0,0,0,.18);
+ background:linear-gradient(145deg,rgba(35,12,29,.72),rgba(12,7,13,.92));
+ box-shadow:0 5px 18px rgba(0,0,0,.22);
 }
 .category-title{
  display:flex;
  align-items:center;
  gap:11px;
- margin:0 0 17px;
- padding:0 0 12px;
+ margin:0 0 16px;
+ padding:0 0 13px;
  font-size:26px;
  font-weight:900;
+ letter-spacing:.5px;
  text-transform:uppercase;
  color:#fff;
- border-bottom:1px solid rgba(240,0,120,.42);
- letter-spacing:.5px;
+ border-bottom:1px solid rgba(240,0,120,.38);
 }
 .carousel-wrap{position:relative}
 .carousel{
@@ -372,6 +372,7 @@ main{padding:0 3% 30px}
  text-align:center;
 }
 
+/* ZOOM */
 .image-zoom{
  display:none;
  position:fixed;
@@ -422,7 +423,7 @@ main{padding:0 3% 30px}
  font-weight:bold;
 }
 
-/* SETAS DO CARROSSEL: ROSA COM 60% DE TRANSPARÊNCIA E SETAS BRANCAS */
+/* SETAS DOS CARROSSEIS DE CATEGORIAS */
 .arrow{
  position:absolute;
  z-index:2;
@@ -465,7 +466,7 @@ main{padding:0 3% 30px}
 .arrow.next{right:-17px}
 .arrow.pressed{
  background:rgba(240,0,120,.88)!important;
- border-color:rgba(240,0,120,.85)!important;
+ border-color:rgba(240,0,120,.88)!important;
  color:transparent!important;
  box-shadow:0 0 10px rgba(240,0,120,.28);
 }
@@ -500,6 +501,7 @@ main{padding:0 3% 30px}
  margin-bottom:3px;
 }
 
+/* RODAPÉ */
 .footer{
  position:relative;
  display:grid;
@@ -577,6 +579,7 @@ main{padding:0 3% 30px}
  border-top:1px solid rgba(240,0,120,.25);
 }
 
+/* BOTÃO FLUTUANTE DO CARRINHO */
 .cart-fab{
  position:fixed;
  right:17px;
@@ -602,6 +605,7 @@ main{padding:0 3% 30px}
  top:-5px;
 }
 
+/* MODAL DO CARRINHO */
 .overlay{
  display:none;
  position:fixed;
@@ -725,12 +729,12 @@ main{padding:0 3% 30px}
  gap:4px;
  width:100%;
 }
+
+/* RESUMO DOS VALORES DO CARRINHO */
 .cart-grand-total{
  display:flex;
- flex-wrap:wrap;
- align-items:center;
- justify-content:space-between;
- gap:10px 14px;
+ flex-direction:column;
+ gap:10px;
  margin:4px 0 20px;
  padding:17px 18px;
  border:1px solid #7a1b54;
@@ -738,26 +742,36 @@ main{padding:0 3% 30px}
  background:linear-gradient(135deg,#2b1024,#171017);
  box-shadow:0 5px 18px #0005;
 }
-.cart-grand-total > span{
- font-size:16px;
- font-weight:800;
- letter-spacing:.5px;
- color:#ff8bc5;
-}
-.cart-total-prices{
+.cart-total-line{
  display:flex;
  align-items:center;
- justify-content:flex-end;
+ justify-content:space-between;
  gap:12px;
- margin-left:auto;
+ color:#fff;
+ font-size:14px;
+ font-weight:800;
 }
-.cart-grand-total .cart-total-discounted{
+.cart-total-line.discount{
  color:#19e783;
- font-size:22px;
+}
+.cart-total-line.final{
+ margin-top:5px;
+ padding-top:12px;
+ border-top:1px solid #7a1b54;
+ color:#ff8bc5;
+ font-size:17px;
  font-weight:900;
+}
+.cart-total-line strong{
+ text-align:right;
  white-space:nowrap;
+}
+.cart-total-line.final strong{
+ color:#19e783;
+ font-size:21px;
  text-shadow:0 0 12px #19e78330;
 }
+
 .cart-value{
  display:flex;
  flex-direction:column;
@@ -905,7 +919,7 @@ main{padding:0 3% 30px}
   height:5.5px;
  }
 
- /* SETAS ROSA 60% E BRANCAS NO CELULAR */
+ /* SETAS ROSAS COM 60% DE TRANSPARÊNCIA */
  .arrow{
   width:36px;
   height:36px;
@@ -933,20 +947,19 @@ main{padding:0 3% 30px}
  .arrow.next{right:-10px}
  .arrow.pressed{
   background:rgba(240,0,120,.88)!important;
-  border:1px solid rgba(240,0,120,.85)!important;
+  border:1px solid rgba(240,0,120,.88)!important;
   box-shadow:0 0 10px rgba(240,0,120,.28)!important;
  }
  .arrow.pressed::before{border-color:#fff}
 
  .category{
-  margin:20px 0 23px;
-  padding:16px 12px 18px;
-  border-radius:13px;
+  margin:20px 0 24px;
+  padding:14px 12px 16px;
  }
  .category-title{
-  font-size:23px;
-  margin-bottom:14px;
-  padding-bottom:10px;
+  font-size:22px;
+  margin-bottom:13px;
+  padding-bottom:11px;
  }
 
  .carousel{
@@ -990,10 +1003,10 @@ main{padding:0 3% 30px}
   font-size:17px;
  }
  .cart-qty strong{min-width:13px;font-size:12px}
- .cart-grand-total{padding:14px 12px;gap:8px}
- .cart-grand-total > span{font-size:13px}
- .cart-total-prices{gap:8px}
- .cart-grand-total .cart-total-discounted{font-size:18px}
+ .cart-grand-total{padding:14px 12px;gap:9px}
+ .cart-total-line{font-size:12px}
+ .cart-total-line.final{font-size:14px}
+ .cart-total-line.final strong{font-size:18px}
 
  .hero{
   width:100%;
@@ -1019,10 +1032,10 @@ main{padding:0 3% 30px}
  .hero-arrow.next{right:5px}
 
  .carousel{grid-auto-columns:65%}
- .category-title{font-size:21px}
+ .category-title{font-size:20px}
  .category{
-  margin:17px 0 20px;
-  padding:14px 10px 16px;
+  padding:12px 9px 14px;
+  margin:17px 0 21px;
  }
  .benefits{gap:14px 8px}
 
@@ -1154,16 +1167,20 @@ main{padding:0 3% 30px}
  <section class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartHeading">
   <button class="close" onclick="closeCart()" aria-label="Fechar">×</button>
   <h2 id="cartHeading"><span></span> CARRINHO <span></span></h2>
+
   <div class="cart-header" aria-hidden="true">
    <span>PRODUTO</span><span>PREÇO</span><span>QUANTIDADE</span><span>TOTAL</span>
   </div>
+
   <ul class="cart-list" id="cartList"></ul>
-  <div class="cart-grand-total">
-   <span>VALOR TOTAL:</span>
-   <div class="cart-total-prices">
-    <strong class="cart-total-discounted" id="cartGrandTotal">R$ 0,00</strong>
+
+  <div class="cart-grand-total" id="cartTotalBreakdown">
+   <div class="cart-total-line final">
+    <span>VALOR TOTAL:</span>
+    <strong>R$ 0,00</strong>
    </div>
   </div>
+
   <button class="checkout" onclick="checkout()">FINALIZAR COMPRA</button>
  </section>
 </div>
@@ -1172,6 +1189,7 @@ main{padding:0 3% 30px}
 
 /* ==================================================
    CONFIGURAÇÃO DO DESCONTO
+
    Altere somente este número quando quiser.
 
    5 = 5% de desconto
@@ -1242,10 +1260,18 @@ function priceToNumber(value){
  return Number.isFinite(number)?number:null;
 }
 
-/* CALCULA O TOTAL COM O DESCONTO CONFIGURADO */
+/* CONFIGURAÇÃO E CÁLCULO DO DESCONTO */
+function getDiscountRate(){
+ return Math.min(100,Math.max(0,Number(DESCONTO)||0));
+}
+
 function calculateDiscount(total){
- const discount=Math.min(100,Math.max(0,Number(DESCONTO)||0));
+ const discount=getDiscountRate();
  return Math.round(total*(1-discount/100)*100)/100;
+}
+
+function calculateDiscountAmount(total){
+ return Math.round((total-calculateDiscount(total))*100)/100;
 }
 
 function getQuantity(categoryId,index){
@@ -1460,7 +1486,7 @@ function nextSlide(){
  finishSlideTransition(current,next);
 }
 
-/* PRODUTOS */
+/* PRODUTOS E CATEGORIAS */
 function renderCategories(){
  const root=document.getElementById("categoryRoot");
 
@@ -1572,6 +1598,53 @@ function addToCart(categoryId,index){
  playAddSound();
 }
 
+/* GERA O RESUMO DOS VALORES */
+function renderTotalBreakdown(total,hasUnknownPrice){
+ const container=document.getElementById("cartTotalBreakdown");
+ if(!container)return;
+
+ if(hasUnknownPrice){
+  container.innerHTML=`
+   <div class="cart-total-line final">
+    <span>VALOR TOTAL:</span>
+    <strong>Consulte</strong>
+   </div>
+  `;
+  return;
+ }
+
+ const discount=getDiscountRate();
+ const finalTotal=calculateDiscount(total);
+
+ if(discount>0){
+  const discountAmount=calculateDiscountAmount(total);
+
+  container.innerHTML=`
+   <div class="cart-total-line">
+    <span>Total dos Produtos:</span>
+    <strong>${formatPrice(total)}</strong>
+   </div>
+
+   <div class="cart-total-line discount">
+    <span>Desconto de ${discount}%:</span>
+    <strong>-${formatPrice(discountAmount)}</strong>
+   </div>
+
+   <div class="cart-total-line final">
+    <span>VALOR TOTAL:</span>
+    <strong>${formatPrice(finalTotal)}</strong>
+   </div>
+  `;
+ }else{
+  container.innerHTML=`
+   <div class="cart-total-line final">
+    <span>VALOR TOTAL:</span>
+    <strong>${formatPrice(total)}</strong>
+   </div>
+  `;
+ }
+}
+
 function updateCart(){
  const total=cart.reduce((sum,p)=>sum+p.quantity,0);
  document.getElementById("floatingCount").textContent=total;
@@ -1611,14 +1684,8 @@ function updateCart(){
  },0);
 
  const hasUnknownPrice=cart.some(p=>priceToNumber(p.price)===null);
- const discountedTotal=calculateDiscount(grandTotal);
- const discountedElement=document.getElementById("cartGrandTotal");
 
- if(hasUnknownPrice){
-  discountedElement.textContent="Consulte";
- }else{
-  discountedElement.textContent=formatPrice(discountedTotal);
- }
+ renderTotalBreakdown(grandTotal,hasUnknownPrice);
 
  STORE.categories.forEach(cat=>cat.products.forEach((p,i)=>{
   const area=document.getElementById(`buy-${cat.id}-${i}`);
@@ -1754,7 +1821,9 @@ function checkout(){
   return;
  }
 
+ const discount=getDiscountRate();
  const discountedTotal=calculateDiscount(grandTotal);
+ const discountAmount=calculateDiscountAmount(grandTotal);
 
  const lines=cart.map(p=>{
   const unitPrice=priceToNumber(p.price);
@@ -1762,7 +1831,6 @@ function checkout(){
   return `• ${p.quantity} ${p.name}: ${formatPrice(subtotal)}`;
  });
 
- /* WHATSAPP: MOSTRA SOMENTE O VALOR TOTAL FINAL */
  const messageParts=[
   "Gostaria de finalizar meu pedido!",
   "",
@@ -1771,11 +1839,27 @@ function checkout(){
   "*PRODUTOS:*",
   "",
   ...lines,
-  "",
-  `*VALOR TOTAL: ${formatPrice(discountedTotal)}*`,
+  ""
+ ];
+
+ /* COM DESCONTO: EXIBE AS TRÊS LINHAS */
+ if(discount>0){
+  messageParts.push(
+   `Total dos Produtos: ${formatPrice(grandTotal)}`,
+   `Desconto de ${discount}%: -${formatPrice(discountAmount)}`,
+   `*VALOR TOTAL: ${formatPrice(discountedTotal)}*`
+  );
+ }else{
+  /* SEM DESCONTO: MOSTRA SOMENTE O VALOR TOTAL */
+  messageParts.push(
+   `*VALOR TOTAL: ${formatPrice(grandTotal)}*`
+  );
+ }
+
+ messageParts.push(
   "",
   "━━━━━━━━━━━━━━━━━━"
- ];
+ );
 
  const message=messageParts.join("\n");
 
