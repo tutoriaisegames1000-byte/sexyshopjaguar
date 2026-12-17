@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -123,7 +124,7 @@ button{cursor:pointer}
  color:#fff;
 }
 
-/* BANNER */
+/* BANNER: ALTURA AJUSTADA À PROPORÇÃO REAL DA FOTO */
 .hero{
  position:relative;
  width:100%;
@@ -136,7 +137,7 @@ button{cursor:pointer}
  border-bottom:1px solid #541039;
 }
 
-/* IMAGENS SEM CORTES OU DISTORÇÃO */
+/* IMAGENS SEM CORTES, BORDAS OU DISTORÇÃO */
 .hero-photo{
  position:absolute;
  inset:0;
@@ -158,7 +159,7 @@ button{cursor:pointer}
  transform:translateX(100%)!important;
 }
 
-/* SETAS DO CARROSSEL DE BANNERS */
+/* SETAS DO BANNER — MAIORES */
 .hero-arrow{
  position:absolute;
  z-index:5;
@@ -167,19 +168,19 @@ button{cursor:pointer}
  display:flex;
  align-items:center;
  justify-content:center;
- width:32px;
- height:32px;
+ width:48px;
+ height:48px;
  padding:0;
  border:0;
  border-radius:50%;
  background:transparent;
  color:#fff;
- font-size:30px;
+ font-size:44px;
  font-weight:300;
  line-height:1;
  text-shadow:0 1px 7px rgba(0,0,0,.8);
  opacity:.85;
- transition:opacity .2s, color .2s, transform .2s;
+ transition:opacity .25s ease,color .45s ease,transform .25s ease;
 }
 .hero-arrow:hover{
  opacity:1;
@@ -193,7 +194,7 @@ button{cursor:pointer}
  transform:translateY(-50%) scale(.94);
 }
 
-/* BOLINHAS DO BANNER: METADE DO TAMANHO ANTERIOR */
+/* INDICADORES DO BANNER — TAMANHO ORIGINAL NO COMPUTADOR */
 .hero-dots{
  position:absolute;
  z-index:4;
@@ -211,8 +212,8 @@ button{cursor:pointer}
  box-shadow:none;
 }
 .hero-dot{
- width:4.5px;
- height:4.5px;
+ width:9px;
+ height:9px;
  padding:0;
  border:1px solid #fff;
  border-radius:50%;
@@ -221,11 +222,11 @@ button{cursor:pointer}
  transition:all .25s ease;
 }
 .hero-dot.active{
- width:5.5px;
- height:5.5px;
+ width:11px;
+ height:11px;
  background:var(--pink);
  border-color:#fff;
- box-shadow:0 0 5px var(--pink),0 0 8px rgba(240,0,120,.65);
+ box-shadow:0 0 7px var(--pink),0 0 12px rgba(240,0,120,.65);
 }
 
 main{padding:0 3% 24px}
@@ -411,7 +412,7 @@ main{padding:0 3% 24px}
  font-weight:bold;
 }
 
-/* SETAS DO CARROSSEL DE CATEGORIAS */
+/* SETAS CIRCULARES DO CARROSSEL DE CATEGORIAS */
 .arrow{
  position:absolute;
  z-index:2;
@@ -458,12 +459,8 @@ main{padding:0 3% 24px}
  color:transparent!important;
  box-shadow:0 0 12px rgba(240,0,120,.45),0 0 22px rgba(240,0,120,.2);
 }
-.arrow.pressed::before{
- border-color:#fff;
-}
-.arrow:active{
- transform:scale(.94);
-}
+.arrow.pressed::before{border-color:#fff}
+.arrow:active{transform:scale(.94)}
 
 .benefits{
  display:grid;
@@ -853,6 +850,7 @@ main{padding:0 3% 24px}
   padding:13px 17px;
  }
 
+ /* BANNER COM PROPORÇÃO AUTOMÁTICA NO CELULAR */
  .hero{
   width:100%;
   height:auto;
@@ -871,13 +869,24 @@ main{padding:0 3% 24px}
   background:transparent;
  }
 
+ /* SETAS MAIORES NO CELULAR */
  .hero-arrow{
-  width:29px;
-  height:29px;
-  font-size:27px;
+  width:40px;
+  height:40px;
+  font-size:38px;
  }
  .hero-arrow.prev{left:8px}
  .hero-arrow.next{right:8px}
+
+ /* BOLINHAS COM METADE DO TAMANHO NO CELULAR */
+ .hero-dot{
+  width:4.5px;
+  height:4.5px;
+ }
+ .hero-dot.active{
+  width:5.5px;
+  height:5.5px;
+ }
 
  .carousel{
   grid-auto-columns:calc((100% - 16px)/2);
@@ -924,6 +933,7 @@ main{padding:0 3% 24px}
  .cart-grand-total span{font-size:13px}
  .cart-grand-total strong{font-size:19px}
 
+ /* BANNER SEM ESPAÇO SOBRANDO EM CELULARES PEQUENOS */
  .hero{
   width:100%;
   height:auto;
@@ -937,13 +947,16 @@ main{padding:0 3% 24px}
   padding:0;
   background:transparent;
  }
+
+ /* BOLINHAS MENORES TAMBÉM EM CELULARES PEQUENOS */
  .hero-dot{width:4.5px;height:4.5px}
  .hero-dot.active{width:5.5px;height:5.5px}
 
+ /* SETAS MAIORES EM CELULARES PEQUENOS */
  .hero-arrow{
-  width:27px;
-  height:27px;
-  font-size:25px;
+  width:38px;
+  height:38px;
+  font-size:36px;
  }
  .hero-arrow.prev{left:5px}
  .hero-arrow.next{right:5px}
@@ -1186,8 +1199,11 @@ function resolveHeroImages(){
 
    test.onload=()=>{
     slide.loadedImage=candidate;
+
+    /* GUARDA A PROPORÇÃO ORIGINAL DA FOTO */
     slide.imageWidth=test.naturalWidth;
     slide.imageHeight=test.naturalHeight;
+
     resolve();
    };
 
@@ -1199,6 +1215,7 @@ function resolveHeroImages(){
  })));
 }
 
+/* AJUSTA A ALTURA DO CARROSSEL À FOTO REAL */
 function adjustHeroSize(){
  const firstSlide=STORE.slides.find(slide=>
   slide.loadedImage&&slide.imageWidth&&slide.imageHeight
@@ -1207,6 +1224,7 @@ function adjustHeroSize(){
  if(!firstSlide)return;
 
  const hero=document.querySelector(".hero");
+
  if(!hero)return;
 
  hero.style.aspectRatio=
@@ -1721,6 +1739,7 @@ document.addEventListener("keydown",event=>{
 });
 
 resolveHeroImages().then(()=>{
+ /* APLICA A PROPORÇÃO REAL ANTES DE EXIBIR O BANNER */
  adjustHeroSize();
  renderSlide();
  restartSlideTimer();
