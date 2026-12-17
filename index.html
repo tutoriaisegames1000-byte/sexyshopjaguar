@@ -159,30 +159,42 @@ button{cursor:pointer}
  transform:translateX(100%)!important;
 }
 
-/* SETAS DO BANNER */
+/* NOVAS SETAS DO CARROSSEL DE BANNERS */
 .hero-arrow{
  position:absolute;
- z-index:3;
+ z-index:5;
  top:50%;
  transform:translateY(-50%);
- width:44px;
- height:44px;
- padding:0;
- border:1px solid #ffffff70;
- border-radius:50%;
- background:rgba(20,5,16,.55);
- color:#fff;
- font-size:32px;
- line-height:1;
  display:flex;
  align-items:center;
  justify-content:center;
- text-align:center;
+ width:32px;
+ height:32px;
+ padding:0;
+ border:0;
+ border-radius:50%;
+ background:transparent;
+ color:#fff;
+ font-size:30px;
+ font-weight:300;
+ line-height:1;
+ text-shadow:0 1px 7px rgba(0,0,0,.8);
+ opacity:.85;
+ transition:opacity .2s, color .2s, transform .2s;
 }
-.hero-arrow.prev{left:18px}
-.hero-arrow.next{right:18px}
+.hero-arrow:hover{
+ opacity:1;
+ color:var(--pink2);
+ transform:translateY(-50%) scale(1.12);
+}
+.hero-arrow.prev{left:13px}
+.hero-arrow.next{right:13px}
+.hero-arrow:active{
+ color:var(--pink);
+ transform:translateY(-50%) scale(.94);
+}
 
-/* TRÊS BOLINHAS */
+/* INDICADORES: SOMENTE BOLINHAS, SEM FUNDO CINZA */
 .hero-dots{
  position:absolute;
  z-index:4;
@@ -192,27 +204,29 @@ button{cursor:pointer}
  display:flex;
  align-items:center;
  justify-content:center;
- gap:11px;
- padding:7px 13px;
- border-radius:30px;
- background:rgba(0,0,0,.4);
+ gap:9px;
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ box-shadow:none;
 }
 .hero-dot{
- width:11px;
- height:11px;
+ width:9px;
+ height:9px;
  padding:0;
- border:1.5px solid #fff;
+ border:1px solid #fff;
  border-radius:50%;
- background:rgba(255,255,255,.45);
+ background:transparent;
  cursor:pointer;
  transition:all .25s ease;
 }
 .hero-dot.active{
- width:13px;
- height:13px;
+ width:11px;
+ height:11px;
  background:var(--pink);
  border-color:#fff;
- box-shadow:0 0 9px var(--pink),0 0 15px rgba(240,0,120,.7);
+ box-shadow:0 0 7px var(--pink),0 0 12px rgba(240,0,120,.65);
 }
 
 main{padding:0 3% 24px}
@@ -418,7 +432,7 @@ main{padding:0 3% 24px}
 }
 .arrow.prev{left:-17px}
 .arrow.next{right:-17px}
-.arrow.pressed,.hero-arrow.pressed{
+.arrow.pressed{
  background:var(--pink)!important;
  border-color:var(--pink)!important;
  color:#fff!important;
@@ -827,8 +841,18 @@ main{padding:0 3% 24px}
  }
  .hero-dots{
   bottom:10px;
-  gap:9px;
+  gap:8px;
+  padding:0;
+  background:transparent;
  }
+
+ .hero-arrow{
+  width:29px;
+  height:29px;
+  font-size:27px;
+ }
+ .hero-arrow.prev{left:8px}
+ .hero-arrow.next{right:8px}
 
  .carousel{
   grid-auto-columns:calc((100% - 16px)/2);
@@ -883,29 +907,22 @@ main{padding:0 3% 24px}
   min-height:0;
  }
  .hero-photo{background-size:contain}
- .hero-arrow{
-  width:35px;
-  height:35px;
-  font-size:26px;
- }
- .hero-arrow.prev{left:9px}
- .hero-arrow.next{right:9px}
-
- /* BOLINHAS REDUZIDAS PELA METADE NO CELULAR */
  .hero-dots{
   bottom:7px;
-  gap:4px;
-  padding:3px 5px;
+  gap:7px;
+  padding:0;
+  background:transparent;
  }
- .hero-dot{
-  width:4.5px;
-  height:4.5px;
-  border-width:1px;
+ .hero-dot{width:9px;height:9px}
+ .hero-dot.active{width:11px;height:11px}
+
+ .hero-arrow{
+  width:27px;
+  height:27px;
+  font-size:25px;
  }
- .hero-dot.active{
-  width:5.5px;
-  height:5.5px;
- }
+ .hero-arrow.prev{left:5px}
+ .hero-arrow.next{right:5px}
 
  .carousel{grid-auto-columns:65%}
  .category-title{font-size:22px}
@@ -985,8 +1002,9 @@ main{padding:0 3% 24px}
  <div class="hero-photo current" id="heroPhotoCurrent"></div>
  <div class="hero-photo next" id="heroPhotoNext"></div>
 
- <button class="hero-arrow prev" onclick="flashArrow(this);previousSlide()" aria-label="Banner anterior">‹</button>
- <button class="hero-arrow next" onclick="flashArrow(this);nextSlide()" aria-label="Próximo banner">›</button>
+ <!-- NOVAS SETAS DO BANNER -->
+ <button class="hero-arrow prev" onclick="previousSlide()" aria-label="Banner anterior">‹</button>
+ <button class="hero-arrow next" onclick="nextSlide()" aria-label="Próximo banner">›</button>
 
  <div class="hero-dots" id="heroDots" aria-label="Selecionar banner">
   <button class="hero-dot active" onclick="goToSlide(0)" aria-label="Banner 1"></button>
