@@ -514,82 +514,228 @@ main{padding:0 3% 24px}
  margin-bottom:3px;
 }
 
-/* RODAPÉ */
+/* ==================================================
+   RODAPÉ PREMIUM - SHOP JAGUAR
+   ================================================== */
+
 .footer{
  position:relative;
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- align-items:start;
- gap:25px;
- padding:65px 3.5% 16px;
- font-size:16px;
+ overflow:hidden;
+ padding:55px 5% 0;
  color:#fff;
  background:
- radial-gradient(ellipse at 50% 0%,rgba(240,0,120,.13),transparent 48%),
- linear-gradient(180deg,#100710 0%,#0a0809 35%);
- border-top:1px solid #8c175c;
- box-shadow:0 -8px 28px rgba(240,0,120,.09);
+  radial-gradient(ellipse at 50% 0%,rgba(240,0,120,.12),transparent 55%),
+  linear-gradient(145deg,#120a12 0%,#090609 48%,#100811 100%);
+ border-top:1px solid rgba(240,0,120,.55);
+ box-shadow:0 -10px 35px rgba(0,0,0,.3);
 }
+
 .footer::before{
  content:"";
  position:absolute;
- top:-2px;
- left:5%;
- width:90%;
- height:2px;
- background:linear-gradient(90deg,transparent,#f00078 20%,#ff70b7 50%,#f00078 80%,transparent);
- box-shadow:0 0 8px #f00078,0 0 18px rgba(240,0,120,.55);
-}
-.footer::after{
- content:"";
- position:absolute;
- bottom:43px;
- left:3.5%;
- right:3.5%;
+ top:0;
+ left:8%;
+ width:84%;
  height:1px;
- background:linear-gradient(90deg,transparent,#64103f 15%,#f00078 50%,#64103f 85%,transparent);
- opacity:.8;
+ background:linear-gradient(90deg,transparent,#f00078 50%,transparent);
+ box-shadow:0 0 12px rgba(240,0,120,.7);
 }
+
+.footer-content{
+ display:grid;
+ grid-template-columns:1.25fr 1fr 1fr 1.15fr;
+ gap:45px;
+ max-width:1450px;
+ margin:0 auto;
+ padding:0 0 42px;
+}
+
 .footer-column{
  min-width:0;
- line-height:1.2;
  position:relative;
 }
-.footer-column strong{
- display:block;
- margin-bottom:12px;
- padding-bottom:9px;
- color:var(--pink2);
- font-size:18px;
- font-weight:900;
- border-bottom:1px solid rgba(240,0,120,.35);
- text-shadow:0 0 10px rgba(240,0,120,.25);
+
+.footer-brand{
+ display:flex;
+ flex-direction:column;
+ gap:13px;
 }
+
+.footer-brand-name{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ color:var(--pink2);
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:1px;
+ line-height:1;
+ text-shadow:0 0 13px rgba(240,0,120,.25);
+}
+
+.footer-brand-symbol{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:39px;
+ height:39px;
+ border:1px solid rgba(255,59,158,.65);
+ border-radius:10px;
+ color:#fff;
+ background:linear-gradient(145deg,#f00078,#79003e);
+ font-size:23px;
+ font-weight:900;
+ box-shadow:0 0 16px rgba(240,0,120,.22);
+}
+
+.footer-brand-description{
+ max-width:280px;
+ margin:0;
+ color:#c8bac5;
+ font-size:13px;
+ line-height:1.8;
+}
+
+.footer-heading{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ margin:0 0 20px;
+ padding:0 0 13px;
+ color:#fff;
+ font-size:14px;
+ font-weight:900;
+ letter-spacing:1.1px;
+ text-transform:uppercase;
+ border-bottom:1px solid rgba(240,0,120,.3);
+}
+
+.footer-heading::before{
+ content:"";
+ width:4px;
+ height:17px;
+ flex:0 0 4px;
+ border-radius:5px;
+ background:var(--pink);
+ box-shadow:0 0 9px rgba(240,0,120,.6);
+}
+
 .footer-column p{
  margin:0;
- font-size:16px;
- line-height:1.4;
+ color:#d5cbd3;
+ font-size:13px;
+ line-height:1.9;
 }
-.footer-column a{
- display:block;
- color:#fff;
- text-decoration:none;
- font-size:16px;
- line-height:1.5;
- transition:color .2s;
+
+.footer-info-list{
+ display:flex;
+ flex-direction:column;
+ gap:12px;
 }
-.footer-column a:hover{
- text-decoration:underline;
+
+.footer-info-item{
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ color:#d5cbd3;
+ font-size:13px;
+ line-height:1.65;
+}
+
+.footer-info-icon{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:25px;
+ height:25px;
+ flex:0 0 25px;
+ border:1px solid rgba(240,0,120,.35);
+ border-radius:7px;
  color:var(--pink2);
+ background:rgba(240,0,120,.08);
+ font-size:12px;
 }
-.footer-copy{
- grid-column:1/-1;
- text-align:center;
- margin-top:24px;
- padding:18px 0 0;
- font-size:16px;
- color:#ddd;
+
+.footer-socials{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+}
+
+.footer-socials a{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ width:100%;
+ padding:9px 11px;
+ border:1px solid rgba(255,255,255,.08);
+ border-radius:8px;
+ color:#e8dfe6;
+ background:rgba(255,255,255,.025);
+ text-decoration:none;
+ font-size:13px;
+ line-height:1.4;
+ transition:
+  background .25s ease,
+  border-color .25s ease,
+  color .25s ease,
+  transform .25s ease;
+}
+
+.footer-social-icon{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:27px;
+ height:27px;
+ flex:0 0 27px;
+ border-radius:7px;
+ color:#fff;
+ background:rgba(240,0,120,.18);
+ font-size:12px;
+ font-weight:900;
+}
+
+.footer-socials a:hover{
+ color:#fff;
+ border-color:rgba(240,0,120,.65);
+ background:rgba(240,0,120,.11);
+ transform:translateX(3px);
+}
+
+.footer-socials a:hover .footer-social-icon{
+ background:var(--pink);
+}
+
+.footer-bottom{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ max-width:1450px;
+ margin:0 auto;
+ padding:19px 0 21px;
  border-top:1px solid rgba(240,0,120,.25);
+}
+
+.footer-copy{
+ margin:0;
+ color:#a99aa5;
+ font-size:12px;
+ line-height:1.6;
+ letter-spacing:.2px;
+}
+
+.footer-copy strong{
+ color:#e9dce5;
+ font-weight:700;
+}
+
+.footer-bottom-label{
+ color:#a99aa5;
+ font-size:11px;
+ letter-spacing:1px;
+ text-transform:uppercase;
 }
 
 /* BOTÃO FLUTUANTE DO CARRINHO */
@@ -983,16 +1129,18 @@ main{padding:0 3% 24px}
  }
  .benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
 
+ /* RODAPÉ EM TABLETS */
  .footer{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  align-items:start;
-  gap:28px 22px;
-  padding:45px 4% 20px;
+  padding:42px 4% 0;
  }
- .footer-column{width:100%;min-width:0}
- .footer-column strong{font-size:16px}
- .footer-column p,.footer-column a{font-size:14px}
- .footer-copy{font-size:14px}
+ .footer-content{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:34px 28px;
+  padding-bottom:32px;
+ }
+ .footer-brand-description{max-width:100%}
+ .footer-heading{font-size:13px}
+ .footer-bottom{padding:17px 0}
 }
 
 @media(max-width:440px){
@@ -1054,49 +1202,69 @@ main{padding:0 3% 24px}
  }
  .benefits{gap:14px 8px}
 
+ /* RODAPÉ EM CELULARES */
  .footer{
+  padding:36px 6% 0;
+ }
+ .footer-content{
   grid-template-columns:minmax(0,1fr);
-  align-items:stretch;
-  gap:25px;
-  padding:38px 6% 20px;
-  text-align:center;
+  gap:27px;
+  padding-bottom:28px;
  }
  .footer-column{
-  display:block;
   width:100%;
-  min-width:0;
-  margin:0;
-  padding:0;
   text-align:center;
  }
- .footer-column strong{
-  display:block;
-  width:100%;
-  margin:0 0 10px;
-  padding:0 0 9px;
-  font-size:16px;
-  text-align:center;
-  border-bottom:1px solid rgba(240,0,120,.4);
+ .footer-brand{
+  align-items:center;
  }
- .footer-column p,.footer-column a{
-  display:block;
-  width:100%;
-  margin:0;
-  font-size:14px;
-  line-height:1.55;
+ .footer-brand-name{
+  justify-content:center;
+  font-size:23px;
+ }
+ .footer-brand-description{
+  max-width:300px;
+  text-align:center;
+ }
+ .footer-heading{
+  justify-content:center;
+  margin-bottom:15px;
+  font-size:13px;
+ }
+ .footer-heading::before{height:14px}
+ .footer-info-list{
+  align-items:center;
+ }
+ .footer-info-item{
+  justify-content:center;
+  max-width:330px;
+  text-align:left;
+ }
+ .footer-socials{
+  max-width:320px;
+  margin:0 auto;
+ }
+ .footer-socials a{
+  text-align:left;
+ }
+ .footer-bottom{
+  flex-direction:column;
+  justify-content:center;
+  gap:7px;
+  padding:17px 0 19px;
   text-align:center;
  }
  .footer-copy{
-  grid-column:1;
-  width:100%;
-  margin:0;
-  padding:18px 0 0;
-  font-size:12px;
-  line-height:1.5;
-  text-align:center;
-  border-top:1px solid rgba(240,0,120,.35);
+  font-size:11px;
+  line-height:1.6;
  }
- .footer::after{display:none}
+ .footer-bottom-label{
+  font-size:10px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ .footer-socials a{transition:none}
 }
 </style>
 </head>
@@ -1140,30 +1308,78 @@ main{padding:0 3% 24px}
 
 <main id="categoryRoot"></main>
 
+<!-- RODAPÉ PREMIUM -->
 <footer class="footer" id="footer">
- <div class="footer-column">
-  <strong>REGIÕES ATENDIDAS:</strong>
-  <p>Jaguaquara • Baixão De Ipiúna • Itiúba • Entroncamento • Itiruçu • Itaquara • Santa Inês • Lagedo do Tabocal</p>
+
+ <div class="footer-content">
+
+  <div class="footer-column footer-brand">
+   <div class="footer-brand-name">
+    <span class="footer-brand-symbol">J</span>
+    <span>SHOP JAGUAR</span>
+   </div>
+   <p class="footer-brand-description">
+    Sua loja de confiança. Atendimento com discrição, praticidade e comodidade para você.
+   </p>
+  </div>
+
+  <div class="footer-column">
+   <h3 class="footer-heading">Regiões atendidas</h3>
+
+   <div class="footer-info-list">
+    <div class="footer-info-item">
+     <span class="footer-info-icon">⌖</span>
+     <span>Jaguaquara • Baixão De Ipiúna • Itiúba • Entroncamento • Itiruçu • Itaquara • Santa Inês • Lagedo do Tabocal</span>
+    </div>
+   </div>
+  </div>
+
+  <div class="footer-column">
+   <h3 class="footer-heading">Informações</h3>
+
+   <div class="footer-info-list">
+    <div class="footer-info-item">
+     <span class="footer-info-icon">◷</span>
+     <span>Segunda a Domingo<br>Das 8h às 22hs.</span>
+    </div>
+
+    <div class="footer-info-item">
+     <span class="footer-info-icon">R$</span>
+     <span>Dinheiro, Pix e Cartão Crédito/Débito.</span>
+    </div>
+   </div>
+  </div>
+
+  <div class="footer-column">
+   <h3 class="footer-heading">Fale conosco</h3>
+
+   <div class="footer-socials">
+    <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer">
+     <span class="footer-social-icon">IG</span>
+     <span>Instagram: @shopjaguar</span>
+    </a>
+
+    <a href="https://www.facebook.com/profile.php?id=61566510735510" target="_blank" rel="noopener noreferrer">
+     <span class="footer-social-icon">f</span>
+     <span>Facebook: Shop Jaguar</span>
+    </a>
+
+    <a href="https://wa.me/5573998443608" target="_blank" rel="noopener noreferrer">
+     <span class="footer-social-icon">WA</span>
+     <span>WhatsApp: (73) 99844-3608</span>
+    </a>
+   </div>
+  </div>
+
  </div>
 
- <div class="footer-column">
-  <strong>HORÁRIO DE ATENDIMENTO:</strong>
-  <p>Segunda a Domingo das 8h às 22hs.</p>
+ <div class="footer-bottom">
+  <p class="footer-copy">
+   © 2026 <strong>Sexy Shop Jaguar</strong> — Todos os direitos reservados.
+  </p>
+  <span class="footer-bottom-label">Shop Jaguar • Sua loja de confiança</span>
  </div>
 
- <div class="footer-column">
-  <strong>FORMAS DE PAGAMENTO:</strong>
-  <p>Dinheiro, Pix, Cartão Crédito/Débito.</p>
- </div>
-
- <div class="footer-column">
-  <strong>REDES SOCIAIS:</strong>
-  <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer">Instagram: @shopjaguar</a>
-  <a href="https://www.facebook.com/profile.php?id=61566510735510" target="_blank" rel="noopener noreferrer">Facebook: Shop Jaguar</a>
-  <a href="https://wa.me/5573998443608" target="_blank" rel="noopener noreferrer">Whatsapp: (73) 99844-3608</a>
- </div>
-
- <div class="footer-copy">© 2026 Sexy Shop Jaguar — Todos os direitos reservados.</div>
 </footer>
 
 <button class="cart-fab" onclick="openCart()" aria-label="Abrir carrinho">
