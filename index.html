@@ -1205,8 +1205,6 @@ main{padding:0 3% 24px}
 /* ==================================================
    CONFIGURAÇÃO DO DESCONTO
 
-   Altere somente este número quando quiser.
-
    5 = 5% de desconto
    10 = 10% de desconto
    0 = sem desconto e sem mensagens de desconto
@@ -1217,14 +1215,11 @@ const DESCONTO = 5;
 /* ==================================================
    CONFIGURAÇÃO DA TRANSPARÊNCIA DAS SETAS
 
-   Altere somente este número:
-
    0   = totalmente transparente
    30  = 30% de opacidade
    50  = 50% de opacidade
    70  = 70% de opacidade
    100 = totalmente opaco
-
    ================================================== */
 
 const TRANSPARENCIA_SETAS = 30;
@@ -1271,6 +1266,88 @@ let slideIndex=0;
 let zoomProduct=null;
 let isSliding=false;
 let slideTimer=null;
+
+/* ==================================================
+   SALVAMENTO AUTOMÁTICO DO CARRINHO
+
+   Os produtos ficam salvos no navegador do cliente.
+   O carrinho é recuperado mesmo após fechar a página,
+   sair do site ou atualizar a página.
+
+   ================================================== */
+
+const CART_STORAGE_KEY="shopJaguar_cart_v1";
+
+function saveCart(){
+ try{
+  const cartToSave=cart.map(item=>({
+   key:item.key,
+   quantity:item.quantity
+  }));
+
+  localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cartToSave));
+ }catch(error){
+  console.warn("Não foi possível salvar o carrinho neste navegador.",error);
+ }
+}
+
+function loadCart(){
+ try{
+  const savedCart=localStorage.getItem(CART_STORAGE_KEY);
+
+  if(!savedCart)return;
+
+  const parsedCart=JSON.parse(savedCart);
+
+  if(!Array.isArray(parsedCart))return;
+
+  const restoredCart=[];
+  const restoredKeys=new Set();
+
+  parsedCart.forEach(savedItem=>{
+   if(!savedItem||typeof savedItem.key!=="string")return;
+
+   const separatorIndex=savedItem.key.lastIndexOf("::");
+
+   if(separatorIndex===-1)return;
+
+   const categoryId=savedItem.key.substring(0,separatorIndex);
+   const productIndex=Number(savedItem.key.substring(separatorIndex+2));
+
+   if(!Number.isInteger(productIndex)||productIndex<0)return;
+
+   const category=STORE.categories.find(cat=>cat.id===categoryId);
+   const product=category&&category.products[productIndex];
+
+   if(!product)return;
+
+   const quantity=Math.floor(Number(savedItem.quantity));
+
+   if(!Number.isFinite(quantity)||quantity<1)return;
+
+   const key=productKey(categoryId,productIndex);
+
+   if(restoredKeys.has(key))return;
+
+   restoredKeys.add(key);
+
+   restoredCart.push({
+    key,
+    name:product.name,
+    price:product.price,
+    quantity
+   });
+  });
+
+  cart=restoredCart;
+
+ }catch(error){
+  console.warn("Não foi possível recuperar o carrinho salvo.",error);
+  cart=[];
+ }
+}
+
+/* ================================================== */
 
 function safeText(value){
  return String(value).replace(/[&<>"']/g,c=>({
@@ -1705,6 +1782,9 @@ function renderTotalBreakdown(total,hasUnknownPrice){
 }
 
 function updateCart(){
+ /* Salva o carrinho sempre que houver atualização. */
+ saveCart();
+
  const total=cart.reduce((sum,p)=>sum+p.quantity,0);
  document.getElementById("floatingCount").textContent=total;
 
@@ -1963,6 +2043,11 @@ function searchProducts(){
 
 /* INICIALIZAÇÃO */
 applyArrowTransparency();
+
+/* Primeiro recupera o carrinho salvo. */
+loadCart();
+
+/* Depois monta a página e atualiza a exibição do carrinho. */
 renderCategories();
 resolveAccessoryImages();
 updateCart();
@@ -1982,6 +2067,15 @@ document.addEventListener("keydown",event=>{
  if(event.key==="Escape"){
   closeImageZoom({target:document.getElementById("imageZoom")});
   closeCart();
+ }
+});
+
+/* Mantém o carrinho sincronizado se outra aba do site mudar os itens. */
+window.addEventListener("storage",event=>{
+ if(event.key===CART_STORAGE_KEY){
+  cart=[];
+  loadCart();
+  updateCart();
  }
 });
 
