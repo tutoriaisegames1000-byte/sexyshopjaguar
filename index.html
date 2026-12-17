@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sex Shop Jaguar</title>
+<title>Shop Jaguar</title>
 <link rel="icon" type="image/png" href="logomarca64x64.png">
 
 <style>
@@ -124,7 +123,7 @@ button{cursor:pointer}
  color:#fff;
 }
 
-/* BANNER: ALTURA AJUSTADA À PROPORÇÃO REAL DA FOTO */
+/* BANNER */
 .hero{
  position:relative;
  width:100%;
@@ -137,7 +136,7 @@ button{cursor:pointer}
  border-bottom:1px solid #541039;
 }
 
-/* IMAGENS SEM CORTES, BORDAS OU DISTORÇÃO */
+/* IMAGENS SEM CORTES OU DISTORÇÃO */
 .hero-photo{
  position:absolute;
  inset:0;
@@ -159,7 +158,7 @@ button{cursor:pointer}
  transform:translateX(100%)!important;
 }
 
-/* NOVAS SETAS DO CARROSSEL DE BANNERS */
+/* SETAS DO CARROSSEL DE BANNERS */
 .hero-arrow{
  position:absolute;
  z-index:5;
@@ -194,7 +193,7 @@ button{cursor:pointer}
  transform:translateY(-50%) scale(.94);
 }
 
-/* INDICADORES: SOMENTE BOLINHAS, SEM FUNDO CINZA */
+/* BOLINHAS DO BANNER: METADE DO TAMANHO ANTERIOR */
 .hero-dots{
  position:absolute;
  z-index:4;
@@ -212,8 +211,8 @@ button{cursor:pointer}
  box-shadow:none;
 }
 .hero-dot{
- width:9px;
- height:9px;
+ width:4.5px;
+ height:4.5px;
  padding:0;
  border:1px solid #fff;
  border-radius:50%;
@@ -222,11 +221,11 @@ button{cursor:pointer}
  transition:all .25s ease;
 }
 .hero-dot.active{
- width:11px;
- height:11px;
+ width:5.5px;
+ height:5.5px;
  background:var(--pink);
  border-color:#fff;
- box-shadow:0 0 7px var(--pink),0 0 12px rgba(240,0,120,.65);
+ box-shadow:0 0 5px var(--pink),0 0 8px rgba(240,0,120,.65);
 }
 
 main{padding:0 3% 24px}
@@ -412,31 +411,58 @@ main{padding:0 3% 24px}
  font-weight:bold;
 }
 
+/* SETAS DO CARROSSEL DE CATEGORIAS */
 .arrow{
  position:absolute;
  z-index:2;
  top:36%;
- width:44px;
- height:44px;
+ width:60px;
+ height:60px;
  padding:0;
- border:1px solid #ffffff70;
+ border:0;
  border-radius:50%;
- background:rgba(20,5,16,.55);
- color:#fff;
- font-size:32px;
+ background:#e9e9e9;
+ color:transparent;
+ font-size:0;
  line-height:1;
  display:flex;
  align-items:center;
  justify-content:center;
  text-align:center;
+ box-shadow:0 2px 8px rgba(0,0,0,.12);
+ transition:
+  background-color .45s ease,
+  border-color .45s ease,
+  box-shadow .45s ease,
+  transform .2s ease;
+}
+.arrow::before{
+ content:"";
+ display:block;
+ width:14px;
+ height:14px;
+ border:solid #292929;
+ border-width:0 0 1.5px 1.5px;
+ transform:rotate(45deg);
+ transition:border-color .45s ease;
+}
+.arrow.next::before{
+ border-width:1.5px 1.5px 0 0;
+ transform:rotate(45deg);
 }
 .arrow.prev{left:-17px}
 .arrow.next{right:-17px}
 .arrow.pressed{
  background:var(--pink)!important;
  border-color:var(--pink)!important;
- color:#fff!important;
- box-shadow:0 0 12px rgba(240,0,120,.65),0 0 22px rgba(240,0,120,.25);
+ color:transparent!important;
+ box-shadow:0 0 12px rgba(240,0,120,.45),0 0 22px rgba(240,0,120,.2);
+}
+.arrow.pressed::before{
+ border-color:#fff;
+}
+.arrow:active{
+ transform:scale(.94);
 }
 
 .benefits{
@@ -827,7 +853,6 @@ main{padding:0 3% 24px}
   padding:13px 17px;
  }
 
- /* BANNER COM PROPORÇÃO AUTOMÁTICA TAMBÉM NO CELULAR */
  .hero{
   width:100%;
   height:auto;
@@ -899,7 +924,6 @@ main{padding:0 3% 24px}
  .cart-grand-total span{font-size:13px}
  .cart-grand-total strong{font-size:19px}
 
- /* BANNER SEM ESPAÇO SOBRANDO EM CELULARES PEQUENOS */
  .hero{
   width:100%;
   height:auto;
@@ -913,8 +937,8 @@ main{padding:0 3% 24px}
   padding:0;
   background:transparent;
  }
- .hero-dot{width:9px;height:9px}
- .hero-dot.active{width:11px;height:11px}
+ .hero-dot{width:4.5px;height:4.5px}
+ .hero-dot.active{width:5.5px;height:5.5px}
 
  .hero-arrow{
   width:27px;
@@ -979,9 +1003,9 @@ main{padding:0 3% 24px}
 
 <header class="header">
  <div class="header-main">
-  <a class="logo" href="www.sexshopjaguar.com" aria-label="Página inicial Sex Shop Jaguar">
+  <a class="logo" href="www.shopjaguar.com" aria-label="Página inicial Shop Jaguar">
    <span class="logo-mark"></span>
-   <span>SEX SHOP<br>JAGUAR</span>
+   <span>SHOP<br>JAGUAR</span>
   </a>
 
   <form class="search" onsubmit="event.preventDefault();searchProducts()">
@@ -1002,7 +1026,6 @@ main{padding:0 3% 24px}
  <div class="hero-photo current" id="heroPhotoCurrent"></div>
  <div class="hero-photo next" id="heroPhotoNext"></div>
 
- <!-- NOVAS SETAS DO BANNER -->
  <button class="hero-arrow prev" onclick="previousSlide()" aria-label="Banner anterior">‹</button>
  <button class="hero-arrow next" onclick="nextSlide()" aria-label="Próximo banner">›</button>
 
@@ -1033,8 +1056,8 @@ main{padding:0 3% 24px}
 
  <div class="footer-column">
   <strong>REDES SOCIAIS:</strong>
-  <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer">Instagram: @sexyshopjaguar</a>
-  <a href="https://www.facebook.com/profile.php?id=61566510735510" target="_blank" rel="noopener noreferrer">Facebook: Sex Shop Jaguar</a>
+  <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer">Instagram: @shopjaguar</a>
+  <a href="https://www.facebook.com/profile.php?id=61566510735510" target="_blank" rel="noopener noreferrer">Facebook: Shop Jaguar</a>
   <a href="https://wa.me/5573998443608" target="_blank" rel="noopener noreferrer">Whatsapp: (73) 99844-3608</a>
  </div>
 
@@ -1163,11 +1186,8 @@ function resolveHeroImages(){
 
    test.onload=()=>{
     slide.loadedImage=candidate;
-
-    /* GUARDA A PROPORÇÃO ORIGINAL DA FOTO */
     slide.imageWidth=test.naturalWidth;
     slide.imageHeight=test.naturalHeight;
-
     resolve();
    };
 
@@ -1179,7 +1199,6 @@ function resolveHeroImages(){
  })));
 }
 
-/* AJUSTA A ALTURA DO CARROSSEL À FOTO REAL */
 function adjustHeroSize(){
  const firstSlide=STORE.slides.find(slide=>
   slide.loadedImage&&slide.imageWidth&&slide.imageHeight
@@ -1188,7 +1207,6 @@ function adjustHeroSize(){
  if(!firstSlide)return;
 
  const hero=document.querySelector(".hero");
-
  if(!hero)return;
 
  hero.style.aspectRatio=
@@ -1703,7 +1721,6 @@ document.addEventListener("keydown",event=>{
 });
 
 resolveHeroImages().then(()=>{
- /* APLICA A PROPORÇÃO REAL ANTES DE EXIBIR O BANNER */
  adjustHeroSize();
  renderSlide();
  restartSlideTimer();
