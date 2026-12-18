@@ -1422,6 +1422,37 @@ main{padding:0 3% 24px}
 
 
 
+<!-- TOP 10 PRODUTOS MAIS VENDIDOS: edite os nomes abaixo quando quiser -->
+<section class="top10-bar" aria-label="Top 10 produtos mais vendidos">
+ <h2 class="top10-title">🏆 TOP 10 PRODUTOS MAIS VENDIDOS</h2>
+ <div class="top10-track">
+  <div class="top10-group">
+   <span class="top10-item">🔥 <strong>1º</strong> — Produto Mais Vendido</span>
+   <span class="top10-item">⭐ <strong>2º</strong> — Produto Destaque</span>
+   <span class="top10-item">💖 <strong>3º</strong> — Produto Favorito</span>
+   <span class="top10-item">🔥 <strong>4º</strong> — Produto Surpresa</span>
+   <span class="top10-item">⭐ <strong>5º</strong> — Produto Especial</span>
+   <span class="top10-item">💋 <strong>6º</strong> — Produto Sensual</span>
+   <span class="top10-item">❤️ <strong>7º</strong> — Produto Queridinho</span>
+   <span class="top10-item">🔥 <strong>8º</strong> — Produto Popular</span>
+   <span class="top10-item">💎 <strong>9º</strong> — Produto Exclusivo</span>
+   <span class="top10-item">🏆 <strong>10º</strong> — Produto em Destaque</span>
+  </div>
+  <div class="top10-group" aria-hidden="true">
+   <span class="top10-item">🔥 <strong>1º</strong> — Produto Mais Vendido</span>
+   <span class="top10-item">⭐ <strong>2º</strong> — Produto Destaque</span>
+   <span class="top10-item">💖 <strong>3º</strong> — Produto Favorito</span>
+   <span class="top10-item">🔥 <strong>4º</strong> — Produto Surpresa</span>
+   <span class="top10-item">⭐ <strong>5º</strong> — Produto Especial</span>
+   <span class="top10-item">💋 <strong>6º</strong> — Produto Sensual</span>
+   <span class="top10-item">❤️ <strong>7º</strong> — Produto Queridinho</span>
+   <span class="top10-item">🔥 <strong>8º</strong> — Produto Popular</span>
+   <span class="top10-item">💎 <strong>9º</strong> — Produto Exclusivo</span>
+   <span class="top10-item">🏆 <strong>10º</strong> — Produto em Destaque</span>
+  </div>
+ </div>
+</section>
+
 <!-- RODAPÉ PREMIUM -->
 <footer class="footer" id="footer">
 
@@ -1483,38 +1514,7 @@ main{padding:0 3% 24px}
 
  </div>
 
-<!-- TOP 10 PRODUTOS MAIS VENDIDOS: edite os nomes abaixo quando quiser -->
-<section class="top10-bar" aria-label="Top 10 produtos mais vendidos">
- <h2 class="top10-title">🏆 TOP 10 PRODUTOS MAIS VENDIDOS</h2>
- <div class="top10-track">
-  <div class="top10-group">
-   <span class="top10-item">🔥 <strong>1º</strong> — Produto Mais Vendido</span>
-   <span class="top10-item">⭐ <strong>2º</strong> — Produto Destaque</span>
-   <span class="top10-item">💖 <strong>3º</strong> — Produto Favorito</span>
-   <span class="top10-item">🔥 <strong>4º</strong> — Produto Surpresa</span>
-   <span class="top10-item">⭐ <strong>5º</strong> — Produto Especial</span>
-   <span class="top10-item">💋 <strong>6º</strong> — Produto Sensual</span>
-   <span class="top10-item">❤️ <strong>7º</strong> — Produto Queridinho</span>
-   <span class="top10-item">🔥 <strong>8º</strong> — Produto Popular</span>
-   <span class="top10-item">💎 <strong>9º</strong> — Produto Exclusivo</span>
-   <span class="top10-item">🏆 <strong>10º</strong> — Produto em Destaque</span>
-  </div>
-  <div class="top10-group" aria-hidden="true">
-   <span class="top10-item">🔥 <strong>1º</strong> — Produto Mais Vendido</span>
-   <span class="top10-item">⭐ <strong>2º</strong> — Produto Destaque</span>
-   <span class="top10-item">💖 <strong>3º</strong> — Produto Favorito</span>
-   <span class="top10-item">🔥 <strong>4º</strong> — Produto Surpresa</span>
-   <span class="top10-item">⭐ <strong>5º</strong> — Produto Especial</span>
-   <span class="top10-item">💋 <strong>6º</strong> — Produto Sensual</span>
-   <span class="top10-item">❤️ <strong>7º</strong> — Produto Queridinho</span>
-   <span class="top10-item">🔥 <strong>8º</strong> — Produto Popular</span>
-   <span class="top10-item">💎 <strong>9º</strong> — Produto Exclusivo</span>
-   <span class="top10-item">🏆 <strong>10º</strong> — Produto em Destaque</span>
-  </div>
- </div>
-</section>
-
- <div class="footer-bottom">
+<div class="footer-bottom">
   <p class="footer-copy">
    © 2026 <strong>Sex Shop Jaguar</strong> — Todos os direitos reservados.
   </p>
@@ -1545,13 +1545,6 @@ main{padding:0 3% 24px}
 
   <ul class="cart-list" id="cartList"></ul>
 
-  <div class="cart-grand-total" id="cartTotalBreakdown">
-   <div class="cart-total-line final">
-    <span>VALOR TOTAL:</span>
-    <strong>R$ 0,00</strong>
-   </div>
-  </div>
-
   <div class="payment-method">
    <label for="paymentMethod">FORMA DE PAGAMENTO:</label>
    <select id="paymentMethod" onchange="updateCheckoutState()">
@@ -1574,6 +1567,13 @@ main{padding:0 3% 24px}
      <label for="changeFor">TROCO PARA QUANTO?</label>
      <input id="changeFor" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 100,00" oninput="updateCheckoutState()">
     </div>
+   </div>
+  </div>
+
+  <div class="cart-grand-total" id="cartTotalBreakdown">
+   <div class="cart-total-line final">
+    <span>VALOR TOTAL:</span>
+    <strong>R$ 0,00</strong>
    </div>
   </div>
 
@@ -2196,7 +2196,7 @@ function updateCart(){
  }).join(""):'<li>Seu carrinho está vazio.</li>';
 
  const cartList=document.getElementById("cartList");
- cartList.classList.toggle("has-scroll",total>=3);
+ cartList.classList.toggle("has-scroll",total>=5);
 
  const grandTotal=cart.reduce((sum,p)=>{
   const value=priceToNumber(p.price);
