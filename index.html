@@ -541,7 +541,7 @@ main{padding:0 3% 24px}
 /* BARRA ANIMADA - TOP 10 MAIS VENDIDOS */
 .top10-bar{
  position:relative; overflow:hidden; padding:15px 0;
- margin:0 0 18px;
+ margin:30px 0 30px;
  border:1px solid rgba(240,0,120,.48); border-radius:0;
  background:linear-gradient(100deg,#1b0715 0%,#351027 50%,#1b0715 100%);
  box-shadow:0 5px 18px rgba(240,0,120,.16);
@@ -860,8 +860,8 @@ main{padding:0 3% 24px}
  overscroll-behavior:contain;
 }
 .cart-list.has-scroll{
- max-height:180px;
- overflow-y:scroll;
+ max-height:280px;
+ overflow-y:auto;
  overscroll-behavior:contain;
  scrollbar-width:auto;
  scrollbar-color:var(--pink2) #351027;
@@ -2197,7 +2197,7 @@ function updateCart(){
  }).join(""):'<li>Seu carrinho está vazio.</li>';
 
  const cartList=document.getElementById("cartList");
- cartList.classList.toggle("has-scroll",total>=4);
+ cartList.classList.toggle("has-scroll",total>=5);
 
  const grandTotal=cart.reduce((sum,p)=>{
   const value=priceToNumber(p.price);
@@ -2341,6 +2341,9 @@ function updateCheckoutState(){
   if(changeFor)changeFor.value="";
  }
  const wantsChange=isCash&&needsChange&&needsChange.value==="Sim";
+ const cartList=document.getElementById("cartList");
+ const totalItems=cart.reduce((sum,p)=>sum+p.quantity,0);
+ if(cartList)cartList.classList.toggle("has-scroll",totalItems>=5||wantsChange);
  if(changeAmount)changeAmount.hidden=!wantsChange;
  if(!wantsChange&&changeFor)changeFor.value="";
 
