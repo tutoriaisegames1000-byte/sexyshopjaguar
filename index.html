@@ -109,6 +109,7 @@ button{cursor:pointer}
  display:flex;
  align-items:center;
  justify-content:center;
+ gap:9px;
  min-width:150px;
  padding:11px 25px;
  color:#fff;
@@ -126,6 +127,13 @@ button{cursor:pointer}
   color .4s ease,
   border-color .4s ease,
   box-shadow .4s ease;
+}
+.nav a img{
+ display:block;
+ width:17px;
+ height:17px;
+ flex:0 0 17px;
+ object-fit:contain;
 }
 .nav a:hover{
  background:var(--pink);
@@ -586,13 +594,13 @@ main{padding:0 3% 24px}
  align-items:center;
  gap:9px;
  margin:0 0 20px;
- padding:0 0 13px;
+ padding:13px 0 0;
  color:#fff;
  font-size:14px;
  font-weight:900;
  letter-spacing:1.1px;
  text-transform:uppercase;
- border-bottom:1px solid rgba(240,0,120,.3);
+ border-top:1px solid rgba(240,0,120,.3);
 }
 
 .footer-heading::before{
@@ -643,18 +651,22 @@ main{padding:0 3% 24px}
 
 .footer-socials{
  display:flex;
- flex-direction:row;
+ flex-direction:column;
  align-items:center;
- gap:12px;
+ justify-content:center;
+ gap:10px;
+ width:100%;
 }
 
 .footer-socials a{
  display:flex;
  align-items:center;
  justify-content:center;
- width:46px;
- height:46px;
- padding:9px;
+ gap:10px;
+ width:100%;
+ max-width:230px;
+ min-height:42px;
+ padding:8px 12px;
  border:1px solid rgba(255,255,255,.12);
  border-radius:50%;
  color:#e8dfe6;
@@ -662,6 +674,7 @@ main{padding:0 3% 24px}
  text-decoration:none;
  font-size:13px;
  line-height:1.4;
+ text-align:center;
  transition:
   background .25s ease,
   border-color .25s ease,
@@ -672,39 +685,12 @@ main{padding:0 3% 24px}
 
 .footer-socials img{
  display:block;
- width:27px;
- height:27px;
- object-fit:contain;
- flex:0 0 27px;
-}
-
-.nav a{
- gap:9px;
-}
-.nav a img{
- display:block;
  width:22px;
  height:22px;
  object-fit:contain;
  flex:0 0 22px;
 }
-.footer-socials{
- flex-direction:column;
- align-items:flex-start;
- gap:10px;
-}
-.footer-socials a{
- width:auto;
- min-height:46px;
- justify-content:flex-start;
- gap:11px;
- padding:8px 12px;
- border-radius:9px;
-}
-.footer-socials a span{
- color:inherit;
- white-space:nowrap;
-}
+
 .footer-socials a:hover{
  color:#fff;
  border-color:rgba(240,0,120,.65);
@@ -1036,14 +1022,21 @@ main{padding:0 3% 24px}
  }
  .nav{
   min-height:56px;
-  overflow-x:auto;
-  justify-content:space-evenly;
+  overflow-x:visible;
+  justify-content:center;
+  gap:8px;
   margin-bottom:19px;
   padding:10px 3% 0;
  }
  .nav a{
+  flex:1 1 0;
   min-width:0;
-  padding:11px 17px;
+  min-height:42px;
+  gap:6px;
+  padding:10px 6px;
+  font-size:11px;
+  letter-spacing:.2px;
+  text-align:center;
   border:1px solid var(--pink);
   border-radius:6px;
   box-shadow:0 0 8px rgba(240,0,120,.12);
@@ -1231,6 +1224,7 @@ main{padding:0 3% 24px}
  .footer-heading{
   justify-content:center;
   margin-bottom:15px;
+  padding-top:11px;
   font-size:13px;
  }
  .footer-heading::before{height:14px}
@@ -1243,11 +1237,13 @@ main{padding:0 3% 24px}
   text-align:left;
  }
  .footer-socials{
+  align-items:center;
   justify-content:center;
   max-width:320px;
   margin:0 auto;
  }
  .footer-socials a{
+  justify-content:center;
   text-align:center;
  }
  .footer-bottom{
@@ -1285,15 +1281,9 @@ main{padding:0 3% 24px}
  </div>
 
  <nav class="nav" aria-label="Redes sociais e contato">
-  <a href="https://wa.me/5573998443608" target="_blank" rel="noopener noreferrer">
-   <img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="" width="22" height="22">(73) 99844-3608
-  </a>
-  <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer">
-   <img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="" width="22" height="22">@ShopJaguar
-  </a>
-  <a href="https://www.facebook.com/thais.santos.459169" target="_blank" rel="noopener noreferrer">
-   <img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="" width="22" height="22">Shop Jaguar
-  </a>
+  <a href="https://wa.me/5573998443608" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="" aria-hidden="true">WHATSAPP</a>
+  <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="" aria-hidden="true">INSTAGRAM</a>
+  <a href="https://www.facebook.com/thais.santos.459169" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="" aria-hidden="true">FACEBOOK</a>
  </nav>
 </header>
 
@@ -1359,19 +1349,19 @@ main{padding:0 3% 24px}
    <h3 class="footer-heading">Fale conosco</h3>
 
    <div class="footer-socials">
+    <a href="https://wa.me/5573998443608" target="_blank" rel="noopener noreferrer">
+     <img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="" aria-hidden="true" width="22" height="22">
+     <span>WhatsApp: (73) 99844-3608</span>
+    </a>
+
     <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer">
-     <img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="Instagram" width="27" height="27">
-     <span>@shopjaguar</span>
+     <img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="" aria-hidden="true" width="22" height="22">
+     <span>Instagram: @shopjaguar</span>
     </a>
 
     <a href="https://www.facebook.com/thais.santos.459169" target="_blank" rel="noopener noreferrer">
-     <img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="Facebook" width="27" height="27">
-     <span>Shop Jaguar</span>
-    </a>
-
-    <a href="https://wa.me/5573998443608" target="_blank" rel="noopener noreferrer">
-     <img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="WhatsApp" width="27" height="27">
-     <span>(73) 99844-3608</span>
+     <img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="" aria-hidden="true" width="22" height="22">
+     <span>Facebook: Shop Jaguar</span>
     </a>
    </div>
   </div>
