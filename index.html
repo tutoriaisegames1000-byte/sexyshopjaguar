@@ -266,7 +266,8 @@ button{cursor:pointer}
  box-shadow:0 0 7px var(--pink),0 0 12px rgba(240,0,120,.65);
 }
 
-main{padding:0 3% 24px}
+main{padding:0 3% 0}
+main .category:last-child{margin-bottom:30px}
 
 /* CATEGORIAS */
 .category{
@@ -541,7 +542,7 @@ main{padding:0 3% 24px}
 /* BARRA ANIMADA - TOP 10 MAIS VENDIDOS */
 .top10-bar{
  position:relative; overflow:hidden; padding:15px 0;
- margin:30px 0 30px;
+ margin:0 0 30px;
  border:1px solid rgba(240,0,120,.48); border-radius:0;
  background:linear-gradient(100deg,#1b0715 0%,#351027 50%,#1b0715 100%);
  box-shadow:0 5px 18px rgba(240,0,120,.16);
@@ -1597,7 +1598,7 @@ main{padding:0 3% 24px}
    </div>
   </div>
 
-  <button class="checkout" id="checkoutButton" onclick="checkout()" disabled>FINALIZAR COMPRA</button>
+  <button class="checkout" id="checkoutButton" onclick="checkout()">FINALIZAR COMPRA</button>
  </section>
 </div>
 
@@ -2370,7 +2371,7 @@ function updateCheckoutState(){
  const cashDetailsValid=!isCash||
   (needsChange&&needsChange.value==="Não")||
   (wantsChange&&changeFor&&changeFor.value.trim()!==""&&Number.isFinite(changeValue)&&changeValue>0);
- checkoutButton.disabled=!cart.length||!paymentMethod.value||!cashDetailsValid;
+ checkoutButton.disabled=!cart.length;
 }
 
 /* FINALIZAR COMPRA */
