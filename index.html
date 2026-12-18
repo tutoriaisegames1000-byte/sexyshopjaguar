@@ -102,7 +102,7 @@ button{cursor:pointer}
  justify-content:space-evenly;
  gap:12px;
  padding:10px 3% 0;
- border-top:1px solid #220b1c;
+ /* Linha superior removida; espaçamentos preservados. */
  margin-bottom:19px;
 }
 .nav a{
@@ -541,9 +541,10 @@ main{padding:0 3% 24px}
 /* BARRA ANIMADA - TOP 10 MAIS VENDIDOS */
 .top10-bar{
  position:relative; overflow:hidden; padding:15px 0;
- border-top:1px solid rgba(240,0,120,.55); border-bottom:1px solid rgba(240,0,120,.55);
- background:linear-gradient(90deg,#10050d,#230817 50%,#10050d);
- box-shadow:0 0 18px rgba(240,0,120,.12);
+ margin:0 0 18px;
+ border:1px solid rgba(240,0,120,.48); border-radius:8px;
+ background:linear-gradient(100deg,#1b0715 0%,#351027 50%,#1b0715 100%);
+ box-shadow:0 5px 18px rgba(240,0,120,.16);
 }
 .top10-title{margin:0 0 10px;color:var(--pink2);text-align:center;font-size:14px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
 .top10-track{display:flex;width:max-content;animation:top10Scroll 48s linear infinite}
