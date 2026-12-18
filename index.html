@@ -1053,6 +1053,17 @@ main{padding:0 3% 24px}
  border-color:var(--pink2);
  box-shadow:0 0 0 2px rgba(240,0,120,.18);
 }
+.payment-method .cash-change{margin-top:14px}
+.payment-method .cash-change[hidden],
+.payment-method .change-amount[hidden]{display:none}
+.payment-method .change-amount{margin-top:14px}
+.payment-method input{
+ width:100%;min-height:44px;padding:10px 12px;border:1px solid #a82b7b;
+ border-radius:8px;outline:none;background:#211521;color:#fff;font:inherit;
+}
+.payment-method input:focus{
+ border-color:var(--pink2);box-shadow:0 0 0 2px rgba(240,0,120,.18);
+}
 .checkout:disabled{
  cursor:not-allowed;
  opacity:.45;
@@ -1545,10 +1556,25 @@ main{padding:0 3% 24px}
    <label for="paymentMethod">FORMA DE PAGAMENTO:</label>
    <select id="paymentMethod" onchange="updateCheckoutState()">
     <option value="">Selecione uma forma de pagamento</option>
-    <option value="Pix">Pix</option>
-    <option value="Dinheiro">Dinheiro</option>
-    <option value="Cartão">Cartão</option>
+    <option value="PIX">PIX</option>
+    <option value="DINHEIRO">DINHEIRO</option>
+    <option value="CRÉDITO">CRÉDITO</option>
+    <option value="DÉBITO">DÉBITO</option>
    </select>
+
+   <div class="cash-change" id="cashChange" hidden>
+    <label for="needsChange">PRECISA DE TROCO?</label>
+    <select id="needsChange" onchange="updateCheckoutState()">
+     <option value="">Selecione uma opção</option>
+     <option value="Não">Não</option>
+     <option value="Sim">Sim</option>
+    </select>
+
+    <div class="change-amount" id="changeAmount" hidden>
+     <label for="changeFor">TROCO PARA QUANTO?</label>
+     <input id="changeFor" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 100,00" oninput="updateCheckoutState()">
+    </div>
+   </div>
   </div>
 
   <button class="checkout" id="checkoutButton" onclick="checkout()" disabled>FINALIZAR COMPRA</button>
@@ -2170,7 +2196,7 @@ function updateCart(){
  }).join(""):'<li>Seu carrinho está vazio.</li>';
 
  const cartList=document.getElementById("cartList");
- cartList.classList.toggle("has-scroll",cart.length>=4);
+ cartList.classList.toggle("has-scroll",total>=3);
 
  const grandTotal=cart.reduce((sum,p)=>{
   const value=priceToNumber(p.price);
@@ -2301,19 +2327,54 @@ function closeOnBackdrop(event){
 function updateCheckoutState(){
  const paymentMethod=document.getElementById("paymentMethod");
  const checkoutButton=document.getElementById("checkoutButton");
+ const cashChange=document.getElementById("cashChange");
+ const needsChange=document.getElementById("needsChange");
+ const changeAmount=document.getElementById("changeAmount");
+ const changeFor=document.getElementById("changeFor");
  if(!paymentMethod||!checkoutButton)return;
 
- checkoutButton.disabled=!cart.length||!paymentMethod.value;
+ const isCash=paymentMethod.value==="DINHEIRO";
+ if(cashChange)cashChange.hidden=!isCash;
+ if(!isCash){
+  if(needsChange)needsChange.value="";
+  if(changeFor)changeFor.value="";
+ }
+ const wantsChange=isCash&&needsChange&&needsChange.value==="Sim";
+ if(changeAmount)changeAmount.hidden=!wantsChange;
+ if(!wantsChange&&changeFor)changeFor.value="";
+
+ const changeValue=changeFor?Number(String(changeFor.value).replace(",", ".")):NaN;
+ const cashDetailsValid=!isCash||
+  (needsChange&&needsChange.value==="Não")||
+  (wantsChange&&changeFor&&changeFor.value.trim()!==""&&Number.isFinite(changeValue)&&changeValue>0);
+ checkoutButton.disabled=!cart.length||!paymentMethod.value||!cashDetailsValid;
 }
 
 /* FINALIZAR COMPRA */
 function checkout(){
  const paymentMethod=document.getElementById("paymentMethod").value;
+ const needsChange=document.getElementById("needsChange");
+ const changeFor=document.getElementById("changeFor");
 
  if(!paymentMethod){
   alert("Selecione uma forma de pagamento para finalizar a compra.");
   updateCheckoutState();
   return;
+ }
+ if(paymentMethod==="DINHEIRO"){
+  if(!needsChange||!needsChange.value){
+   alert("Informe se precisa de troco.");
+   updateCheckoutState();
+   return;
+  }
+  if(needsChange.value==="Sim"){
+   const changeValue=changeFor?Number(String(changeFor.value).replace(",", ".")):NaN;
+   if(!changeFor||!changeFor.value.trim()||!Number.isFinite(changeValue)||changeValue<=0){
+    alert("Informe para quanto precisa de troco.");
+    updateCheckoutState();
+    return;
+   }
+  }
  }
  if(!cart.length){
   alert("Seu carrinho está vazio.");
@@ -2346,6 +2407,10 @@ function checkout(){
   "Gostaria de finalizar meu pedido!",
   "",
   `*FORMA DE PAGAMENTO: ${paymentMethod}*`,
+  ...(paymentMethod==="DINHEIRO" ? [
+   `Precisa de troco: ${needsChange.value}`,
+   ...(needsChange.value==="Sim" ? [`Troco para: ${formatPrice(Number(String(changeFor.value).replace(",", ".")))}`] : [])
+  ] : []),
   "",
   "━━━━━━━━━━━━━━━━━━",
   "",
