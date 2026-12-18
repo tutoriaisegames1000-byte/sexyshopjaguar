@@ -860,7 +860,7 @@ main{padding:0 3% 24px}
  overscroll-behavior:contain;
 }
 .cart-list.has-scroll{
- max-height:288px;
+ max-height:180px;
  overflow-y:scroll;
  overscroll-behavior:contain;
  scrollbar-width:auto;
@@ -871,6 +871,7 @@ main{padding:0 3% 24px}
 .cart-list.has-scroll::-webkit-scrollbar-track{
  background:#351027;
  border-radius:10px;
+ margin-block:8px;
 }
 .cart-list.has-scroll::-webkit-scrollbar-thumb{
  background:linear-gradient(180deg,var(--pink2),var(--pink));
@@ -1236,7 +1237,7 @@ main{padding:0 3% 24px}
   gap:3px;
  }
  .cart-header span{font-size:10px;letter-spacing:0}
- .cart-list.has-scroll{max-height:272px}
+ .cart-list.has-scroll{max-height:180px}
  .cart-item-grid{
   grid-template-columns:minmax(66px,1.05fr) minmax(55px,.88fr) minmax(68px,1fr) minmax(55px,.82fr);
   gap:3px;
@@ -2196,7 +2197,7 @@ function updateCart(){
  }).join(""):'<li>Seu carrinho está vazio.</li>';
 
  const cartList=document.getElementById("cartList");
- cartList.classList.toggle("has-scroll",total>=5);
+ cartList.classList.toggle("has-scroll",total>=4);
 
  const grandTotal=cart.reduce((sum,p)=>{
   const value=priceToNumber(p.price);
