@@ -146,6 +146,23 @@ button{cursor:pointer}
  box-shadow:0 0 14px rgba(240,0,120,.45);
 }
 
+/* Resposta visual imediata ao toque em celulares e tablets */
+.nav a:active,
+.nav a.pressed,
+.footer-socials a:active,
+.footer-socials a.pressed{
+ background:var(--pink)!important;
+ color:#fff!important;
+ border-color:var(--pink2)!important;
+ box-shadow:0 0 14px rgba(240,0,120,.45)!important;
+ transition:background .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.nav a,
+.footer-socials a{
+ -webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+}
+
 /* BANNER */
 .hero{
  position:relative;
@@ -594,13 +611,13 @@ main{padding:0 3% 24px}
  align-items:center;
  gap:9px;
  margin:0 0 20px;
- padding:13px 0 0;
+ padding:0 0 13px;
  color:#fff;
  font-size:14px;
  font-weight:900;
  letter-spacing:1.1px;
  text-transform:uppercase;
- border-top:1px solid rgba(240,0,120,.3);
+ border-bottom:1px solid rgba(240,0,120,.3);
 }
 
 .footer-heading::before{
@@ -668,7 +685,7 @@ main{padding:0 3% 24px}
  min-height:42px;
  padding:8px 12px;
  border:1px solid rgba(255,255,255,.12);
- border-radius:50%;
+ border-radius:8px;
  color:#e8dfe6;
  background:rgba(255,255,255,.025);
  text-decoration:none;
@@ -1223,9 +1240,11 @@ main{padding:0 3% 24px}
  }
  .footer-heading{
   justify-content:center;
-  margin-bottom:15px;
-  padding-top:11px;
+  margin:0 0 15px;
+  padding:11px 0 0;
   font-size:13px;
+  border-top:1px solid rgba(240,0,120,.3);
+  border-bottom:0;
  }
  .footer-heading::before{height:14px}
  .footer-info-list{
@@ -1308,15 +1327,6 @@ main{padding:0 3% 24px}
 <footer class="footer" id="footer">
 
  <div class="footer-content">
-
-  <div class="footer-column footer-brand">
-   <div class="footer-brand-name">
-    <span>SHOP JAGUAR</span>
-   </div>
-   <p class="footer-brand-description">
-    Sua loja de confiança. Atendimento com discrição, praticidade e comodidade para você.
-   </p>
-  </div>
 
   <div class="footer-column">
    <h3 class="footer-heading">Regiões atendidas</h3>
@@ -2263,9 +2273,19 @@ resolveAccessoryImages();
 updateCart();
 
 /* EFEITO ROSA TEMPORÁRIO NOS BOTÕES SOCIAIS */
-document.querySelector(".nav").addEventListener("click",event=>{
- const link=event.target.closest("a");
- if(link)flashSocialLink(link);
+const socialNavigation=document.querySelector(".nav");
+const footerSocials=document.querySelector(".footer-socials");
+
+[socialNavigation,footerSocials].filter(Boolean).forEach(container=>{
+ container.addEventListener("pointerdown",event=>{
+  const link=event.target.closest("a");
+  if(link)flashSocialLink(link);
+ },{passive:true});
+
+ container.addEventListener("click",event=>{
+  const link=event.target.closest("a");
+  if(link)flashSocialLink(link);
+ });
 });
 
 document.getElementById("categoryRoot").addEventListener("click",event=>{
