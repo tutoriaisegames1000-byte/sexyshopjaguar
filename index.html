@@ -570,8 +570,8 @@ main{padding:0 3% 24px}
  grid-template-columns:repeat(3,minmax(0,1fr));
  align-items:start;
  justify-items:center;
- gap:38px;
- max-width:1120px;
+ gap:70px;
+ max-width:1200px;
  margin:0 auto;
  padding:0 0 42px;
 }
@@ -613,9 +613,9 @@ main{padding:0 3% 24px}
 .footer-heading{
  display:flex;
  align-items:center;
- justify-content:center;
+ justify-content:flex-start;
  gap:9px;
- text-align:center;
+ text-align:left;
  margin:0 0 20px;
  padding:0 0 13px;
  color:#fff;
@@ -1228,7 +1228,9 @@ main{padding:0 3% 24px}
  /* RODAPÉ EM CELULARES */
  .footer{
   padding:36px 6% 0;
+  border-top:0;
  }
+ .footer::before{display:none}
  .footer-content{
   grid-template-columns:minmax(0,1fr);
   gap:27px;
@@ -1254,11 +1256,12 @@ main{padding:0 3% 24px}
  .footer-heading{
   justify-content:center;
   margin:0 0 15px;
-  padding:11px 0 0;
+  padding:11px 0 13px;
   font-size:13px;
   border-top:0;
-  border-bottom:0;
+  border-bottom:1px solid rgba(240,0,120,.3);
  }
+ .footer-column:first-child .footer-heading{border-bottom:0}
  .footer-heading::before{height:14px}
  .footer-info-list{
   align-items:flex-start;
@@ -1272,10 +1275,10 @@ main{padding:0 3% 24px}
   text-align:left;
  }
  .footer-socials{
-  align-items:flex-start;
-  justify-content:flex-start;
+  align-items:center;
+  justify-content:center;
   max-width:320px;
-  margin:0;
+  margin:0 auto;
  }
  .footer-socials a{
   width:185px;
