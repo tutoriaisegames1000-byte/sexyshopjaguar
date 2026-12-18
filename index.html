@@ -567,10 +567,10 @@ main{padding:0 3% 24px}
 
 .footer-content{
  display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-template-columns:repeat(4,minmax(0,1fr));
  align-items:start;
  justify-items:center;
- gap:70px;
+ gap:38px;
  max-width:1200px;
  margin:0 auto;
  padding:0 0 42px;
@@ -616,14 +616,14 @@ main{padding:0 3% 24px}
  justify-content:flex-start;
  gap:9px;
  text-align:left;
- margin:0 0 20px;
- padding:0 0 13px;
+ margin:0 0 15px;
+ padding:13px 0 0;
  color:#fff;
  font-size:14px;
  font-weight:900;
  letter-spacing:1.1px;
  text-transform:uppercase;
- border-bottom:1px solid rgba(240,0,120,.3);
+ border-top:1px solid rgba(240,0,120,.3);
 }
 
 .footer-heading::before{
@@ -1255,12 +1255,11 @@ main{padding:0 3% 24px}
  .footer-heading{
   justify-content:center;
   margin:0 0 15px;
-  padding:11px 0 13px;
+  padding:11px 0 0;
   font-size:13px;
-  border-top:0;
-  border-bottom:1px solid rgba(240,0,120,.3);
+  border-top:1px solid rgba(240,0,120,.3);
+  border-bottom:0;
  }
- .footer-column:first-child .footer-heading{border-bottom:0}
  .footer-heading::before{height:14px}
  .footer-info-list{
   align-items:flex-start;
@@ -1377,7 +1376,9 @@ main{padding:0 3% 24px}
      <span>Segunda a Domingo<br>Das 8h às 22hs.</span>
     </div>
    </div>
+  </div>
 
+  <div class="footer-column">
    <h3 class="footer-heading">Formas de pagamento:</h3>
 
    <div class="footer-info-list">
