@@ -538,6 +538,21 @@ main{padding:0 3% 24px}
  margin-bottom:3px;
 }
 
+/* BARRA ANIMADA - TOP 10 MAIS VENDIDOS */
+.top10-bar{
+ position:relative; overflow:hidden; padding:15px 0;
+ border-top:1px solid rgba(240,0,120,.55); border-bottom:1px solid rgba(240,0,120,.55);
+ background:linear-gradient(90deg,#10050d,#230817 50%,#10050d);
+ box-shadow:0 0 18px rgba(240,0,120,.12);
+}
+.top10-title{margin:0 0 10px;color:var(--pink2);text-align:center;font-size:14px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+.top10-track{display:flex;width:max-content;animation:top10Scroll 48s linear infinite}
+.top10-group{display:flex;flex:0 0 auto;align-items:center;gap:34px;padding-right:34px;white-space:nowrap}
+.top10-item{color:#fff;font-size:13px;font-weight:700;letter-spacing:.3px}
+.top10-item strong{color:var(--pink2)}
+.top10-bar:hover .top10-track{animation-play-state:paused}
+@keyframes top10Scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
 /* ==================================================
    RODAPÉ PREMIUM - SHOP JAGUAR
    ================================================== */
@@ -1312,6 +1327,7 @@ main{padding:0 3% 24px}
 
 @media(prefers-reduced-motion:reduce){
  .footer-socials a{transition:none}
+ .top10-track{animation:none}
 }
 </style>
 </head>
@@ -1355,6 +1371,37 @@ main{padding:0 3% 24px}
 
 <main id="categoryRoot"></main>
 
+<!-- TOP 10 PRODUTOS MAIS VENDIDOS: edite os nomes abaixo quando quiser -->
+<section class="top10-bar" aria-label="Top 10 produtos mais vendidos">
+ <h2 class="top10-title">🏆 TOP 10 PRODUTOS MAIS VENDIDOS</h2>
+ <div class="top10-track">
+  <div class="top10-group">
+   <span class="top10-item">🔥 <strong>1º</strong> — Produto Mais Vendido</span>
+   <span class="top10-item">⭐ <strong>2º</strong> — Produto Destaque</span>
+   <span class="top10-item">💖 <strong>3º</strong> — Produto Favorito</span>
+   <span class="top10-item">🔥 <strong>4º</strong> — Produto Surpresa</span>
+   <span class="top10-item">⭐ <strong>5º</strong> — Produto Especial</span>
+   <span class="top10-item">💋 <strong>6º</strong> — Produto Sensual</span>
+   <span class="top10-item">❤️ <strong>7º</strong> — Produto Queridinho</span>
+   <span class="top10-item">🔥 <strong>8º</strong> — Produto Popular</span>
+   <span class="top10-item">💎 <strong>9º</strong> — Produto Exclusivo</span>
+   <span class="top10-item">🏆 <strong>10º</strong> — Produto em Destaque</span>
+  </div>
+  <div class="top10-group" aria-hidden="true">
+   <span class="top10-item">🔥 <strong>1º</strong> — Produto Mais Vendido</span>
+   <span class="top10-item">⭐ <strong>2º</strong> — Produto Destaque</span>
+   <span class="top10-item">💖 <strong>3º</strong> — Produto Favorito</span>
+   <span class="top10-item">🔥 <strong>4º</strong> — Produto Surpresa</span>
+   <span class="top10-item">⭐ <strong>5º</strong> — Produto Especial</span>
+   <span class="top10-item">💋 <strong>6º</strong> — Produto Sensual</span>
+   <span class="top10-item">❤️ <strong>7º</strong> — Produto Queridinho</span>
+   <span class="top10-item">🔥 <strong>8º</strong> — Produto Popular</span>
+   <span class="top10-item">💎 <strong>9º</strong> — Produto Exclusivo</span>
+   <span class="top10-item">🏆 <strong>10º</strong> — Produto em Destaque</span>
+  </div>
+ </div>
+</section>
+
 <!-- RODAPÉ PREMIUM -->
 <footer class="footer" id="footer">
 
@@ -1365,7 +1412,7 @@ main{padding:0 3% 24px}
 
    <div class="footer-info-list">
     <div class="footer-info-item">
-     <span class="footer-info-icon">⌖</span>
+     <span class="footer-info-icon" aria-hidden="true">📍</span>
      <span>Jaguaquara • Baixão De Ipiúna • Itiúba • Entroncamento • Itiruçu • Itaquara • Santa Inês • Lagedo do Tabocal</span>
     </div>
    </div>
