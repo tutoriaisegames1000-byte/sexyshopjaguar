@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shop Jaguar</title>
-<link rel="icon" type="image/png" href="logomarca.png">
+<link rel="icon" type="image/png" href="logomarca64x64.png">
 
 <style>
 :root{
@@ -1581,7 +1581,7 @@ main .category:last-child{margin-bottom:30px}
  }
  .logo-image{
   width:min(220px,100%);
-  height:90px;
+  height:76px;
  }
  .nav{
   width:calc(100% - 18px);
@@ -1665,223 +1665,23 @@ main .category:last-child{margin-bottom:30px}
 }
 
 
+/* AJUSTES SOLICITADOS: TOP 10 E BOTÕES SOCIAIS NO CELULAR */
+.top10-bar{
+ border-left:0;
+ border-right:0;
+ border-top:1px solid rgba(240,0,120,.48);
+ border-bottom:1px solid rgba(240,0,120,.48);
+}
 
-/* LOGOMARCA: centralizada no próprio espaço e com tamanho ampliado */
-.header-main .logo{
- display:flex;
- width:100%;
- height:100%;
- min-width:0;
- align-items:center;
- justify-content:center;
- justify-self:stretch;
- margin:0;
-}
-.header-main .logo-image{
- display:block;
- width:min(270px,100%);
- height:104px;
- margin:0 auto;
- object-fit:contain;
- object-position:center center;
-}
-@media(min-width:801px){
- .header-main{
-  min-height:116px;
-  height:116px;
-  grid-template-columns:320px minmax(180px,1fr);
- }
-}
 @media(max-width:800px){
- .header-main{
-  min-height:0;
- }
- .header-main .logo{
-  justify-self:center;
-  max-width:100%;
- }
- .header-main .logo-image{
-  width:min(250px,100%);
-  height:100px;
- }
-}
-
-
-/* POSICIONAMENTO DA LOGOMARCA NO LOCAL INDICADO PELO CLIENTE */
-@media (min-width:801px){
- .header-main{position:relative;}
- .header-main .logo{
-  position:absolute;
-  left:-38px;
-  top:15px;
-  width:164px;
-  height:143px;
-  margin:0;
-  display:flex;
+ .footer-socials{
   align-items:center;
   justify-content:center;
-  z-index:5;
  }
- .header-main .logo-image{
-  width:150px;
-  height:138px;
-  max-width:100%;
-  margin:0;
-  object-fit:contain;
-  object-position:center;
- }
-}
-@media (max-width:800px){
- .header-main .logo{
-  position:static;
-  left:auto;
-  top:auto;
-  width:100%;
-  height:auto;
-  min-height:100px;
-  margin:0 auto;
-  justify-self:center;
- }
- .header-main .logo-image{
-  width:min(250px,100%);
-  height:100px;
- }
-}
-
-
-
-/* CORREÇÃO DA BARRA DE PESQUISA — mantém a posição da logomarca */
-@media (min-width:801px){
- .header-main{
-  grid-template-columns:320px minmax(0,1fr);
-  align-items:start;
- }
- .header-main > .search{
-  grid-column:2;
-  grid-row:1;
-  justify-self:center;
-  align-self:start;
-  width:min(700px,100%);
-  max-width:700px;
-  margin:12px 0 0;
-  position:relative;
-  left:auto;
-  right:auto;
-  transform:none;
-  z-index:1;
- }
-}
-@media (max-width:800px){
- .header-main > .search{
-  grid-column:1 / -1;
-  grid-row:2;
-  width:100%;
-  max-width:none;
-  margin:0;
-  position:relative;
-  left:auto;
-  right:auto;
-  transform:none;
- }
-}
-
-
-
-/* REDES SOCIAIS DO RODAPÉ NO CELULAR: BOTÕES EM PILHA */
-@media(max-width:800px){
- .footer-socials{
-  display:flex;
-  flex-direction:column;
-  flex-wrap:nowrap;
+ .footer-socials a{
   align-items:center;
-  justify-content:flex-start;
-  gap:10px;
-  width:100%;
-  max-width:100%;
-  margin:0 auto;
- }
- .footer-socials a{
-  display:flex;
-  flex:0 0 auto;
-  flex-direction:row;
-  align-items:center;
-  justify-content:flex-start;
-  width: min(100%, 220px);
-  max-width:220px;
-  min-width:0;
-  min-height:42px;
-  box-sizing:border-box;
-  padding:9px 16px;
-  gap:10px;
-  border:1px solid #403840;
-  border-radius:28px;
-  background:transparent;
-  box-shadow:none;
-  color:#fff;
-  font-size:13px;
-  line-height:1.3;
-  text-align:left;
- }
- .footer-socials a img{
-  display:block;
-  width:16px;
-  height:16px;
-  flex:0 0 16px;
- }
- .footer-socials a:hover,
- .footer-socials a.pressed{
-  transform:none;
-  border-color:#766777;
-  background:rgba(255,255,255,.045);
-  box-shadow:none;
- }
-}
-
-
-/* AJUSTE DE TAMANHO DOS BOTÕES DE REDES SOCIAIS */
-@media (min-width:801px){
- .nav a{
-  font-size:14px;
- }
-}
-@media (max-width:800px){
- /* Botões do cabeçalho: texto um pouco maior e mais legível */
- .nav a{
-  font-size:11px;
-  padding:9px 5px;
-  gap:5px;
- }
- .nav a img{
-  width:15px;
-  height:15px;
-  flex:0 0 15px;
- }
-
- /* Botões do rodapé no celular: maiores, mantendo a pilha vertical */
- .footer-socials{
-  gap:12px;
- }
- .footer-socials a{
-  width:min(100%,280px);
-  max-width:280px;
-  min-height:54px;
-  padding:12px 18px;
-  gap:12px;
-  font-size:15px;
-  border-radius:28px;
- }
- .footer-socials a img{
-  width:20px;
-  height:20px;
-  flex:0 0 20px;
- }
-}
-@media(max-width:360px){
- .nav a{font-size:10px;padding:8px 4px}
- .footer-socials a{
-  width:min(100%,270px);
-  max-width:270px;
-  font-size:14px;
+  justify-content:center;
+  text-align:center;
  }
 }
 
@@ -1934,28 +1734,28 @@ main .category:last-child{margin-bottom:30px}
  <h2 class="top10-title">🏆 TOP 10 PRODUTOS MAIS VENDIDOS</h2>
  <div class="top10-track">
   <div class="top10-group">
-   <span class="top10-item"><strong>1º</strong> Lubrificante Love Lub</span>
-   <span class="top10-item"><strong>2º</strong> Melzinho Do Amor</span>
-   <span class="top10-item"><strong>3º</strong> TadalaFila</span>
-   <span class="top10-item"><strong>4º</strong> Oleo Térmico</span>
-   <span class="top10-item"><strong>5º</strong> Óleo De Massagem</span>
-   <span class="top10-item"><strong>6º</strong> Bolinha Explosiva</span>
-   <span class="top10-item"><strong>7º</strong> Dessensibilizante Anal InDolor</span>
-   <span class="top10-item"><strong>8º</strong> Vibrador Golfinho</span>
-   <span class="top10-item"><strong>9º</strong> Perfume de Calcinha</span>
-   <span class="top10-item"> <strong>10º</strong> Laminas</span>
+   <span class="top10-item">🔥 <strong>1º</strong> — Produto Mais Vendido</span>
+   <span class="top10-item">⭐ <strong>2º</strong> — Produto Destaque</span>
+   <span class="top10-item">💖 <strong>3º</strong> — Produto Favorito</span>
+   <span class="top10-item">🔥 <strong>4º</strong> — Produto Surpresa</span>
+   <span class="top10-item">⭐ <strong>5º</strong> — Produto Especial</span>
+   <span class="top10-item">💋 <strong>6º</strong> — Produto Sensual</span>
+   <span class="top10-item">❤️ <strong>7º</strong> — Produto Queridinho</span>
+   <span class="top10-item">🔥 <strong>8º</strong> — Produto Popular</span>
+   <span class="top10-item">💎 <strong>9º</strong> — Produto Exclusivo</span>
+   <span class="top10-item">🏆 <strong>10º</strong> — Produto em Destaque</span>
   </div>
   <div class="top10-group" aria-hidden="true">
-   <span class="top10-item"><strong>1º</strong> Creme Japonês</span>
-   <span class="top10-item"><strong>2º</strong> Algemas</span>
-   <span class="top10-item"><strong>3º</strong> Excitante Feminino Xana Loka</span>
-   <span class="top10-item"><strong>4º</strong> Excitante Feminino Goze +</span>
-   <span class="top10-item"><strong>5º</strong> Lubrificante Rilex</span>
-   <span class="top10-item"><strong>6º</strong> Capa Peniana</span>
-   <span class="top10-item"><strong>7º</strong> Plug Anal M</span>
-   <span class="top10-item"><strong>8º</strong> Pomada Japonesinha</span>
-   <span class="top10-item"><strong>9º</strong> Dados Erótico</span>
-   <span class="top10-item"><strong>10º</strong> Gel Anestésico</span>
+   <span class="top10-item">🔥 <strong>1º</strong> — Produto Mais Vendido</span>
+   <span class="top10-item">⭐ <strong>2º</strong> — Produto Destaque</span>
+   <span class="top10-item">💖 <strong>3º</strong> — Produto Favorito</span>
+   <span class="top10-item">🔥 <strong>4º</strong> — Produto Surpresa</span>
+   <span class="top10-item">⭐ <strong>5º</strong> — Produto Especial</span>
+   <span class="top10-item">💋 <strong>6º</strong> — Produto Sensual</span>
+   <span class="top10-item">❤️ <strong>7º</strong> — Produto Queridinho</span>
+   <span class="top10-item">🔥 <strong>8º</strong> — Produto Popular</span>
+   <span class="top10-item">💎 <strong>9º</strong> — Produto Exclusivo</span>
+   <span class="top10-item">🏆 <strong>10º</strong> — Produto em Destaque</span>
   </div>
  </div>
 </section>
@@ -1970,7 +1770,8 @@ main .category:last-child{margin-bottom:30px}
 
    <div class="footer-info-list">
     <div class="footer-info-item">
-     <span>📍 Jaguaquara • Baixão De Ipiúna • Itiúba • Entroncamento • Itiruçu • Itaquara • Santa Inês • Lagedo do Tabocal</span>
+     <span class="footer-info-icon" aria-hidden="true">📍</span>
+     <span>Jaguaquara • Baixão De Ipiúna • Itiúba • Entroncamento • Itiruçu • Itaquara • Santa Inês • Lagedo do Tabocal</span>
     </div>
    </div>
   </div>
