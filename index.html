@@ -1836,6 +1836,55 @@ main .category:last-child{margin-bottom:30px}
   box-shadow:none;
  }
 }
+
+
+/* AJUSTE DE TAMANHO DOS BOTÕES DE REDES SOCIAIS */
+@media (min-width:801px){
+ .nav a{
+  font-size:14px;
+ }
+}
+@media (max-width:800px){
+ /* Botões do cabeçalho: texto um pouco maior e mais legível */
+ .nav a{
+  font-size:11px;
+  padding:9px 5px;
+  gap:5px;
+ }
+ .nav a img{
+  width:15px;
+  height:15px;
+  flex:0 0 15px;
+ }
+
+ /* Botões do rodapé no celular: maiores, mantendo a pilha vertical */
+ .footer-socials{
+  gap:12px;
+ }
+ .footer-socials a{
+  width:min(100%,280px);
+  max-width:280px;
+  min-height:54px;
+  padding:12px 18px;
+  gap:12px;
+  font-size:15px;
+  border-radius:28px;
+ }
+ .footer-socials a img{
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+ }
+}
+@media(max-width:360px){
+ .nav a{font-size:10px;padding:8px 4px}
+ .footer-socials a{
+  width:min(100%,270px);
+  max-width:270px;
+  font-size:14px;
+ }
+}
+
 </style>
 </head>
 
