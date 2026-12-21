@@ -1694,6 +1694,40 @@ main .category:last-child{margin-bottom:30px}
  }
 }
 
+
+
+/* AJUSTE: REDES SOCIAIS DO RODAPÉ EMPILHADAS NO CELULAR */
+@media(max-width:800px){
+ .footer-socials{
+  display:flex;
+  flex-direction:column;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+ }
+ .footer-socials a{
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  width:185px;
+  max-width:100%;
+  min-height:42px;
+  gap:10px;
+  padding:8px 12px;
+  text-align:left;
+ }
+ .footer-socials a img{
+  display:block;
+  flex:0 0 22px;
+  width:22px;
+  height:22px;
+ }
+}
+
 </style>
 </head>
 
