@@ -1581,7 +1581,7 @@ main .category:last-child{margin-bottom:30px}
  }
  .logo-image{
   width:min(220px,100%);
-  height:76px;
+  height:90px;
  }
  .nav{
   width:calc(100% - 18px);
@@ -1661,6 +1661,127 @@ main .category:last-child{margin-bottom:30px}
  }
  .footer-socials a{
   font-size:9px;
+ }
+}
+
+
+
+/* LOGOMARCA: centralizada no próprio espaço e com tamanho ampliado */
+.header-main .logo{
+ display:flex;
+ width:100%;
+ height:100%;
+ min-width:0;
+ align-items:center;
+ justify-content:center;
+ justify-self:stretch;
+ margin:0;
+}
+.header-main .logo-image{
+ display:block;
+ width:min(270px,100%);
+ height:104px;
+ margin:0 auto;
+ object-fit:contain;
+ object-position:center center;
+}
+@media(min-width:801px){
+ .header-main{
+  min-height:116px;
+  height:116px;
+  grid-template-columns:320px minmax(180px,1fr);
+ }
+}
+@media(max-width:800px){
+ .header-main{
+  min-height:0;
+ }
+ .header-main .logo{
+  justify-self:center;
+  max-width:100%;
+ }
+ .header-main .logo-image{
+  width:min(250px,100%);
+  height:100px;
+ }
+}
+
+
+/* POSICIONAMENTO DA LOGOMARCA NO LOCAL INDICADO PELO CLIENTE */
+@media (min-width:801px){
+ .header-main{position:relative;}
+ .header-main .logo{
+  position:absolute;
+  left:-38px;
+  top:15px;
+  width:164px;
+  height:143px;
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:5;
+ }
+ .header-main .logo-image{
+  width:150px;
+  height:138px;
+  max-width:100%;
+  margin:0;
+  object-fit:contain;
+  object-position:center;
+ }
+}
+@media (max-width:800px){
+ .header-main .logo{
+  position:static;
+  left:auto;
+  top:auto;
+  width:100%;
+  height:auto;
+  min-height:100px;
+  margin:0 auto;
+  justify-self:center;
+ }
+ .header-main .logo-image{
+  width:min(250px,100%);
+  height:100px;
+ }
+}
+
+
+
+/* CORREÇÃO DA BARRA DE PESQUISA — mantém a posição da logomarca */
+@media (min-width:801px){
+ .header-main{
+  grid-template-columns:320px minmax(0,1fr);
+  align-items:start;
+ }
+ .header-main > .search{
+  grid-column:2;
+  grid-row:1;
+  justify-self:center;
+  align-self:start;
+  width:min(700px,100%);
+  max-width:700px;
+  margin:12px 0 0;
+  position:relative;
+  left:auto;
+  right:auto;
+  transform:none;
+  z-index:1;
+ }
+}
+@media (max-width:800px){
+ .header-main > .search{
+  grid-column:1 / -1;
+  grid-row:2;
+  width:100%;
+  max-width:none;
+  margin:0;
+  position:relative;
+  left:auto;
+  right:auto;
+  transform:none;
  }
 }
 
