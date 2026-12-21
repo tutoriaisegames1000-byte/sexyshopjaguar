@@ -1544,6 +1544,126 @@ main .category:last-child{margin-bottom:30px}
  .nav a img{width:12px;height:12px;flex-basis:12px}
 }
 
+
+/* ==================================================
+   AJUSTES RESPONSIVOS — LOGOMARCA, REDES SOCIAIS E RODAPÉ
+   ================================================== */
+.logo{
+ justify-content:flex-start;
+}
+.logo-image{
+ display:block;
+ width:min(225px,100%);
+ height:66px;
+ object-fit:contain;
+}
+@media(min-width:801px){
+ .nav{
+  justify-content:center;
+  gap:clamp(36px,6vw,86px);
+ }
+ .footer-column:last-child .footer-heading{
+  justify-content:center;
+  text-align:center;
+ }
+ .footer-socials{
+  align-items:center;
+  gap:17px;
+ }
+ .footer-socials a{
+  justify-content:center;
+  text-align:center;
+ }
+}
+@media(max-width:800px){
+ .logo{
+  justify-content:center;
+ }
+ .logo-image{
+  width:min(220px,100%);
+  height:76px;
+ }
+ .nav{
+  width:calc(100% - 18px);
+  justify-content:center;
+  flex-wrap:nowrap;
+  gap:8px;
+ }
+ .nav a{
+  flex:1 1 0;
+  max-width:190px;
+  min-width:0;
+  justify-content:center;
+ }
+ .footer{
+  margin:0 3% 12px;
+  padding:26px 4% 0;
+  border:1px solid rgba(240,0,120,.55);
+  border-radius:18px;
+ }
+ .footer-column:last-child .footer-heading{
+  justify-content:center;
+  text-align:center;
+ }
+ .footer-socials{
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:stretch;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  max-width:100%;
+  margin:0 auto;
+ }
+ .footer-socials a{
+  flex:1 1 0;
+  width:auto;
+  min-width:0;
+  max-width:150px;
+  min-height:56px;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center;
+  gap:5px;
+  padding:7px 3px;
+  font-size:10px;
+  border-radius:18px;
+ }
+ .footer-socials a img{
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+ }
+ .footer-socials a span{
+  overflow-wrap:anywhere;
+ }
+ .footer-socials a:hover,
+ .footer-socials a.pressed{
+  transform:none;
+ }
+}
+@media(max-width:600px){
+ .footer-content{
+  grid-template-columns:minmax(0,1fr);
+ }
+ .footer-column{
+  max-width:340px;
+  margin:0 auto;
+ }
+}
+@media(max-width:360px){
+ .nav{
+  gap:4px;
+  width:calc(100% - 8px);
+ }
+ .footer-socials{
+  gap:5px;
+ }
+ .footer-socials a{
+  font-size:9px;
+ }
+}
+
 </style>
 </head>
 
@@ -1552,8 +1672,7 @@ main .category:last-child{margin-bottom:30px}
 <header class="header">
  <div class="header-main">
   <a class="logo" href="https://www.shopjaguar.com" aria-label="Página inicial Shop Jaguar">
-   <span class="logo-mark"></span>
-   <span>SHOP<br>JAGUAR</span>
+   <img class="logo-image" src="imagens/logmarca" alt="Shop Jaguar" onerror="const ext=['.png','.jpg','.jpeg','.webp','.svg','.gif','.avif']; const i=Number(this.dataset.attempt||0); if(i&lt;ext.length){this.dataset.attempt=i+1;this.src='imagens/logmarca'+ext[i]}else{this.onerror=null}">
   </a>
 
   <form class="search" onsubmit="event.preventDefault();searchProducts()">
