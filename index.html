@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sex Shop Jaguar</title>
+<title>Shop Jaguar</title>
 <link rel="icon" type="image/png" href="logomarca64x64.png">
 
 <style>
@@ -556,7 +556,7 @@ main .category:last-child{margin-bottom:30px}
 @keyframes top10Scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ==================================================
-   RODAPÉ PREMIUM - SEX SHOP JAGUAR
+   RODAPÉ PREMIUM - SHOP JAGUAR
    ================================================== */
 
 .footer{
@@ -1398,6 +1398,136 @@ main .category:last-child{margin-bottom:30px}
  .footer-socials a{transition:none}
  .top10-track{animation:none}
 }
+
+
+/* ==================================================
+   AJUSTES DO CABEÇALHO E RODAPÉ — MODELO DE REFERÊNCIA
+   Mantém intactos os demais componentes e funcionalidades.
+   ================================================== */
+@media (min-width:801px){
+ .header-main{
+  width:calc(100% - 40px);
+  max-width:1280px;
+  height:82px;
+  margin:0 auto;
+  padding:8px 0;
+  grid-template-columns:250px minmax(180px,1fr);
+  gap:25px;
+ }
+ .search{
+  max-width:700px;
+  height:47px;
+ }
+ .nav{
+  width:calc(100% - 40px);
+  max-width:1280px;
+  min-height:73px;
+  margin:0 auto;
+  padding:0 0 20px;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+ }
+ .nav a{
+  min-width:190px;
+  min-height:42px;
+  padding:10px 17px;
+  border:1px solid #403840;
+  border-radius:28px;
+  background:transparent;
+  box-shadow:none;
+  font-size:13px;
+  letter-spacing:0;
+ }
+ .nav a:hover,
+ .nav a.pressed{
+  border-color:#766777;
+  background:rgba(255,255,255,.045);
+  box-shadow:none;
+ }
+
+ .footer{
+  padding:55px 5% 0;
+ }
+ .footer-content{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:start;
+  justify-items:stretch;
+  gap:48px;
+  max-width:1280px;
+  margin:0 auto;
+  padding:0 0 42px;
+ }
+ .footer-column{
+  width:100%;
+  max-width:none;
+ }
+ .footer-heading{
+  justify-content:flex-start;
+  text-align:left;
+  margin:0 0 20px;
+  padding:0 0 13px;
+  border-top:0;
+  font-size:14px;
+ }
+ .footer-info-list{
+  align-items:flex-start;
+  gap:12px;
+ }
+ .footer-info-item{
+  justify-content:flex-start;
+  text-align:left;
+  color:#d5cbd3;
+ }
+ .footer-socials{
+  align-items:flex-start;
+  gap:10px;
+ }
+ .footer-socials a{
+  width:185px;
+  min-height:42px;
+  justify-content:flex-start;
+  padding:8px 12px;
+  border-radius:25px;
+  text-align:left;
+ }
+ .footer-socials a:hover,
+ .footer-socials a.pressed{
+  transform:none;
+ }
+ .footer-bottom{
+  padding:19px 0 21px;
+ }
+}
+
+@media (max-width:800px){
+ .nav{
+  min-height:0;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin:0;
+  padding:8px 4% 16px;
+ }
+ .nav a{
+  flex:0 1 185px;
+  min-width:0;
+  min-height:42px;
+  padding:9px 12px;
+  border:1px solid #403840;
+  border-radius:25px;
+  background:transparent;
+  box-shadow:none;
+  font-size:12px;
+ }
+ .nav a.pressed{
+  border-color:#766777;
+  background:rgba(255,255,255,.045);
+  box-shadow:none;
+ }
+}
+
 </style>
 </head>
 
@@ -1405,9 +1535,9 @@ main .category:last-child{margin-bottom:30px}
 
 <header class="header">
  <div class="header-main">
-  <a class="logo" href="https://www.shopjaguar.com" aria-label="Página inicial SEX SHOP JAGUAR">
+  <a class="logo" href="https://www.shopjaguar.com" aria-label="Página inicial Shop Jaguar">
    <span class="logo-mark"></span>
-   <span>SEX SHOP<br>JAGUAR</span>
+   <span>SHOP<br>JAGUAR</span>
   </a>
 
   <form class="search" onsubmit="event.preventDefault();searchProducts()">
@@ -1418,8 +1548,8 @@ main .category:last-child{margin-bottom:30px}
 
  <nav class="nav" aria-label="Redes sociais e contato">
   <a href="https://wa.me/5573998443608" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="" aria-hidden="true">(73) 99844-3608</a>
-  <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="" aria-hidden="true">@SexShopJaguar</a>
-  <a href="https://www.facebook.com/thais.santos.459169" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="" aria-hidden="true">Sex Shop Jaguar</a>
+  <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="" aria-hidden="true">@ShopJaguar</a>
+  <a href="https://www.facebook.com/thais.santos.459169" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="" aria-hidden="true">ShopJaguar</a>
  </nav>
 </header>
 
@@ -1523,12 +1653,12 @@ main .category:last-child{margin-bottom:30px}
 
     <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer">
      <img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="" aria-hidden="true" width="22" height="22">
-     <span>@SexShopJaguar</span>
+     <span>@shopjaguar</span>
     </a>
 
     <a href="https://www.facebook.com/thais.santos.459169" target="_blank" rel="noopener noreferrer">
      <img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="" aria-hidden="true" width="22" height="22">
-     <span>Sex Shop Jaguar</span>
+     <span>Shop Jaguar</span>
     </a>
    </div>
   </div>
