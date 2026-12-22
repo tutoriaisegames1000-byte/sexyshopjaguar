@@ -1113,6 +1113,9 @@ main .category:last-child{margin-bottom:30px}
  .cart-installment-note{font-size:12px}
 }
 .payment-method .change-amount{margin-top:14px}
+.payment-method .change-feedback{margin-top:9px;font-size:12px;font-weight:700;line-height:1.45}
+.payment-method .change-feedback.error{color:#ff7890}
+.payment-method .change-feedback.success{color:#62e6a0}
 .payment-method input{
  width:100%;min-height:44px;padding:10px 12px;border:1px solid #a82b7b;
  border-radius:8px;outline:none;background:#211521;color:#fff;font:inherit;
@@ -2489,6 +2492,7 @@ main .category:last-child{margin-bottom:30px}
     <div class="change-amount" id="changeAmount" hidden>
      <label for="changeFor">TROCO PARA QUANTO?</label>
      <input id="changeFor" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 100,00" oninput="updateCheckoutState()">
+     <div class="change-feedback" id="changeFeedback" aria-live="polite"></div>
     </div>
    </div>
   </div>
@@ -3373,10 +3377,29 @@ function updateCheckoutState(){
  if(!wantsChange&&changeFor)changeFor.value="";
 
  const changeValue=changeFor?Number(String(changeFor.value).replace(",", ".")):NaN;
+ const {subtotalCents,hasUnknownPrice}=getCartSubtotal();
+ const cashTotals=calculatePaymentTotals(subtotalCents,"DINHEIRO",1);
+ const changeValueCents=Number.isFinite(changeValue)?Math.round(changeValue*100):NaN;
+ const changeFeedback=document.getElementById("changeFeedback");
+ let changeAmountValid=true;
+ if(changeFeedback){
+  changeFeedback.className="change-feedback";
+  changeFeedback.textContent="";
+  if(wantsChange&&changeFor&&changeFor.value.trim()!==""){
+   if(!Number.isFinite(changeValueCents)||changeValueCents<=cashTotals.finalCents){
+    changeFeedback.classList.add("error");
+    changeFeedback.textContent="* O valor informado precisa ser maior que o valor total da compra.";
+    changeAmountValid=false;
+   }else{
+    const receivedChangeCents=changeValueCents-cashTotals.finalCents;
+    changeFeedback.classList.add("success");
+    changeFeedback.textContent=`Troco que você vai receber: ${formatCents(receivedChangeCents)}.`;
+   }
+  }
+ }
  const cashDetailsValid=!isCash||
   (needsChange&&needsChange.value==="Não")||
-  (wantsChange&&changeFor&&changeFor.value.trim()!==""&&Number.isFinite(changeValue)&&changeValue>0);
- const {subtotalCents,hasUnknownPrice}=getCartSubtotal();
+  (wantsChange&&changeFor&&changeFor.value.trim()!==""&&Number.isFinite(changeValueCents)&&changeValueCents>cashTotals.finalCents&&changeAmountValid);
  const isCredit=paymentMethod.value==="CRÉDITO";
 
  updateCreditOptions(subtotalCents,hasUnknownPrice,isCredit);
@@ -3388,7 +3411,7 @@ function updateCheckoutState(){
  );
 
  renderTotalBreakdown(values,hasUnknownPrice,paymentMethod.value);
- checkoutButton.disabled=!cart.length;
+ checkoutButton.disabled=!cart.length||!cashDetailsValid;
 }
 
 /* FINALIZAR COMPRA */
@@ -3412,6 +3435,18 @@ function checkout(){
    const changeValue=changeFor?Number(String(changeFor.value).replace(",", ".")):NaN;
    if(!changeFor||!changeFor.value.trim()||!Number.isFinite(changeValue)||changeValue<=0){
     alert("Informe para quanto precisa de troco.");
+    updateCheckoutState();
+    return;
+   }
+   const {subtotalCents,hasUnknownPrice}=getCartSubtotal();
+   if(hasUnknownPrice){
+    alert("Não foi possível calcular o total porque há produto sem preço válido.");
+    return;
+   }
+   const cashTotals=calculatePaymentTotals(subtotalCents,"DINHEIRO",1);
+   const changeValueCents=Math.round(changeValue*100);
+   if(changeValueCents<=cashTotals.finalCents){
+    alert("O valor informado para troco precisa ser maior que o valor total da compra.");
     updateCheckoutState();
     return;
    }
@@ -3443,9 +3478,8 @@ function checkout(){
   "Gostaria de finalizar meu pedido!",
   "",
   `*FORMA DE PAGAMENTO: ${paymentMethod}${paymentMethod==="CRÉDITO"?` (${installments}x)`:""}*`,
-  ...(paymentMethod==="DINHEIRO" ? [
-   `Precisa de troco: ${needsChange.value}`,
-   ...(needsChange.value==="Sim" ? [`Troco para: ${formatPrice(Number(String(changeFor.value).replace(",", ".")))}`] : [])
+  ...(paymentMethod==="DINHEIRO" && needsChange.value==="Sim" ? [
+   `Troco que o cliente vai receber: ${formatCents(Math.round(Number(String(changeFor.value).replace(",", "."))*100)-finalCents)}`
   ] : []),
   "",
   "━━━━━━━━━━━━━━━━━━",
