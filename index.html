@@ -1116,8 +1116,6 @@ main .category:last-child{margin-bottom:30px}
 .payment-method .change-feedback{margin-top:9px;font-size:12px;font-weight:700;line-height:1.45}
 .payment-method .change-feedback.error{color:#ff7890}
 .payment-method .change-feedback.success{color:#62e6a0}
-.payment-method .cash-request-summary{margin-top:11px;padding:10px 12px;border:1px solid rgba(98,230,160,.28);border-radius:10px;background:rgba(28,150,91,.10);color:#75f0b0;font-size:13px;font-weight:800;line-height:1.4}
-.payment-method .cash-request-summary[hidden]{display:none}
 .payment-method input{
  width:100%;min-height:44px;padding:10px 12px;border:1px solid #a82b7b;
  border-radius:8px;outline:none;background:#211521;color:#fff;font:inherit;
@@ -2475,7 +2473,6 @@ main .category:last-child{margin-bottom:30px}
     <option value="CRÉDITO">CRÉDITO</option>
     <option value="DÉBITO">DÉBITO</option>
    </select>
-   <div class="cash-request-summary" id="cashRequestSummary" hidden aria-live="polite"></div>
 
    <div class="credit-installments" id="creditInstallmentsBox" hidden>
     <label for="creditInstallments">PARCELAMENTO DO CRÉDITO:</label>
@@ -3384,12 +3381,6 @@ function updateCheckoutState(){
  const cashTotals=calculatePaymentTotals(subtotalCents,"DINHEIRO",1);
  const changeValueCents=Number.isFinite(changeValue)?Math.round(changeValue*100):NaN;
  const changeFeedback=document.getElementById("changeFeedback");
- const cashRequestSummary=document.getElementById("cashRequestSummary");
- if(cashRequestSummary){
-  const showCashRequest=wantsChange&&changeFor&&changeFor.value.trim()!==""&&Number.isFinite(changeValueCents)&&changeValueCents>0;
-  cashRequestSummary.hidden=!showCashRequest;
-  cashRequestSummary.textContent=showCashRequest?`💵 Troco para: ${formatCents(changeValueCents)}`:"";
- }
  let changeAmountValid=true;
  if(changeFeedback){
   changeFeedback.className="change-feedback";
@@ -3484,19 +3475,18 @@ function checkout(){
  });
 
  const messageParts=[
-  "🛍️ *NOVO PEDIDO — SEX SHOP JAGUAR*",
-  "Olá! Gostaria de finalizar meu pedido. 😊",
+  "NOVO PEDIDO - SEX SHOP JAGUAR",
+  "Olá! Gostaria de finalizar meu pedido.",
   "",
-  "━━━━━━━━━━━━━━━━━━",
-  "💳 *PAGAMENTO*",
-  `• Forma: ${paymentMethod}${paymentMethod==="CRÉDITO"?` (${installments}x)`:""}`,
+  "==============================",
+  "PAGAMENTO",
+  `Forma: ${paymentMethod}${paymentMethod==="CRÉDITO"?` (${installments}x)`:""}`,
   ...(paymentMethod==="DINHEIRO" && needsChange.value==="Sim" ? [
-   `• Troco para: ${formatCents(Math.round(Number(String(changeFor.value).replace(",", "."))*100))}`,
-   `• 💵 Vou receber de troco: *${formatCents(Math.round(Number(String(changeFor.value).replace(",", "."))*100)-finalCents)}*`
+   `Troco a receber: ${formatCents(Math.round(Number(String(changeFor.value).replace(",", "."))*100)-finalCents)}`
   ] : []),
   "",
-  "━━━━━━━━━━━━━━━━━━",
-  "🧺 *RESUMO DO PEDIDO*",
+  "==============================",
+  "RESUMO DO PEDIDO",
   "",
   ...lines,
   ""
@@ -3504,28 +3494,28 @@ function checkout(){
 
  /* O resumo do WhatsApp usa os mesmos valores exibidos no carrinho. */
  if(discount>0||isCard){
-  messageParts.push(`🧾 Total dos produtos: ${formatCents(subtotalCents)}`);
+  messageParts.push(`Total dos produtos: ${formatCents(subtotalCents)}`);
  }
 
  if(discount>0){
-  messageParts.push(`🎁 Desconto de ${formatRate(discount)}%: -${formatCents(discountCents)}`);
+  messageParts.push(`Desconto de ${formatRate(discount)}%: -${formatCents(discountCents)}`);
  }
 
  if(isCard){
-  messageParts.push(`🏷️ Taxa da maquininha: +${formatCents(feeCents)}`);
+  messageParts.push(`Taxa da maquininha: +${formatCents(feeCents)}`);
  }
 
  const totalLabel=paymentMethod==="CRÉDITO"
   ? installmentLabel(finalCents,installments)
   : formatCents(finalCents);
 
- messageParts.push(`💰 *VALOR TOTAL: ${totalLabel}*`);
+ messageParts.push(`VALOR TOTAL: ${totalLabel}`);
 
  messageParts.push(
   "",
-  "━━━━━━━━━━━━━━━━━━",
-  "🙏 Obrigado pela preferência!",
-  "💖 Sex Shop Jaguar"
+  "==============================",
+  "Obrigado pela preferência!",
+  "Sex Shop Jaguar"
  );
 
  const message=messageParts.join("\n");
