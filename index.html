@@ -2303,13 +2303,50 @@ main .category:last-child{margin-bottom:30px}
 }
 </style>
 
+
+<style>
+/* AJUSTES SOLICITADOS: destaque do total, botão e setas do banner */
+.cart-total-line.final span{
+ font-size:18px !important;
+ font-weight:900 !important;
+}
+.checkout{
+ font-size:15px !important;
+}
+.hero-arrow{
+ width:52px;
+ height:52px;
+ color:#fff;
+ opacity:1;
+ font-size:52px;
+ font-weight:700;
+ text-shadow:0 2px 5px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.9);
+ transition:color .38s ease,opacity .38s ease,transform .22s ease,text-shadow .38s ease;
+ -webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+}
+.hero-arrow.is-pressed{
+ color:var(--pink2) !important;
+ text-shadow:0 0 13px rgba(240,0,120,.65),0 2px 5px rgba(0,0,0,.85);
+}
+@media(hover:hover) and (pointer:fine){
+ .hero-arrow:hover{opacity:1;color:var(--pink2);transform:translateY(-50%) scale(1.12)}
+}
+@media(max-width:600px){
+ .hero-arrow{width:44px;height:48px;font-size:47px}
+ .cart-total-line.final span{font-size:17px !important}
+ .checkout{font-size:14px !important}
+}
+@media(prefers-reduced-motion:reduce){.hero-arrow{transition:none}}
+</style>
+
 </head>
 
 <body>
 
 <header class="header">
  <div class="header-main">
-  <a class="logo" href="https://www.sexshopjaguar.com" aria-label="Página inicial Sex Shop Jaguar">
+  <a class="logo" href="https://www.shopjaguar.com" aria-label="Página inicial Shop Jaguar">
    <img class="logo-image" src="imagens/logmarca" alt="Shop Jaguar" onerror="const ext=['.png','.jpg','.jpeg','.webp','.svg','.gif','.avif']; const i=Number(this.dataset.attempt||0); if(i&lt;ext.length){this.dataset.attempt=i+1;this.src='imagens/logmarca'+ext[i]}else{this.onerror=null}">
   </a>
 
@@ -2321,8 +2358,8 @@ main .category:last-child{margin-bottom:30px}
 
  <nav class="nav" aria-label="Redes sociais e contato">
   <a href="https://wa.me/5573998443608" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="" aria-hidden="true">(73) 99844-3608</a>
-  <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="" aria-hidden="true">@SexShopJaguar</a>
-  <a href="https://www.facebook.com/thais.santos.459169" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="" aria-hidden="true">SexShopJaguar</a>
+  <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="" aria-hidden="true">@ShopJaguar</a>
+  <a href="https://www.facebook.com/thais.santos.459169" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="" aria-hidden="true">ShopJaguar</a>
  </nav>
 </header>
 
@@ -2423,7 +2460,7 @@ main .category:last-child{margin-bottom:30px}
 
     <a href="https://www.instagram.com/sexyshopjaguar" target="_blank" rel="noopener noreferrer">
      <img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="" aria-hidden="true" width="22" height="22">
-     <span>@SexShopJaguar</span>
+     <span>@shopjaguar</span>
     </a>
 
     <a href="https://www.facebook.com/thais.santos.459169" target="_blank" rel="noopener noreferrer">
@@ -3602,6 +3639,24 @@ window.addEventListener("storage",event=>{
   loadCart();
   updateCart();
  }
+});
+
+
+/* Feedback tátil das setas: rosa durante o toque e retorno suave à cor original. */
+document.querySelectorAll(".hero-arrow").forEach(arrow=>{
+ let releaseTimer=null;
+ const press=()=>{
+  if(releaseTimer)clearTimeout(releaseTimer);
+  arrow.classList.add("is-pressed");
+ };
+ const release=()=>{
+  if(releaseTimer)clearTimeout(releaseTimer);
+  releaseTimer=setTimeout(()=>arrow.classList.remove("is-pressed"),140);
+ };
+ arrow.addEventListener("pointerdown",press);
+ arrow.addEventListener("pointerup",release);
+ arrow.addEventListener("pointercancel",release);
+ arrow.addEventListener("pointerleave",release);
 });
 
 resolveHeroImages().then(()=>{
