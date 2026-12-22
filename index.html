@@ -2027,6 +2027,72 @@ main .category:last-child{margin-bottom:30px}
  .cart-total-line.final strong{font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){.close,.cart-qty button,.checkout{transition:none}}
+/* REFINAMENTO PREMIUM DO CARRINHO */
+.cart-fab{
+ width:68px;height:68px;border:1px solid rgba(255,255,255,.2);
+ background:linear-gradient(145deg,#301326,#100811 72%);
+ box-shadow:0 12px 30px rgba(0,0,0,.48),0 0 0 5px rgba(240,0,120,.08),0 0 24px rgba(240,0,120,.28);
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.cart-fab:hover{transform:translateY(-3px);border-color:#ff70b7;box-shadow:0 15px 34px rgba(0,0,0,.52),0 0 28px rgba(240,0,120,.4)}
+.cart-fab .cart-count{display:grid;place-items:center;min-width:25px;height:25px;padding:0 6px;border:2px solid #130b12;background:linear-gradient(135deg,#ff4da6,#d90068);box-shadow:0 3px 10px #0008}
+.cart-modal{isolation:isolate}
+.cart-modal::before{content:"";position:absolute;z-index:-1;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,151,204,.8),transparent)}
+.cart-modal h2{font-size:22px;font-weight:900;letter-spacing:1.8px}
+.cart-modal h2::after{content:"Revise seus produtos e escolha como pagar";display:block;margin-left:2px;color:#a995a4;font-size:11px;font-weight:500;letter-spacing:.25px;text-shadow:none}
+.cart-header{padding:0 5px 13px}
+.cart-header span{font-size:9px;text-transform:uppercase;letter-spacing:1px}
+.cart-list{display:flex;flex-direction:column;gap:9px;margin:0 0 20px;padding:3px 2px 8px}
+.cart-list li{padding:14px 12px;border:1px solid rgba(255,255,255,.075);border-radius:13px;background:linear-gradient(115deg,rgba(255,255,255,.045),rgba(255,255,255,.018));box-shadow:0 5px 14px rgba(0,0,0,.12);transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.cart-list li:has(.cart-item-grid):hover{border-color:rgba(255,112,183,.32);background:linear-gradient(115deg,rgba(240,0,120,.085),rgba(255,255,255,.025));transform:translateY(-1px)}
+.cart-item-info{font-size:12px;line-height:1.45;letter-spacing:.1px}
+.cart-value-number{font-size:12px;font-variant-numeric:tabular-nums}
+.cart-total{color:#73efb0;text-shadow:0 0 12px rgba(25,231,131,.12)}
+.cart-qty{gap:7px}
+.cart-qty button{width:29px;height:29px;flex-basis:29px;border:1px solid rgba(255,255,255,.13);border-radius:9px;background:linear-gradient(145deg,#493044,#261a27);color:#fff;font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.cart-qty button:hover{background:linear-gradient(145deg,#bd2679,#74134b);border-color:rgba(255,160,207,.5)}
+.cart-qty strong{font-size:13px;font-variant-numeric:tabular-nums}
+.payment-method{position:relative;margin-top:3px;padding:19px 17px 17px;border-color:rgba(255,105,180,.2);background:linear-gradient(145deg,rgba(44,24,39,.9),rgba(18,13,20,.96));}
+.payment-method>label:first-child{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:1px}
+.payment-method>label:first-child::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff70b7;box-shadow:0 0 10px #ff70b7}
+.payment-method select,.payment-method input{box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.payment-method .credit-installments,.payment-method .cash-change{padding-top:13px;border-top:1px solid rgba(255,255,255,.07)}
+.payment-method .credit-installments label,.payment-method .cash-change label{font-size:10px;letter-spacing:.7px}
+.cart-grand-total{position:relative;overflow:hidden;padding:19px 20px;background:radial-gradient(ellipse at 100% 0,rgba(240,0,120,.12),transparent 55%),linear-gradient(135deg,#281522,#120e14 85%)}
+.cart-grand-total::before{content:"RESUMO DO PEDIDO";display:block;margin-bottom:2px;color:#bda8b7;font-size:9px;font-weight:800;letter-spacing:1.25px}
+.cart-total-line{font-variant-numeric:tabular-nums}
+.cart-total-line.final{margin-top:5px;padding-top:14px}
+.cart-total-line.final span{font-size:13px;font-weight:900;letter-spacing:1px}
+.cart-total-line.final strong{font-size:27px;letter-spacing:-.5px}
+.checkout{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;background:linear-gradient(110deg,#079b54,#19d77b 55%,#0da85c);box-shadow:0 10px 25px rgba(16,190,104,.2),inset 0 1px 0 rgba(255,255,255,.2);font-size:13px;letter-spacing:1.15px}
+.checkout::before{content:"✓";display:grid;place-items:center;width:23px;height:23px;border:1px solid rgba(255,255,255,.45);border-radius:50%;font-size:13px}
+.checkout:disabled{background:linear-gradient(110deg,#454047,#302b32);box-shadow:none}
+.cart-list li:not(:has(.cart-item-grid)){display:grid;place-items:center;min-height:105px;margin:4px 0 12px;border:1px dashed rgba(255,112,183,.25);background:rgba(255,255,255,.02);color:#b9a8b4;text-align:center;font-size:13px}
+@media(max-width:600px){
+ .cart-fab{right:14px;bottom:16px;width:62px;height:62px}
+ .cart-modal{padding:23px 14px 17px}
+ .cart-modal h2{gap:10px;padding-bottom:15px;font-size:18px;letter-spacing:1.2px}
+ .cart-modal h2::after{font-size:10px}
+ .cart-header{display:none}
+ .cart-list{gap:8px;margin-bottom:15px}
+ .cart-list li{padding:12px 10px}
+ .cart-item-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 5px}
+ .cart-item-info{grid-column:1/-1;padding:0 0 9px;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px}
+ .cart-item-grid>.cart-value{gap:5px}
+ .cart-item-grid>.cart-value:nth-child(2)::before{content:"PREÇO"}
+ .cart-item-grid>.cart-value:nth-child(3)::before{content:"QUANTIDADE"}
+ .cart-item-grid>.cart-value:nth-child(4)::before{content:"TOTAL"}
+ .cart-item-grid>.cart-value::before{color:#c99ab5;font-size:8px;font-weight:800;letter-spacing:.55px}
+ .cart-value-number{font-size:11px}
+ .cart-qty{gap:5px}
+ .cart-qty button{width:27px;height:27px;flex-basis:27px}
+ .payment-method{padding:15px 12px}
+ .cart-grand-total{padding:16px 14px}
+ .cart-total-line.final strong{font-size:24px}
+ .checkout{min-height:53px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.cart-fab,.cart-list li,.cart-qty button,.checkout{transition:none}}
+
 </style>
 
 </head>
