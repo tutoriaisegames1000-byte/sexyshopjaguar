@@ -3200,3 +3200,13 @@ resolveHeroImages().then(()=>{
 
 </body>
 </html>
+
+/* AJUSTE DO RODAPÉ: títulos alinhados e sem barras decorativas */
+.footer-heading::before{
+ display:none !important;
+ content:none !important;
+}
+.footer-column:nth-child(2) .footer-heading{
+ white-space:nowrap;
+ font-size:13px;
+}
