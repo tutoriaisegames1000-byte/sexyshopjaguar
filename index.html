@@ -351,7 +351,7 @@ main .category:last-child{margin-bottom:30px}
  padding:10px 11px;
  border:0;
  border-radius:25px;
- background:#19c96b;
+ background:var(--pink);
  color:#fff;
  font-size:13px;
  font-weight:900;
@@ -1925,6 +1925,20 @@ main .category:last-child{margin-bottom:30px}
  }
 }
 
+
+/* Ajustes finais: cores e botões quadrados de quantidade */
+.price-tag{background:var(--pink) !important;}
+.qty-control{background:#19c96b !important;color:#fff !important;}
+.qty-control button{
+ box-sizing:border-box !important;
+ width:30px !important;height:30px !important;
+ min-width:30px !important;max-width:30px !important;
+ min-height:30px !important;max-height:30px !important;
+ flex:0 0 30px !important;
+ aspect-ratio:1 / 1 !important;
+ padding:0 !important;
+ border-radius:0 !important;
+}
 </style>
 
 <style>
