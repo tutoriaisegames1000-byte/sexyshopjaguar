@@ -330,14 +330,16 @@ main .category:last-child{margin-bottom:30px}
 }
 .buy-line{
  display:flex;
- align-items:center;
+ flex-direction:column;
+ align-items:stretch;
  justify-content:center;
  gap:7px;
- width:min(270px,100%);
- margin:8px auto 0;
+ width:100%;
+ margin:8px 0 0;
 }
 .buy-area{
- flex:1;
+ display:block;
+ width:100%;
  min-width:0;
  margin:0;
 }
@@ -345,7 +347,8 @@ main .category:last-child{margin-bottom:30px}
  display:flex;
  align-items:center;
  justify-content:center;
- min-width:82px;
+ width:100%;
+ min-width:0;
  padding:10px 11px;
  border:0;
  border-radius:25px;
@@ -2117,6 +2120,85 @@ main .category:last-child{margin-bottom:30px}
  .cart-list.has-scroll-mobile::-webkit-scrollbar-thumb{background:#ff3b9e;border-radius:8px}
 }
 
+
+/* CORREÇÃO DEFINITIVA: mostrar no máximo 3 itens do carrinho */
+#cartList.has-scroll,
+#cartList.has-scroll-mobile,
+#cartList.has-scroll-desktop{
+ max-height:210px !important;
+ overflow-y:auto !important;
+ overscroll-behavior:contain;
+ scrollbar-width:thin;
+ scrollbar-color:var(--pink2) #21151f;
+}
+#cartList.has-scroll::-webkit-scrollbar,
+#cartList.has-scroll-mobile::-webkit-scrollbar,
+#cartList.has-scroll-desktop::-webkit-scrollbar{width:7px;display:block}
+#cartList.has-scroll::-webkit-scrollbar-track,
+#cartList.has-scroll-mobile::-webkit-scrollbar-track,
+#cartList.has-scroll-desktop::-webkit-scrollbar-track{background:#21151f;border-radius:8px}
+#cartList.has-scroll::-webkit-scrollbar-thumb,
+#cartList.has-scroll-mobile::-webkit-scrollbar-thumb,
+#cartList.has-scroll-desktop::-webkit-scrollbar-thumb{background:var(--pink2);border-radius:8px}
+
+/* Bordas dos botões de redes sociais na mesma cor da barra de pesquisa */
+.footer-socials a{
+ border:1px solid var(--pink) !important;
+}
+
+
+/* AJUSTES VISUAIS: redes do cabeçalho e botões de preço/compra */
+.nav a{
+ border:1px solid var(--pink) !important;
+ border-radius:8px !important;
+ color:#e8dfe6;
+ background:rgba(255,255,255,.025);
+ box-shadow:none;
+ transform:scale(1);
+ transition:
+  background .35s ease,
+  border-color .35s ease,
+  color .35s ease,
+  box-shadow .35s ease,
+  transform .25s ease;
+}
+@media(hover:hover) and (pointer:fine){
+ .nav a:hover{
+  color:#fff;
+  border-color:var(--pink) !important;
+  background:rgba(240,0,120,.11);
+  box-shadow:0 0 12px rgba(240,0,120,.25);
+  transform:scale(1.06);
+ }
+}
+.nav a.pressed{
+ border-color:var(--pink) !important;
+ background:rgba(240,0,120,.11);
+ transform:scale(1.03);
+}
+
+/* Cantos retos/levemente arredondados nos botões de preço e comprar */
+.price-tag,
+.buy{
+ border-radius:6px !important;
+}
+
+
+/* CORREÇÃO: botões das redes do início com o mesmo arredondamento do rodapé */
+.nav a{
+ border-radius:999px !important;
+}
+
+/* Fotos dos produtos sem efeito de zoom ao passar o mouse */
+.product img{
+ transition:none;
+ transform:none;
+}
+.product img:hover{
+ transform:none;
+ filter:none;
+}
+
 </style>
 
 </head>
@@ -3047,8 +3129,9 @@ function updateCart(){
  }).join(""):'<li>Seu carrinho está vazio.</li>';
 
  const cartList=document.getElementById("cartList");
- cartList.classList.toggle("has-scroll-mobile",cart.length>2);
+ cartList.classList.toggle("has-scroll-mobile",cart.length>3);
  cartList.classList.toggle("has-scroll-desktop",cart.length>3);
+ cartList.classList.toggle("has-scroll",cart.length>3);
 
  updateCheckoutState();
 
