@@ -14,6 +14,17 @@
  --white:#fff;
  --muted:#d9cbd5;
  --arrow-opacity:.70;
+
+ /* ==================================================
+    TAMANHO DOS TEXTOS DAS REDES SOCIAIS DO INÍCIO
+    Altere apenas o valor abaixo para aumentar ou diminuir
+    os textos do WhatsApp, Instagram e Facebook juntos.
+    Exemplos: 13px = atual | 15px = maior | 18px = maior ainda.
+    No celular, o tamanho é reduzido proporcionalmente.
+    Não altera os botões do rodapé.
+    ================================================== */
+ --tamanho-texto-redes-inicio:18px;
+
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -1815,6 +1826,22 @@ main .category:last-child{margin-bottom:30px}
   width:17px;
   height:17px;
   flex-basis:17px;
+ }
+}
+
+
+/* Aplica a configuração de tamanho dos textos das redes sociais do início. */
+.nav a{
+ font-size:var(--tamanho-texto-redes-inicio);
+}
+@media(max-width:800px){
+ .nav a{
+  font-size:calc(var(--tamanho-texto-redes-inicio) * 0.6923076923);
+ }
+}
+@media(max-width:360px){
+ .nav a{
+  font-size:calc(var(--tamanho-texto-redes-inicio) * 0.6538461538);
  }
 }
 
