@@ -4286,6 +4286,67 @@ resolveHeroImages().then(()=>{
 }
 </style>
 
+
+
+<style id="cores-editaveis-site-jaguar">
+/* ============================================================
+   PAINEL DE CORES EDITÁVEIS - SEX SHOP JAGUAR
+
+   ALTERE OS CÓDIGOS HEX ABAIXO:
+
+   OPÇÃO 1 - FUNDO GERAL DO SITE
+   --cor-fundo-site: altera o fundo atrás das categorias.
+
+   OPÇÃO 2 - COR DAS CATEGORIAS
+   --cor-fundo-categorias: altera o fundo dos blocos de categorias.
+
+   OPÇÃO 3 - COR DO RODAPÉ
+   --cor-fundo-rodape: altera o fundo da parte inferior do site.
+
+   OPÇÃO 4 - FUNDO COMPLETO DO CABEÇALHO
+   --cor-fundo-cabecalho: altera toda a faixa do cabeçalho,
+   incluindo a área atrás da logomarca, pesquisa e navegação.
+
+   Exemplo: troque #54021f por qualquer outro código HEX.
+   Altere somente os valores, mantendo o ponto e vírgula.
+   ============================================================ */
+:root {
+  /* OPÇÃO 1 - FUNDO GERAL DO SITE */
+  --cor-fundo-site: #1A0010;
+
+  /* OPÇÃO 2 - FUNDO DAS CATEGORIAS */
+  --cor-fundo-categorias: #310013;
+
+  /* OPÇÃO 3 - FUNDO DO RODAPÉ */
+  --cor-fundo-rodape: #1A0010;
+
+  /* OPÇÃO 4 - FUNDO COMPLETO DO CABEÇALHO */
+  --cor-fundo-cabecalho: #1A0010;
+}
+
+/* OPÇÃO 1: aplica a cor no fundo geral da página. */
+html, body {
+  background: var(--cor-fundo-site) !important;
+}
+
+/* OPÇÃO 2: aplica a cor nos blocos de categorias. */
+.category {
+  background: var(--cor-fundo-categorias) !important;
+}
+
+/* OPÇÃO 3: aplica a cor em todo o rodapé. */
+.footer {
+  background: var(--cor-fundo-rodape) !important;
+}
+
+/* OPÇÃO 4: aplica a cor em TODO o cabeçalho.
+   A cor cobre a faixa inteira atrás da logomarca,
+   da caixa de pesquisa e da navegação. */
+.header {
+  background: var(--cor-fundo-cabecalho) !important;
+}
+</style>
+
 </body>
 </html>
 
