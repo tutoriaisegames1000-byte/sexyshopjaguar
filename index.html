@@ -4143,89 +4143,48 @@ resolveHeroImages().then(()=>{
 }
 </style>
 
-
-
-<style>
-/* AJUSTES FINAIS SOLICITADOS */
-
-/* No zoom, os controles ficam exatamente nas cores dos controles dos produtos. */
-.zoom-buy-line .qty-control button{
-  background:#211900 !important;
-  color:#fff9b0 !important;
-  border:0 !important;
-  border-radius:50% !important;
-}
-.zoom-buy-line .qty-control button:hover,
-.zoom-buy-line .qty-control button:active{
-  background:#211900 !important;
-  color:#fff9b0 !important;
-}
-
-/* No carrinho, conserva a cor original e mantém somente o formato circular. */
-.cart-qty button{
-  background:#fff9b0 !important;
-  color:#211900 !important;
-  border:0 !important;
-  border-radius:50% !important;
-  box-shadow:none !important;
-}
+<style id="correcao-definitiva-controles">
+/* CARRINHO: manter a cor original do HTML-base; somente formato circular. */
+.cart-qty button,
 .cart-qty button:hover,
-.cart-qty button:active{
-  background:#fff9b0 !important;
-  color:#211900 !important;
+.cart-qty button:focus,
+.cart-qty button:active {
+  background: #fff9b0 !important;
+  color: #211900 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
 }
 
-/* Rodapé: textos um pouco maiores, com espaçamento confortável. */
-.footer-brand-description{
-  font-size:14px !important;
-  line-height:1.75 !important;
+/* ZOOM: reproduzir os controles das categorias, inclusive depois de COMPRAR.
+   O fundo do conjunto é creme e os botões +/- são escuros com símbolo creme. */
+.image-zoom .zoom-buy-line .qty-control,
+.image-zoom .zoom-buy-line .qty-control:hover,
+.image-zoom .zoom-buy-line .qty-control:focus,
+.image-zoom .zoom-buy-line .qty-control:active {
+  background: #fff9b0 !important;
+  color: #211900 !important;
+  border-radius: 25px !important;
 }
-.footer-heading{
-  font-size:16px !important;
-  line-height:1.35 !important;
+.image-zoom .zoom-buy-line .qty-control button,
+.image-zoom .zoom-buy-line .qty-control button:hover,
+.image-zoom .zoom-buy-line .qty-control button:focus,
+.image-zoom .zoom-buy-line .qty-control button:active {
+  background: #211900 !important;
+  color: #fff9b0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
 }
-.footer-column p,
-.footer-info-item{
-  font-size:14px !important;
-  line-height:1.7 !important;
-}
-.footer-socials a{
-  font-size:14px !important;
-  line-height:1.4 !important;
-}
-.footer-copy{
-  font-size:13px !important;
-  line-height:1.65 !important;
-}
-
-@media(max-width:800px){
-  .footer-brand-description{
-    font-size:14px !important;
-    line-height:1.7 !important;
-  }
-  .footer-heading{
-    font-size:15px !important;
-    line-height:1.35 !important;
-  }
-  .footer-column p,
-  .footer-info-item{
-    font-size:14px !important;
-    line-height:1.65 !important;
-  }
-  .footer-socials a{
-    font-size:12px !important;
-    line-height:1.35 !important;
-  }
-  .footer-copy{
-    font-size:12px !important;
-    line-height:1.6 !important;
-  }
-}
-@media(max-width:360px){
-  .footer-heading{font-size:14px !important;}
-  .footer-column p,
-  .footer-info-item{font-size:13px !important;}
-  .footer-socials a{font-size:11px !important;}
+.image-zoom .zoom-buy-line .qty-control button {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  flex: 0 0 30px !important;
+  padding: 0 !important;
 }
 </style>
 
