@@ -3163,7 +3163,7 @@ function renderTotalBreakdown(values,hasUnknownPrice,paymentMethod){
  if(discount>0||isCard){
   rows.push(`
    <div class="cart-total-line">
-    <span>Subtotal:</span>
+    <span>Total dos Produtos:</span>
     <strong>${formatCents(subtotalCents)}</strong>
    </div>
   `);
@@ -3485,6 +3485,9 @@ function checkout(){
   paymentMethod==="CRÉDITO"
    ? `CRÉDITO (${installmentLabel(finalCents,installments)})`
    : paymentMethod,
+  ...(paymentMethod==="DINHEIRO" && needsChange.value==="Não" ? [
+   "(Não precisa de troco)"
+  ] : []),
   ...(paymentMethod==="DINHEIRO" && needsChange.value==="Sim" ? [
    `Troco para: ${formatCents(Math.round(Number(String(changeFor.value).replace(",", "."))*100))}`,
    `Troco que você vai receber: ${formatCents(Math.round(Number(String(changeFor.value).replace(",", "."))*100)-finalCents)}`
