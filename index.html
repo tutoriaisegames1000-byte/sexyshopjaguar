@@ -2525,6 +2525,100 @@ main .category:last-child{margin-bottom:30px}
 }
 </style>
 
+
+<style>
+/* Ajustes finais dos controles de quantidade e navegação do zoom */
+:root{--qty-yellow:#ffd43b;--qty-yellow-hover:#ffc400;}
+.qty-control button,
+.cart-qty button{
+  display:inline-grid;
+  place-items:center;
+  width:30px !important;
+  height:30px !important;
+  min-width:30px;
+  flex:0 0 30px;
+  padding:0;
+  border:1px solid rgba(120,82,0,.22) !important;
+  border-radius:50% !important;
+  background:var(--qty-yellow) !important;
+  color:#342500 !important;
+  font-size:20px !important;
+  font-weight:900 !important;
+  line-height:1;
+  box-shadow:0 2px 5px rgba(0,0,0,.18);
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.qty-control button:hover,
+.cart-qty button:hover{background:var(--qty-yellow-hover) !important;}
+.qty-control button:active,
+.cart-qty button:active{transform:scale(.92);background:var(--qty-yellow-hover) !important;}
+
+/* A grade reserva espaço para os dois controles: 35% preço e 65% ação. */
+.zoom-buy-line{
+  display:grid !important;
+  grid-template-columns:minmax(0,35fr) minmax(0,65fr) !important;
+  gap:6px !important;
+  box-sizing:border-box !important;
+  max-width:100% !important;
+  overflow:visible !important;
+}
+.zoom-buy-line > .price-tag,
+.zoom-buy-line > .buy-area{
+  min-width:0 !important;
+  width:auto !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+.zoom-buy-line > .buy-area{overflow:visible;}
+.zoom-buy-line .qty-control{
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  gap:clamp(4px,1.5vw,9px) !important;
+  padding:5px clamp(4px,1.5vw,8px) !important;
+  overflow:visible !important;
+}
+.zoom-buy-line .qty-control button{
+  width:30px !important;height:30px !important;flex:0 0 30px !important;
+  border-radius:50% !important;
+}
+.zoom-buy-line .buy-area > .buy{width:100% !important;min-width:0 !important;}
+
+.zoom-nav{
+  position:absolute;
+  z-index:32;
+  top:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:48px;
+  height:64px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#fff;
+  font-size:58px;
+  font-weight:700;
+  line-height:1;
+  text-shadow:0 2px 6px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.8);
+  transform:translateY(-50%);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .25s ease,transform .2s ease,text-shadow .25s ease;
+}
+.zoom-prev{left:10px;}
+.zoom-next{right:10px;}
+.zoom-nav:active{color:var(--pink2);transform:translateY(-50%) scale(.94);}
+@media(hover:hover) and (pointer:fine){.zoom-nav:hover{color:var(--pink2);transform:translateY(-50%) scale(1.1);}}
+@media(max-width:600px){
+ .zoom-nav{width:36px;height:54px;font-size:48px;}
+ .zoom-prev{left:2px;}.zoom-next{right:2px;}
+ .zoom-buy-line .qty-control{gap:4px !important;padding-left:3px !important;padding-right:3px !important;}
+ .zoom-buy-line .qty-control button{width:27px !important;height:27px !important;flex-basis:27px !important;}
+}
+</style>
+
 </head>
 
 <body>
@@ -2671,6 +2765,8 @@ main .category:last-child{margin-bottom:30px}
 
 <div class="image-zoom" id="imageZoom" onclick="closeImageZoom(event)" aria-label="Imagem ampliada">
  <button class="zoom-close" onclick="closeImageZoom(event)" aria-label="Fechar imagem">×</button>
+ <button class="zoom-nav zoom-prev" onclick="changeZoomProduct(-1)" aria-label="Produto anterior">‹</button>
+ <button class="zoom-nav zoom-next" onclick="changeZoomProduct(1)" aria-label="Próximo produto">›</button>
  <div class="zoom-content">
   <img id="zoomedImage" alt="Imagem ampliada do produto">
   <div class="zoom-buy-line" id="zoomBuyLine"></div>
@@ -3521,6 +3617,21 @@ function openImageZoom(img){
  updateZoomBuyLine();
  document.getElementById("imageZoom").classList.add("open");
  document.body.style.overflow="hidden";
+}
+
+function changeZoomProduct(direction){
+ if(!zoomProduct)return;
+ const images=[...document.querySelectorAll(".product img[data-category-id][data-product-index]")]
+  .filter(img=>img.src && img.naturalWidth>0);
+ if(!images.length)return;
+ const current=images.findIndex(img=>img.dataset.categoryId===zoomProduct.categoryId && Number(img.dataset.productIndex)===zoomProduct.index);
+ const nextIndex=(Math.max(0,current)+direction+images.length)%images.length;
+ const nextImage=images[nextIndex];
+ zoomProduct={categoryId:nextImage.dataset.categoryId,index:Number(nextImage.dataset.productIndex)};
+ const enlarged=document.getElementById("zoomedImage");
+ enlarged.src=nextImage.src;
+ updateZoomBuyLine();
+ requestAnimationFrame(fitZoomControlsToImage);
 }
 
 function updateZoomBuyLine(){
