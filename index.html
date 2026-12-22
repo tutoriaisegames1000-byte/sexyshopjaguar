@@ -1762,7 +1762,9 @@ main .category:last-child{margin-bottom:30px}
  }
  .header-main .logo{
   position:absolute;
-  left:0;
+  /* Move a logomarca até 157px para a esquerda no computador,
+     reduzindo o deslocamento em telas menores. */
+  left:clamp(-157px, calc(338px - 26vw), 0px);
   top:0;
   width:250px;
   height:155px;
