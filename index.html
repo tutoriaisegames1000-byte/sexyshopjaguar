@@ -2340,6 +2340,98 @@ main .category:last-child{margin-bottom:30px}
 @media(prefers-reduced-motion:reduce){.hero-arrow{transition:none}}
 </style>
 
+<style>
+/* Correções do toque das setas: não manter o estado rosa no celular. */
+.hero-arrow,
+.hero-arrow:focus,
+.hero-arrow:focus-visible{
+ color:#fff;
+ outline:none;
+}
+.hero-arrow.is-pressed{
+ color:var(--pink2) !important;
+ transition:color .38s ease,text-shadow .38s ease,opacity .25s ease;
+}
+@media(hover:hover) and (pointer:fine){
+ .hero-arrow:hover{
+  color:var(--pink2);
+ }
+}
+@media(hover:none), (pointer:coarse){
+ .hero-arrow:hover,
+ .hero-arrow:focus,
+ .hero-arrow:focus-visible{
+  color:#fff !important;
+  transform:translateY(-50%);
+ }
+ .hero-arrow:active{
+  color:var(--pink2) !important;
+ }
+}
+
+/* Zoom sem rolagem horizontal; controles acompanham a largura da imagem. */
+.image-zoom{
+ box-sizing:border-box;
+ width:100%;
+ max-width:100%;
+ padding:16px;
+ overflow-x:hidden;
+}
+.zoom-content{
+ box-sizing:border-box;
+ display:flex;
+ flex:0 1 auto;
+ width:fit-content;
+ max-width:100%;
+ min-width:0;
+ max-height:100%;
+ overflow-x:hidden;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+}
+.image-zoom img{
+ display:block;
+ flex:0 1 auto;
+ width:auto;
+ height:auto;
+ max-width:100%;
+ max-height:calc(82vh - 75px);
+ object-fit:contain;
+}
+.zoom-buy-line{
+ box-sizing:border-box;
+ flex:0 0 auto;
+ max-width:100%;
+ min-width:0;
+ margin-left:auto;
+ margin-right:auto;
+}
+.zoom-buy-line > .price-tag,
+.zoom-buy-line > .buy-area{
+ min-width:0;
+}
+.zoom-buy-line > .buy-area > .buy,
+.zoom-buy-line > .buy-area > .qty-control{
+ max-width:100%;
+}
+@media(max-width:600px){
+ .image-zoom{
+  padding:12px 8px;
+ }
+ .zoom-content{
+  width:fit-content;
+  max-width:100%;
+ }
+ .image-zoom img{
+  max-width:100%;
+  max-height:calc(78vh - 72px);
+ }
+ .zoom-buy-line{
+  gap:6px;
+ }
+}
+</style>
+
 </head>
 
 <body>
@@ -3642,7 +3734,7 @@ window.addEventListener("storage",event=>{
 });
 
 
-/* Feedback tátil das setas: rosa durante o toque e retorno suave à cor original. */
+/* Feedback tátil das setas: rosa apenas durante o toque e retorno suave. */
 document.querySelectorAll(".hero-arrow").forEach(arrow=>{
  let releaseTimer=null;
  const press=()=>{
@@ -3651,12 +3743,31 @@ document.querySelectorAll(".hero-arrow").forEach(arrow=>{
  };
  const release=()=>{
   if(releaseTimer)clearTimeout(releaseTimer);
-  releaseTimer=setTimeout(()=>arrow.classList.remove("is-pressed"),140);
+  releaseTimer=setTimeout(()=>{
+   arrow.classList.remove("is-pressed");
+   arrow.blur();
+  },180);
  };
- arrow.addEventListener("pointerdown",press);
- arrow.addEventListener("pointerup",release);
- arrow.addEventListener("pointercancel",release);
- arrow.addEventListener("pointerleave",release);
+ arrow.addEventListener("pointerdown",press,{passive:true});
+ arrow.addEventListener("pointerup",release,{passive:true});
+ arrow.addEventListener("pointercancel",release,{passive:true});
+ arrow.addEventListener("pointerleave",release,{passive:true});
+ arrow.addEventListener("touchend",release,{passive:true});
+ arrow.addEventListener("touchcancel",release,{passive:true});
+ arrow.addEventListener("click",release);
+});
+
+/* Mantém a linha de preço e botões exatamente na largura visível da foto. */
+function fitZoomControlsToImage(){
+ const image=document.getElementById("zoomedImage");
+ const line=document.getElementById("zoomBuyLine");
+ if(!image||!line||!image.src)return;
+ const width=image.getBoundingClientRect().width;
+ if(width>0)line.style.setProperty("width",width+"px","important");
+}
+window.addEventListener("resize",fitZoomControlsToImage,{passive:true});
+document.getElementById("zoomedImage").addEventListener("load",()=>{
+ requestAnimationFrame(fitZoomControlsToImage);
 });
 
 resolveHeroImages().then(()=>{
