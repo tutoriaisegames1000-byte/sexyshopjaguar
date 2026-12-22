@@ -1924,6 +1924,27 @@ main .category:last-child{margin-bottom:30px}
 }
 
 </style>
+
+<style>
+/* CORREÇÃO DO RODAPÉ: remove as barras rosas e mantém os títulos alinhados */
+.footer-heading::before{
+  display:none !important;
+  content:none !important;
+}
+@media (min-width:801px){
+  .footer-heading{
+    min-height:34px;
+    box-sizing:border-box;
+    align-items:center;
+  }
+  .footer-column:nth-child(2) .footer-heading{
+    white-space:nowrap;
+    font-size:12px;
+    letter-spacing:.65px;
+  }
+}
+</style>
+
 </head>
 
 <body>
@@ -3201,12 +3222,3 @@ resolveHeroImages().then(()=>{
 </body>
 </html>
 
-/* AJUSTE DO RODAPÉ: títulos alinhados e sem barras decorativas */
-.footer-heading::before{
- display:none !important;
- content:none !important;
-}
-.footer-column:nth-child(2) .footer-heading{
- white-space:nowrap;
- font-size:13px;
-}
