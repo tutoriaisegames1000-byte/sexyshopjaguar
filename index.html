@@ -323,7 +323,7 @@ main .category:last-child{margin-bottom:30px}
  width:100%;
  aspect-ratio:1/1;
  object-fit:cover;
- border:1px solid #a82b7b;
+ border:0;
  border-radius:10px;
  background:linear-gradient(135deg,#4a1741,#17101e);
  cursor:zoom-in;
@@ -2740,7 +2740,7 @@ function renderTotalBreakdown(values,hasUnknownPrice,paymentMethod){
  if(discount>0){
   rows.push(`
    <div class="cart-total-line discount">
-    <span>Desconto de ${formatRate(discount)}%:</span>
+    <span>Desconto do site ${formatRate(discount)}%:</span>
     <strong>-${formatCents(discountCents)}</strong>
    </div>
   `);
