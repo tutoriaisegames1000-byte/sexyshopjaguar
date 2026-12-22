@@ -1116,6 +1116,8 @@ main .category:last-child{margin-bottom:30px}
 .payment-method .change-feedback{margin-top:9px;font-size:12px;font-weight:700;line-height:1.45}
 .payment-method .change-feedback.error{color:#ff7890}
 .payment-method .change-feedback.success{color:#62e6a0}
+.payment-method .cash-change-summary{margin-top:10px;color:#62e6a0;font-size:13px;font-weight:700;line-height:1.45}
+.payment-method .cash-change-summary[hidden]{display:none}
 .payment-method input{
  width:100%;min-height:44px;padding:10px 12px;border:1px solid #a82b7b;
  border-radius:8px;outline:none;background:#211521;color:#fff;font:inherit;
@@ -3362,7 +3364,6 @@ function updateCheckoutState(){
  if(!paymentMethod||!checkoutButton)return;
 
  const isCash=paymentMethod.value==="DINHEIRO";
- if(cashChange)cashChange.hidden=!isCash;
  if(!isCash){
   if(needsChange)needsChange.value="";
   if(changeFor)changeFor.value="";
@@ -3471,52 +3472,43 @@ function checkout(){
  const lines=cart.map(p=>{
   const unitPrice=priceToNumber(p.price);
   const lineCents=Math.round((unitPrice+Number.EPSILON)*100)*p.quantity;
-  return `• ${p.quantity} ${p.name}: ${formatCents(lineCents)}`;
+  return `* ${p.quantity} ${p.name}: ${formatCents(lineCents)}`;
  });
 
  const messageParts=[
-  "NOVO PEDIDO - SEX SHOP JAGUAR",
   "Olá! Gostaria de finalizar meu pedido.",
   "",
-  "==============================",
-  "PAGAMENTO",
-  `Forma: ${paymentMethod}${paymentMethod==="CRÉDITO"?` (${installments}x)`:""}`,
+  "━━━━━━━━━━━━━━━━━━━━",
+  "*FORMA DE PAGAMENTO:*",
+  paymentMethod==="CRÉDITO"
+   ? `CRÉDITO (${installmentLabel(finalCents,installments)})`
+   : paymentMethod,
   ...(paymentMethod==="DINHEIRO" && needsChange.value==="Sim" ? [
-   `Troco a receber: ${formatCents(Math.round(Number(String(changeFor.value).replace(",", "."))*100)-finalCents)}`
+   `Troco para: ${formatCents(Math.round(Number(String(changeFor.value).replace(",", "."))*100))}`,
+   `Troco que você vai receber: ${formatCents(Math.round(Number(String(changeFor.value).replace(",", "."))*100)-finalCents)}`
   ] : []),
   "",
-  "==============================",
-  "RESUMO DO PEDIDO",
+  "━━━━━━━━━━━━━━━━━━━━",
   "",
-  ...lines,
+  "*RESUMO DO PEDIDO:*",
+  "",
+  ...lines.map(line=>line.replace(/\p{Extended_Pictographic}/gu, "")),
   ""
  ];
 
- /* O resumo do WhatsApp usa os mesmos valores exibidos no carrinho. */
- if(discount>0||isCard){
-  messageParts.push(`Total dos produtos: ${formatCents(subtotalCents)}`);
- }
+ /* Mantém o formato enviado pelo cliente; apenas renomeia o subtotal. */
+ messageParts.push(`Subtotal: ${formatCents(subtotalCents)}`);
 
  if(discount>0){
-  messageParts.push(`Desconto de ${formatRate(discount)}%: -${formatCents(discountCents)}`);
+  messageParts.push(`Desconto do site (${formatRate(discount)}%): -${formatCents(discountCents)}`);
  }
 
  if(isCard){
   messageParts.push(`Taxa da maquininha: +${formatCents(feeCents)}`);
  }
 
- const totalLabel=paymentMethod==="CRÉDITO"
-  ? installmentLabel(finalCents,installments)
-  : formatCents(finalCents);
-
- messageParts.push(`VALOR TOTAL: ${totalLabel}`);
-
- messageParts.push(
-  "",
-  "==============================",
-  "Obrigado pela preferência!",
-  "Sex Shop Jaguar"
- );
+ messageParts.push(`*VALOR TOTAL:* ${formatCents(finalCents)}`);
+ messageParts.push("━━━━━━━━━━━━━━━━━━━━");
 
  const message=messageParts.join("\n");
 
