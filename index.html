@@ -977,6 +977,19 @@ main .category:last-child{margin-bottom:30px}
 .cart-total-line.discount{
  color:#ffeb00;
 }
+.cart-total-line.card-fee{
+ color:#ffc28e;
+}
+.cart-installment-note{
+ color:#e9dce5;
+ font-size:13px;
+ line-height:1.5;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+.cart-installment-note strong{
+ color:#fff;
+}
 .cart-total-line.final{
  margin-top:5px;
  padding-top:12px;
@@ -1085,9 +1098,18 @@ main .category:last-child{margin-bottom:30px}
  border-color:var(--pink2);
  box-shadow:0 0 0 2px rgba(240,0,120,.18);
 }
-.payment-method .cash-change{margin-top:14px}
+.payment-method .cash-change,
+.payment-method .credit-installments{margin-top:14px}
 .payment-method .cash-change[hidden],
-.payment-method .change-amount[hidden]{display:none}
+.payment-method .change-amount[hidden],
+.payment-method .credit-installments[hidden]{display:none}
+.payment-method .credit-installments select{
+ font-size:13px;
+}
+@media(max-width:440px){
+ .payment-method .credit-installments select{font-size:12px;padding:10px 6px}
+ .cart-installment-note{font-size:12px}
+}
 .payment-method .change-amount{margin-top:14px}
 .payment-method input{
  width:100%;min-height:44px;padding:10px 12px;border:1px solid #a82b7b;
@@ -2023,6 +2045,13 @@ main .category:last-child{margin-bottom:30px}
     <option value="DÉBITO">DÉBITO</option>
    </select>
 
+   <div class="credit-installments" id="creditInstallmentsBox" hidden>
+    <label for="creditInstallments">PARCELAMENTO DO CRÉDITO:</label>
+    <select id="creditInstallments" onchange="updateCheckoutState()" disabled>
+     <option value="1">1x</option>
+    </select>
+   </div>
+
    <div class="cash-change" id="cashChange" hidden>
     <label for="needsChange">PRECISA DE TROCO?</label>
     <select id="needsChange" onchange="updateCheckoutState()">
@@ -2038,7 +2067,7 @@ main .category:last-child{margin-bottom:30px}
    </div>
   </div>
 
-  <div class="cart-grand-total" id="cartTotalBreakdown">
+  <div class="cart-grand-total" id="cartTotalBreakdown" aria-live="polite" aria-atomic="true">
    <div class="cart-total-line final">
     <span>VALOR TOTAL:</span>
     <strong>R$ 0,00</strong>
@@ -2060,6 +2089,28 @@ main .category:last-child{margin-bottom:30px}
    ================================================== */
 
 const DESCONTO = 5;
+
+/* ==================================================
+   CONFIGURAÇÃO DAS TAXAS DA MÁQUINA DE CARTÃO
+
+   Altere os números abaixo para atualizar as taxas.
+   Use ponto nos decimais: 2.09 = 2,09%.
+
+   Cálculo: aplica o desconto primeiro, depois soma ao
+   valor com desconto a taxa percentual selecionada.
+   PIX e DINHEIRO não recebem taxa de cartão.
+   ================================================== */
+
+const TAXA_DEBITO = 2.09;
+
+const TAXAS_CREDITO = {
+ 1: 3.99,
+ 2: 9.86,
+ 3: 11.24,
+ 4: 13.59,
+ 5: 14.52,
+ 6: 15.22
+};
 
 /* ==================================================
    CONFIGURAÇÃO DA TRANSPARÊNCIA DAS SETAS
@@ -2229,13 +2280,87 @@ function getDiscountRate(){
  return Math.min(100,Math.max(0,Number(DESCONTO)||0));
 }
 
-function calculateDiscount(total){
- const discount=getDiscountRate();
- return Math.round(total*(1-discount/100)*100)/100;
+/* Todos os totais são calculados em centavos para evitar
+   diferenças de arredondamento entre o carrinho e o WhatsApp. */
+function formatCents(cents){
+ return formatPrice(cents/100);
 }
 
-function calculateDiscountAmount(total){
- return Math.round((total-calculateDiscount(total))*100)/100;
+function formatRate(value){
+ return Number(value).toLocaleString("pt-BR",{maximumFractionDigits:2});
+}
+
+function getCartSubtotal(){
+ let subtotalCents=0;
+ let hasUnknownPrice=false;
+
+ cart.forEach(item=>{
+  const price=priceToNumber(item.price);
+  if(price===null||price<0){
+   hasUnknownPrice=true;
+   return;
+  }
+  subtotalCents+=Math.round((price+Number.EPSILON)*100)*item.quantity;
+ });
+
+ return {subtotalCents,hasUnknownPrice};
+}
+
+function getCreditInstallmentCount(){
+ const value=Number(document.getElementById("creditInstallments").value);
+ return Number.isInteger(value)&&value>=1&&value<=6?value:1;
+}
+
+function calculatePaymentTotals(subtotalCents,paymentMethod,installments=1){
+ const discount=getDiscountRate();
+ const discountedCents=Math.round(subtotalCents*(100-discount)/100);
+ const discountCents=subtotalCents-discountedCents;
+ const isCard=paymentMethod==="DÉBITO"||paymentMethod==="CRÉDITO";
+ const rate=paymentMethod==="DÉBITO"
+  ? TAXA_DEBITO
+  : paymentMethod==="CRÉDITO"
+   ? TAXAS_CREDITO[installments]
+   : 0;
+ const feeRate=Math.max(0,Number(rate)||0);
+ const feeCents=Math.round(discountedCents*Math.round(feeRate*100)/10000);
+ const finalCents=discountedCents+feeCents;
+
+ return {
+  subtotalCents,discount,discountCents,discountedCents,
+  isCard,feeRate,feeCents,finalCents,installments
+ };
+}
+
+function installmentLabel(finalCents,installments){
+ const unitCents=Math.round(finalCents/installments);
+ return `${installments}x de ${formatCents(unitCents)}`;
+}
+
+function updateCreditOptions(subtotalCents,hasUnknownPrice,isCredit){
+ const box=document.getElementById("creditInstallmentsBox");
+ const select=document.getElementById("creditInstallments");
+
+ box.hidden=!isCredit;
+ select.disabled=!isCredit||!cart.length||hasUnknownPrice;
+
+ if(!isCredit){
+  select.value="1";
+  return;
+ }
+
+ const selected=getCreditInstallmentCount();
+
+ select.innerHTML=Array.from({length:6},(_,i)=>{
+  const count=i+1;
+  const values=calculatePaymentTotals(subtotalCents,"CRÉDITO",count);
+  const label=hasUnknownPrice
+   ? `${count}x - consulte (${formatRate(values.feeRate)}%)`
+   : `${installmentLabel(values.finalCents,count)} (${formatRate(values.feeRate)}%)`;
+
+  return `<option value="${count}">${safeText(label)}</option>`;
+ }).join("");
+
+ select.value=String(selected);
 }
 
 function getQuantity(categoryId,index){
@@ -2583,8 +2708,8 @@ function addToCart(categoryId,index){
  playAddSound();
 }
 
-/* GERA O RESUMO DOS VALORES */
-function renderTotalBreakdown(total,hasUnknownPrice){
+/* GERA O RESUMO DOS VALORES, COM DESCONTO E TAXA DO CARTÃO */
+function renderTotalBreakdown(values,hasUnknownPrice,paymentMethod){
  const container=document.getElementById("cartTotalBreakdown");
  if(!container)return;
 
@@ -2598,36 +2723,47 @@ function renderTotalBreakdown(total,hasUnknownPrice){
   return;
  }
 
- const discount=getDiscountRate();
- const finalTotal=calculateDiscount(total);
+ const {subtotalCents,discount,discountCents,
+        isCard,feeCents,finalCents,installments}=values;
 
- if(discount>0){
-  const discountAmount=calculateDiscountAmount(total);
+ const rows=[];
 
-  container.innerHTML=`
+ if(discount>0||isCard){
+  rows.push(`
    <div class="cart-total-line">
     <span>Total dos Produtos:</span>
-    <strong>${formatPrice(total)}</strong>
+    <strong>${formatCents(subtotalCents)}</strong>
    </div>
-
-   <div class="cart-total-line discount">
-    <span>Desconto de ${discount}%:</span>
-    <strong>-${formatPrice(discountAmount)}</strong>
-   </div>
-
-   <div class="cart-total-line final">
-    <span>VALOR TOTAL:</span>
-    <strong>${formatPrice(finalTotal)}</strong>
-   </div>
-  `;
- }else{
-  container.innerHTML=`
-   <div class="cart-total-line final">
-    <span>VALOR TOTAL:</span>
-    <strong>${formatPrice(total)}</strong>
-   </div>
-  `;
+  `);
  }
+
+ if(discount>0){
+  rows.push(`
+   <div class="cart-total-line discount">
+    <span>Desconto de ${formatRate(discount)}%:</span>
+    <strong>-${formatCents(discountCents)}</strong>
+   </div>
+  `);
+ }
+
+ if(isCard){
+  rows.push(`
+   <div class="cart-total-line card-fee">
+    <span>Taxa da Maquininha:</span>
+    <strong>+${formatCents(feeCents)}</strong>
+   </div>
+  `);
+ }
+
+ rows.push(`
+  <div class="cart-total-line final">
+   <span>VALOR TOTAL:</span>
+   <strong>${formatCents(finalCents)}</strong>
+  </div>
+ `);
+
+ const markup=rows.join("");
+ if(container.innerHTML!==markup)container.innerHTML=markup;
 }
 
 function updateCart(){
@@ -2639,7 +2775,7 @@ function updateCart(){
 
  document.getElementById("cartList").innerHTML=cart.length?cart.map(p=>{
   const unitPrice=priceToNumber(p.price);
-  const lineTotal=unitPrice===null?"R$ --,--":formatPrice(unitPrice*p.quantity);
+  const lineTotal=unitPrice===null?"R$ --,--":formatCents(Math.round((unitPrice+Number.EPSILON)*100)*p.quantity);
 
   return `
    <li>
@@ -2666,14 +2802,6 @@ function updateCart(){
  const cartList=document.getElementById("cartList");
  cartList.classList.toggle("has-scroll",total>=5);
 
- const grandTotal=cart.reduce((sum,p)=>{
-  const value=priceToNumber(p.price);
-  return sum+(value===null?0:value*p.quantity);
- },0);
-
- const hasUnknownPrice=cart.some(p=>priceToNumber(p.price)===null);
-
- renderTotalBreakdown(grandTotal,hasUnknownPrice);
  updateCheckoutState();
 
  STORE.categories.forEach(cat=>cat.products.forEach((p,i)=>{
@@ -2810,7 +2938,7 @@ function updateCheckoutState(){
  const wantsChange=isCash&&needsChange&&needsChange.value==="Sim";
  const cartList=document.getElementById("cartList");
  const totalItems=cart.reduce((sum,p)=>sum+p.quantity,0);
- if(cartList)cartList.classList.toggle("has-scroll",totalItems>=5||wantsChange);
+ if(cartList)cartList.classList.toggle("has-scroll",totalItems>=5||wantsChange||paymentMethod.value==="CRÉDITO");
  if(changeAmount)changeAmount.hidden=!wantsChange;
  if(!wantsChange&&changeFor)changeFor.value="";
 
@@ -2818,6 +2946,18 @@ function updateCheckoutState(){
  const cashDetailsValid=!isCash||
   (needsChange&&needsChange.value==="Não")||
   (wantsChange&&changeFor&&changeFor.value.trim()!==""&&Number.isFinite(changeValue)&&changeValue>0);
+ const {subtotalCents,hasUnknownPrice}=getCartSubtotal();
+ const isCredit=paymentMethod.value==="CRÉDITO";
+
+ updateCreditOptions(subtotalCents,hasUnknownPrice,isCredit);
+
+ const values=calculatePaymentTotals(
+  subtotalCents,
+  paymentMethod.value,
+  isCredit?getCreditInstallmentCount():1
+ );
+
+ renderTotalBreakdown(values,hasUnknownPrice,paymentMethod.value);
  checkoutButton.disabled=!cart.length;
 }
 
@@ -2852,32 +2992,27 @@ function checkout(){
   return;
  }
 
- const grandTotal=cart.reduce((sum,p)=>{
-  const value=priceToNumber(p.price);
-  return sum+(value===null?0:value*p.quantity);
- },0);
-
- const hasUnknownPrice=cart.some(p=>priceToNumber(p.price)===null);
+ const {subtotalCents,hasUnknownPrice}=getCartSubtotal();
 
  if(hasUnknownPrice){
   alert("Não foi possível calcular o total porque há produto sem preço válido.");
   return;
  }
 
- const discount=getDiscountRate();
- const discountedTotal=calculateDiscount(grandTotal);
- const discountAmount=calculateDiscountAmount(grandTotal);
+ const installments=paymentMethod==="CRÉDITO"?getCreditInstallmentCount():1;
+ const values=calculatePaymentTotals(subtotalCents,paymentMethod,installments);
+ const {discount,discountCents,isCard,feeCents,finalCents}=values;
 
  const lines=cart.map(p=>{
   const unitPrice=priceToNumber(p.price);
-  const subtotal=unitPrice*p.quantity;
-  return `• ${p.quantity} ${p.name}: ${formatPrice(subtotal)}`;
+  const lineCents=Math.round((unitPrice+Number.EPSILON)*100)*p.quantity;
+  return `• ${p.quantity} ${p.name}: ${formatCents(lineCents)}`;
  });
 
  const messageParts=[
   "Gostaria de finalizar meu pedido!",
   "",
-  `*FORMA DE PAGAMENTO: ${paymentMethod}*`,
+  `*FORMA DE PAGAMENTO: ${paymentMethod}${paymentMethod==="CRÉDITO"?` (${installments}x)`:""}*`,
   ...(paymentMethod==="DINHEIRO" ? [
    `Precisa de troco: ${needsChange.value}`,
    ...(needsChange.value==="Sim" ? [`Troco para: ${formatPrice(Number(String(changeFor.value).replace(",", ".")))}`] : [])
@@ -2891,19 +3026,24 @@ function checkout(){
   ""
  ];
 
- /* COM DESCONTO: EXIBE AS TRÊS LINHAS */
- if(discount>0){
-  messageParts.push(
-   `Total dos Produtos: ${formatPrice(grandTotal)}`,
-   `Desconto de ${discount}%: -${formatPrice(discountAmount)}`,
-   `*VALOR TOTAL: ${formatPrice(discountedTotal)}*`
-  );
- }else{
-  /* SEM DESCONTO: MOSTRA SOMENTE O VALOR TOTAL */
-  messageParts.push(
-   `*VALOR TOTAL: ${formatPrice(grandTotal)}*`
-  );
+ /* O resumo do WhatsApp usa os mesmos valores exibidos no carrinho. */
+ if(discount>0||isCard){
+  messageParts.push(`Total dos Produtos: ${formatCents(subtotalCents)}`);
  }
+
+ if(discount>0){
+  messageParts.push(`Desconto de ${formatRate(discount)}%: -${formatCents(discountCents)}`);
+ }
+
+ if(isCard){
+  messageParts.push(`Taxa da Maquininha: +${formatCents(feeCents)}`);
+ }
+
+ const totalLabel=paymentMethod==="CRÉDITO"
+  ? installmentLabel(finalCents,installments)
+  : formatCents(finalCents);
+
+ messageParts.push(`*VALOR TOTAL: ${totalLabel}*`);
 
  messageParts.push(
   "",
