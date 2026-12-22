@@ -2093,6 +2093,30 @@ main .category:last-child{margin-bottom:30px}
 }
 @media(prefers-reduced-motion:reduce){.cart-fab,.cart-list li,.cart-qty button,.checkout{transition:none}}
 
+/* ROLAGEM DO CARRINHO: 2 PRODUTOS NO CELULAR E 3 NO COMPUTADOR */
+.cart-list.has-scroll-desktop{
+ max-height:280px;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ scrollbar-width:thin;
+ scrollbar-color:#ff3b9e #21151f;
+}
+.cart-list.has-scroll-desktop::-webkit-scrollbar{width:5px}
+.cart-list.has-scroll-desktop::-webkit-scrollbar-track{background:#21151f;border-radius:8px}
+.cart-list.has-scroll-desktop::-webkit-scrollbar-thumb{background:#ff3b9e;border-radius:8px}
+@media(max-width:600px){
+ .cart-list.has-scroll-mobile{
+  max-height:320px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#ff3b9e #21151f;
+ }
+ .cart-list.has-scroll-mobile::-webkit-scrollbar{width:5px}
+ .cart-list.has-scroll-mobile::-webkit-scrollbar-track{background:#21151f;border-radius:8px}
+ .cart-list.has-scroll-mobile::-webkit-scrollbar-thumb{background:#ff3b9e;border-radius:8px}
+}
+
 </style>
 
 </head>
@@ -3023,7 +3047,8 @@ function updateCart(){
  }).join(""):'<li>Seu carrinho está vazio.</li>';
 
  const cartList=document.getElementById("cartList");
- cartList.classList.toggle("has-scroll",total>=5);
+ cartList.classList.toggle("has-scroll-mobile",cart.length>2);
+ cartList.classList.toggle("has-scroll-desktop",cart.length>3);
 
  updateCheckoutState();
 
@@ -3160,8 +3185,10 @@ function updateCheckoutState(){
  }
  const wantsChange=isCash&&needsChange&&needsChange.value==="Sim";
  const cartList=document.getElementById("cartList");
- const totalItems=cart.reduce((sum,p)=>sum+p.quantity,0);
- if(cartList)cartList.classList.toggle("has-scroll",totalItems>=5||wantsChange||paymentMethod.value==="CRÉDITO");
+ if(cartList){
+  cartList.classList.toggle("has-scroll-mobile",cart.length>2);
+  cartList.classList.toggle("has-scroll-desktop",cart.length>3);
+ }
  if(changeAmount)changeAmount.hidden=!wantsChange;
  if(!wantsChange&&changeFor)changeFor.value="";
 
