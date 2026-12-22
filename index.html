@@ -1104,10 +1104,84 @@ main .category:last-child{margin-bottom:30px}
 .payment-method .change-amount[hidden],
 .payment-method .credit-installments[hidden]{display:none}
 .payment-method .credit-installments select{
- font-size:13px;
+ font-size:12px;
+}
+.payment-method .credit-installments select option{
+ font-size:inherit;
+}
+/* Lista própria de parcelamento para telas menores:
+   o seletor nativo do celular pode quebrar o texto das opções. */
+.credit-mobile{display:none}
+.credit-mobile-options[hidden]{display:none}
+@media(max-width:800px){
+ .payment-method .credit-installments select{display:none}
+ .credit-mobile{
+  display:block;
+  width:100%;
+  min-width:0;
+  font-size:clamp(11px,3vw,12px);
+ }
+ .credit-mobile-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:10px 7px;
+  border:1px solid #a82b7b;
+  border-radius:8px;
+  background:#211521;
+  color:#fff;
+  font:inherit;
+  text-align:left;
+ }
+ .credit-mobile-selected{
+  display:block;
+  flex:1;
+  min-width:0;
+  white-space:nowrap;
+  overflow-x:auto;
+ }
+ .credit-mobile-toggle:disabled{opacity:.55;cursor:not-allowed}
+ .credit-mobile-toggle[aria-expanded="true"] .credit-mobile-chevron{
+  transform:rotate(180deg);
+ }
+ .credit-mobile-options{
+  width:100%;
+  min-width:0;
+  margin-top:5px;
+  border:1px solid #a82b7b;
+  border-radius:8px;
+  background:#211521;
+  overflow:hidden;
+ }
+ .credit-mobile-option{
+  display:block;
+  width:100%;
+  min-height:44px;
+  padding:10px 7px;
+  border:0;
+  background:transparent;
+  color:#fff;
+  font:inherit;
+  text-align:left;
+  white-space:nowrap;
+  overflow-x:auto;
+ }
+ .credit-mobile-option+.credit-mobile-option{border-top:1px solid #4b2642}
+ .credit-mobile-option[aria-pressed="true"]{
+  background:#5a1745;
+  color:#fff;
+ }
+ .credit-mobile-toggle:focus-visible,
+ .credit-mobile-option:focus-visible{
+  outline:2px solid var(--pink2);
+  outline-offset:-2px;
+ }
 }
 @media(max-width:440px){
- .payment-method .credit-installments select{font-size:12px;padding:10px 6px}
  .cart-installment-note{font-size:12px}
 }
 .payment-method .change-amount{margin-top:14px}
@@ -2046,10 +2120,17 @@ main .category:last-child{margin-bottom:30px}
    </select>
 
    <div class="credit-installments" id="creditInstallmentsBox" hidden>
-    <label for="creditInstallments">PARCELAMENTO DO CRÉDITO:</label>
+    <label id="creditInstallmentsLabel" for="creditInstallments">PARCELAMENTO DO CRÉDITO:</label>
     <select id="creditInstallments" onchange="updateCheckoutState()" disabled>
      <option value="1">1x</option>
     </select>
+    <div class="credit-mobile">
+     <button type="button" id="creditMobileToggle" class="credit-mobile-toggle" aria-expanded="false" aria-controls="creditMobileOptions" aria-labelledby="creditInstallmentsLabel creditMobileSelected" onclick="toggleMobileInstallments()" disabled>
+      <span id="creditMobileSelected" class="credit-mobile-selected">1x</span>
+      <span class="credit-mobile-chevron" aria-hidden="true">▾</span>
+     </button>
+     <div id="creditMobileOptions" class="credit-mobile-options" role="group" aria-labelledby="creditInstallmentsLabel" hidden></div>
+    </div>
    </div>
 
    <div class="cash-change" id="cashChange" hidden>
@@ -2336,12 +2417,43 @@ function installmentLabel(finalCents,installments){
  return `${installments}x de ${formatCents(unitCents)}`;
 }
 
+/* O seletor do computador e a lista do celular usam os mesmos
+   valores e a mesma seleção de parcelas. */
+function setMobileInstallmentsOpen(open){
+ const toggle=document.getElementById("creditMobileToggle");
+ const options=document.getElementById("creditMobileOptions");
+ if(!toggle||!options)return;
+ const expanded=Boolean(open&&!toggle.disabled);
+ toggle.setAttribute("aria-expanded",String(expanded));
+ options.hidden=!expanded;
+}
+
+function toggleMobileInstallments(){
+ const options=document.getElementById("creditMobileOptions");
+ if(options)setMobileInstallmentsOpen(options.hidden);
+}
+
+function chooseMobileInstallments(count){
+ const select=document.getElementById("creditInstallments");
+ if(select.disabled||!Number.isInteger(count)||count<1||count>6)return;
+ select.value=String(count);
+ updateCheckoutState();
+ setMobileInstallmentsOpen(false);
+ document.getElementById("creditMobileToggle").focus();
+}
+
 function updateCreditOptions(subtotalCents,hasUnknownPrice,isCredit){
  const box=document.getElementById("creditInstallmentsBox");
  const select=document.getElementById("creditInstallments");
+ const mobileToggle=document.getElementById("creditMobileToggle");
+ const mobileSelected=document.getElementById("creditMobileSelected");
+ const mobileOptions=document.getElementById("creditMobileOptions");
 
  box.hidden=!isCredit;
  select.disabled=!isCredit||!cart.length||hasUnknownPrice;
+ mobileToggle.disabled=select.disabled;
+
+ if(select.disabled)setMobileInstallmentsOpen(false);
 
  if(!isCredit){
   select.value="1";
@@ -2350,17 +2462,25 @@ function updateCreditOptions(subtotalCents,hasUnknownPrice,isCredit){
 
  const selected=getCreditInstallmentCount();
 
- select.innerHTML=Array.from({length:6},(_,i)=>{
+ const choices=Array.from({length:6},(_,i)=>{
   const count=i+1;
   const values=calculatePaymentTotals(subtotalCents,"CRÉDITO",count);
   const label=hasUnknownPrice
    ? `${count}x - consulte o total`
    : `${installmentLabel(values.finalCents,count)} (Total: ${formatCents(values.finalCents)})`;
 
-  return `<option value="${count}">${safeText(label)}</option>`;
- }).join("");
+  return {count,label};
+ });
 
+ select.innerHTML=choices.map(({count,label})=>
+  `<option value="${count}">${safeText(label)}</option>`
+ ).join("");
  select.value=String(selected);
+
+ mobileSelected.textContent=choices[selected-1].label;
+ mobileOptions.innerHTML=choices.map(({count,label})=>
+  `<button type="button" class="credit-mobile-option" aria-pressed="${count===selected}" onclick="chooseMobileInstallments(${count})">${safeText(label)}</button>`
+ ).join("");
 }
 
 function getQuantity(categoryId,index){
@@ -2913,6 +3033,7 @@ function openCart(){
  document.getElementById("cartOverlay").classList.add("open");
 }
 function closeCart(){
+ setMobileInstallmentsOpen(false);
  document.getElementById("cartOverlay").classList.remove("open");
 }
 function closeOnBackdrop(event){
