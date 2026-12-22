@@ -2354,8 +2354,8 @@ function updateCreditOptions(subtotalCents,hasUnknownPrice,isCredit){
   const count=i+1;
   const values=calculatePaymentTotals(subtotalCents,"CRÉDITO",count);
   const label=hasUnknownPrice
-   ? `${count}x - consulte (${formatRate(values.feeRate)}%)`
-   : `${installmentLabel(values.finalCents,count)} (${formatRate(values.feeRate)}%)`;
+   ? `${count}x - consulte o total`
+   : `${installmentLabel(values.finalCents,count)} (Total: ${formatCents(values.finalCents)})`;
 
   return `<option value="${count}">${safeText(label)}</option>`;
  }).join("");
