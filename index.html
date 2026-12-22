@@ -4251,6 +4251,41 @@ resolveHeroImages().then(()=>{
 }
 </style>
 
+
+<style id="ajustes-solicitados-categorias-rodape-background">
+/* Categorias: títulos centralizados. */
+.category-title{
+  justify-content:center !important;
+  text-align:center !important;
+  width:100%;
+}
+
+/* Fundo geral um pouco mais claro, mantendo a identidade escura. */
+:root{ --bg:#110a12; }
+
+/* Rodapé: preservar somente divisórias horizontais. */
+.footer-column,
+.footer-content,
+.footer-info-list,
+.footer-info-item,
+.footer-socials{
+  border-left:0 !important;
+  border-right:0 !important;
+}
+.footer-column::before,
+.footer-column::after,
+.footer-content::before,
+.footer-content::after{
+  content:none !important;
+  display:none !important;
+}
+.footer{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(240,0,120,.13),transparent 55%),
+    linear-gradient(145deg,#1b111b 0%,#120d13 48%,#191019 100%) !important;
+}
+</style>
+
 </body>
 </html>
 
