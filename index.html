@@ -3364,6 +3364,8 @@ function updateCheckoutState(){
  if(!paymentMethod||!checkoutButton)return;
 
  const isCash=paymentMethod.value==="DINHEIRO";
+ // Exibe novamente as opções de troco somente quando o pagamento for em dinheiro.
+ if(cashChange)cashChange.hidden=!isCash;
  if(!isCash){
   if(needsChange)needsChange.value="";
   if(changeFor)changeFor.value="";
