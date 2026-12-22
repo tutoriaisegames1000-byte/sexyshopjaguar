@@ -4143,26 +4143,13 @@ resolveHeroImages().then(()=>{
 }
 </style>
 
-<style id="correcao-definitiva-controles">
-/* CARRINHO: manter a cor original do HTML-base; somente formato circular. */
-.cart-qty button,
-.cart-qty button:hover,
-.cart-qty button:focus,
-.cart-qty button:active {
-  background: #fff9b0 !important;
-  color: #211900 !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  box-shadow: none !important;
-}
-
-/* ZOOM: reproduzir os controles das categorias, inclusive depois de COMPRAR.
-   O fundo do conjunto é creme e os botões +/- são escuros com símbolo creme. */
+<style id="controles-ajustados-pelas-referencias">
+/* ZOOM: amarelo igual ao botão da primeira imagem, inclusive após clicar em COMPRAR. */
 .image-zoom .zoom-buy-line .qty-control,
 .image-zoom .zoom-buy-line .qty-control:hover,
 .image-zoom .zoom-buy-line .qty-control:focus,
 .image-zoom .zoom-buy-line .qty-control:active {
-  background: #fff9b0 !important;
+  background: #fff8ae !important;
   color: #211900 !important;
   border-radius: 25px !important;
 }
@@ -4170,13 +4157,11 @@ resolveHeroImages().then(()=>{
 .image-zoom .zoom-buy-line .qty-control button:hover,
 .image-zoom .zoom-buy-line .qty-control button:focus,
 .image-zoom .zoom-buy-line .qty-control button:active {
-  background: #211900 !important;
-  color: #fff9b0 !important;
-  border: 0 !important;
+  background: #ffd434 !important;
+  color: #342500 !important;
+  border: 1px solid rgba(120,82,0,.22) !important;
   border-radius: 50% !important;
-  box-shadow: none !important;
-}
-.image-zoom .zoom-buy-line .qty-control button {
+  box-shadow: 0 2px 5px rgba(0,0,0,.18) !important;
   width: 30px !important;
   height: 30px !important;
   min-width: 30px !important;
@@ -4185,6 +4170,33 @@ resolveHeroImages().then(()=>{
   max-height: 30px !important;
   flex: 0 0 30px !important;
   padding: 0 !important;
+  font-size: 20px !important;
+  font-weight: 900 !important;
+}
+.image-zoom .zoom-buy-line .qty-control button:hover,
+.image-zoom .zoom-buy-line .qty-control button:active {
+  background: #ffc928 !important;
+}
+.image-zoom .zoom-buy-line .qty-control strong {
+  color: #211900 !important;
+}
+
+/* CARRINHO: mantém o acabamento escuro/ameixa da segunda imagem;
+   muda apenas o formato dos botões para circular. */
+.cart-qty button,
+.cart-qty button:focus {
+  background: linear-gradient(145deg,#493044,#261a27) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2) !important;
+}
+.cart-qty button:hover,
+.cart-qty button:active {
+  background: linear-gradient(145deg,#bd2679,#74134b) !important;
+  color: #fff !important;
+  border-color: rgba(255,160,207,.5) !important;
+  border-radius: 50% !important;
 }
 </style>
 
