@@ -2968,24 +2968,35 @@ const STORE={
  ],
  categories:[
   {id:"COSMÉTICOS",title:"COSMÉTICOS",products:[
-   {name:"Batom Pênis",imageBase:"cosmeticos/batompenis",price:8.00},
-   {name:"Blow Girl",imageBase:"cosmeticos/blowgirl",price:35.00},
-   {name:"Bolinha Explosivas",imageBase:"cosmeticos/bolinhaexplosiva",price:8.00}
+   {name:"Batom Pênis",position:3,imageBase:"cosmeticos/batompenis",price:8.00},
+   {name:"Blow Girl",position:2,imageBase:"cosmeticos/blowgirl",price:35.00},
+   {name:"Bolinha Explosivas",position:1,imageBase:"cosmeticos/bolinhaexplosiva",price:8.00}
   ]},
   {id:"ACESSÓRIOS",title:"ACESSÓRIOS",products:[
-   {name:"Algemas",imageBase:"acessorios/algemas",price:15.00}
+   {name:"Algemas",position:1,imageBase:"acessorios/algemas",price:15.00}
   ]},
   {id:"MODA ÍNTIMA",title:"MODA ÍNTIMA",products:[
-   {name:"Calcinha Ousada",imageBase:"modaintima/calcinhaousada",price:28.00}
+   {name:"Calcinha Ousada",position:1,imageBase:"modaintima/calcinhaousada",price:28.00}
   ]},
   {id:"JOGOS",title:"JOGOS",products:[
-   {name:"Baralho Erótico",imageBase:"jogos/baralhoerotico",price:18.00}
+   {name:"Baralho Erótico",position:1,imageBase:"jogos/baralhoerotico",price:18.00}
   ]},
   {id:"KITS",title:"KITS",products:[
-   {name:"Baralho Erótico",imageBase:"jogos/baralhoerotico",price:18.00}
+   {name:"Baralho Erótico",position:1,imageBase:"jogos/baralhoerotico",price:18.00}
   ]}
  ]
 };
+
+/* ORDEM DOS PRODUTOS EM CADA CATEGORIA
+   No cadastro de cada produto, adicione: position: 1
+   Menor número aparece primeiro. Ex.: 1, 2, 3, 4.
+   Use números diferentes dentro da mesma categoria.
+   Sem position, o produto aparece depois dos numerados,
+   mantendo a ordem original entre os demais.
+*/
+STORE.categories.forEach(cat=>{
+ cat.products.sort((a,b)=>(a.position ?? Infinity)-(b.position ?? Infinity));
+});
 
 let cart=[];
 let slideIndex=0;
